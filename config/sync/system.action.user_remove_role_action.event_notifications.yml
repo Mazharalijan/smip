@@ -1,0 +1,14 @@
+uuid: e13a119d-5654-4f56-86b5-17a5c4c34536
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.event_notifications
+  module:
+    - user
+id: user_remove_role_action.event_notifications
+label: 'Remove the Event notifications role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: event_notifications

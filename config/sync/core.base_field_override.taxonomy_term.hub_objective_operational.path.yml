@@ -1,0 +1,20 @@
+uuid: 779461e1-ae28-416e-a478-6be8848bd165
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective_operational
+  module:
+    - path
+id: taxonomy_term.hub_objective_operational.path
+field_name: path
+entity_type: taxonomy_term
+bundle: hub_objective_operational
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

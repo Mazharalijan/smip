@@ -1,0 +1,20 @@
+uuid: e1cdac4f-002b-4f92-a6a0-901c61950d1d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.initiative
+id: node.initiative.menu_link
+field_name: menu_link
+entity_type: node
+bundle: initiative
+label: 'Menu link'
+description: 'Computed menu link for the node (only available during node saving).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

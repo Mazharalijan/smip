@@ -1,0 +1,11 @@
+uuid: 4b204d0a-0629-4cb6-8580-3da1f2e10e8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.ambassador
+id: node.ambassador
+target_entity_type_id: node
+target_bundle: ambassador
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,29 @@
+uuid: 37aa3c69-fb93-4baa-bad5-55ec1544d49c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.embed_audio.field_audio
+    - paragraphs.paragraphs_type.embed_audio
+  module:
+    - media_library
+id: paragraph.embed_audio.default
+targetEntityType: paragraph
+bundle: embed_audio
+mode: default
+content:
+  field_audio:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  translation:
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

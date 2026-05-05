@@ -1,0 +1,9 @@
+uuid: 179f82b4-6990-4a70-8408-6d7b381726fc
+langcode: en
+status: true
+dependencies: {  }
+id: da
+label: Danish
+direction: ltr
+weight: -9
+locked: false

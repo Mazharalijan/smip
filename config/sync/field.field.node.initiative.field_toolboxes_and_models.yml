@@ -1,0 +1,23 @@
+uuid: f1e59367-6a30-4f3e-b047-f93536a2018b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_toolboxes_and_models
+    - node.type.initiative
+id: node.initiative.field_toolboxes_and_models
+field_name: field_toolboxes_and_models
+entity_type: node
+bundle: initiative
+label: 'Toolboxes and models'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

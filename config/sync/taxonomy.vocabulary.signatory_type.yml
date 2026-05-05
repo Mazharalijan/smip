@@ -1,0 +1,9 @@
+uuid: e11328cd-0a08-43eb-b054-34af2f8ebe7d
+langcode: en
+status: true
+dependencies: {  }
+name: 'Signatory type'
+vid: signatory_type
+description: null
+weight: 0
+new_revision: false

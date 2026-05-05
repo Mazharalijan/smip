@@ -1,0 +1,23 @@
+uuid: eab41128-33ff-4bad-b2d7-1b0fffc1364a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ambassador_lnkdin_profile
+    - node.type.ambassador
+  module:
+    - link
+id: node.ambassador.field_ambassador_lnkdin_profile
+field_name: field_ambassador_lnkdin_profile
+entity_type: node
+bundle: ambassador
+label: 'LinkedIn profile'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

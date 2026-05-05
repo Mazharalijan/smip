@@ -1,0 +1,15 @@
+uuid: 8d9f8ce8-6b5e-4d71-84ed-a46801b1eb35
+langcode: en
+status: true
+dependencies: {  }
+name: signatory_logo
+label: 'Signatory logo'
+effects:
+  eb4bf9eb-b3db-450e-836f-b95f51725d3c:
+    uuid: eb4bf9eb-b3db-450e-836f-b95f51725d3c
+    id: image_scale
+    weight: 1
+    data:
+      width: 480
+      height: null
+      upscale: false

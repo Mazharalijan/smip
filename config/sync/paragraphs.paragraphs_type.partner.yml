@@ -1,0 +1,10 @@
+uuid: c8fb0ade-5bfa-41ab-a90f-2dfabf09aeb2
+langcode: en
+status: true
+dependencies: {  }
+id: partner
+label: Partner
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

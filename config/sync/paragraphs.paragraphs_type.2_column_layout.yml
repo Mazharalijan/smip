@@ -1,0 +1,10 @@
+uuid: c73a4ef0-be76-4c91-ae11-8d19f0531b57
+langcode: en
+status: true
+dependencies: {  }
+id: 2_column_layout
+label: '2 column layout'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

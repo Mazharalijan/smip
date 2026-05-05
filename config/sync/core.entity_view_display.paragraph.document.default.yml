@@ -1,0 +1,22 @@
+uuid: 4fee4b5c-f486-4586-b538-9cc3e295047b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.document.field_file
+    - paragraphs.paragraphs_type.document
+id: paragraph.document.default
+targetEntityType: paragraph
+bundle: document
+mode: default
+content:
+  field_file:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

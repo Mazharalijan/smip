@@ -1,0 +1,17 @@
+<article{{ attributes }}>
+  {{ content.field_signatory_type }}
+  <div {{ content_attributes.addClass('signatory__info') }}>
+    <div class="signatory__text">
+      {{ title_prefix }}
+      {% if not page %}
+        <h2{{ title_attributes.addClass('title--no-underline') }}>{{ label }}</h2>
+      {% endif %}
+      {{ title_suffix }}
+      {% if node.field_signatory_link.0.uri %}
+        <a href="{{ node.field_signatory_link.0.uri }}">{{ 'Visit our website'|t }}</a>
+      {% endif %}
+      {{ content.field_signatory_country }}
+      {{ content.field_signatory_byline }}
+    </div>
+  </div>
+</article>

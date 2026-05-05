@@ -1,0 +1,47 @@
+# PHP Configuration
+php_version: 8.2
+
+# MySQL Configuration
+mydumper: True
+
+# SOLR Configuration
+solr: False
+solr_version: 8
+
+# Memcached configuration
+memcached: True
+memcached_version: 1.6
+
+# Selenium Configuration
+selenium_version: 4.1.3-20220405
+
+# CI configuration merge-request (note: install_clone is mandatory).
+install_clone: True
+phpunit_clone: False
+install_clean: False
+phpunit_clean: False
+
+# Light CI configuration
+dev_install_clone: True
+dev_install_clean: False
+
+# Acceptance site database sync
+refresh_database: False
+
+# Deployment configuration
+upgrade_commands:
+  default:
+    - ./vendor/bin/drush state:set system.maintenance_mode 1 --input-format=integer -y
+    - ./vendor/bin/drush cache:rebuild
+    - ./vendor/bin/drush updatedb -y
+    - if [ -e ./config/sync/core.extension.yml ]; then ./vendor/bin/drush config:import -y; else echo "No config to import. Continuing..."; fi
+    - ./vendor/bin/drush cache:rebuild
+    - ./vendor/bin/drush state:set system.maintenance_mode 0 --input-format=integer -y
+    - ./vendor/bin/drush cache:rebuild
+  append:
+    production:
+      - ./vendor/bin/drush status
+    acceptance:
+      - ./vendor/bin/drush status
+    dev:
+      - ./vendor/bin/drush status

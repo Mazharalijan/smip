@@ -1,0 +1,24 @@
+uuid: 20d46cf3-9183-4753-a5fa-1470e4ce32a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ambassador_location
+    - filter.format.plain_text
+    - node.type.ambassador
+  module:
+    - text
+id: node.ambassador.field_ambassador_location
+field_name: field_ambassador_location
+entity_type: node
+bundle: ambassador
+label: Location
+description: 'Please enter the city and country.<br />E.g. "Stockholm, Sweden"'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - plain_text
+field_type: text

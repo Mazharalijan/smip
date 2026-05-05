@@ -1,0 +1,18 @@
+uuid: 31101575-e03f-4ec7-a4f6-db2f4b692469
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective_hotspot
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: taxonomy_term.hub_objective_hotspot
+target_entity_type_id: taxonomy_term
+target_bundle: hub_objective_hotspot
+default_langcode: site_default
+language_alterable: false

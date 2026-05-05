@@ -1,0 +1,29 @@
+uuid: 2a49c2ad-c835-4247-9ff9-3ea30f45d262
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_thematic_groups
+    - node.type.initiative
+    - taxonomy.vocabulary.thematic_groups
+id: node.initiative.field_thematic_groups
+field_name: field_thematic_groups
+entity_type: node
+bundle: initiative
+label: 'Thematic groups'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      thematic_groups: thematic_groups
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

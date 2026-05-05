@@ -1,0 +1,46 @@
+uuid: 340e193a-0ddb-41d1-9db8-05d10a3ca796
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.news.field_dynamic_content
+    - field.field.node.news.field_meta_tags
+    - field.field.node.news.field_news_external_link
+    - field.field.node.news.field_teaser_image
+    - field.field.node.news.field_teaser_text
+    - node.type.news
+  module:
+    - entity_reference_revisions
+    - metatag
+    - user
+id: node.news.default
+targetEntityType: node
+bundle: news
+mode: default
+content:
+  field_dynamic_content:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_meta_tags:
+    type: metatag_empty_formatter
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_news_external_link: true
+  field_teaser_image: true
+  field_teaser_text: true
+  langcode: true

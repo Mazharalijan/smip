@@ -1,0 +1,25 @@
+uuid: fbf3aabf-722e-48b9-be7f-155b12a5beb4
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic_block:7f7ddbe8-4635-414d-83ca-86e6f38e7842'
+  module:
+    - block_content
+  theme:
+    - smip
+id: footerbranding
+theme: smip
+region: footer_bottom_first
+weight: 0
+provider: null
+plugin: 'block_content:7f7ddbe8-4635-414d-83ca-86e6f38e7842'
+settings:
+  id: 'block_content:7f7ddbe8-4635-414d-83ca-86e6f38e7842'
+  label: 'Footer branding'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,32 @@
+# Drupal core & contributed (managed by Composer)
+vendor/
+web/core/
+web/modules/contrib/
+web/themes/contrib/
+web/libraries/
+web/profiles/contrib/
+
+# Drupal files directory (uploads, cache etc.)
+web/sites/default/files/
+web/sites/*/files/
+
+# Drupal local settings (environment specific)
+web/sites/default/settings.local.php
+web/sites/*/settings.local.php
+web/sites/*/local.services.yml
+
+# DDEV local config
+.ddev/.gitignore
+.ddev/import-db/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Drush
+drush/sites/

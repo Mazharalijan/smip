@@ -1,0 +1,22 @@
+uuid: 25a45708-fc43-400b-9445-bbf0b5fc5330
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.funding_programme
+id: taxonomy_term.funding_programme.status
+field_name: status
+entity_type: taxonomy_term
+bundle: funding_programme
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

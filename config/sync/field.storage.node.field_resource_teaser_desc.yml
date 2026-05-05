@@ -1,0 +1,19 @@
+uuid: c52368eb-7ec5-4be9-b076-52894bd45362
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_resource_teaser_desc
+field_name: field_resource_teaser_desc
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

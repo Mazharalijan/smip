@@ -1,0 +1,35 @@
+uuid: cbd866ae-aa93-4496-8f2b-021532d65771
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.resource_type.field_icon
+    - taxonomy.vocabulary.resource_type
+  module:
+    - image
+    - text
+id: taxonomy_term.resource_type.default
+targetEntityType: taxonomy_term
+bundle: resource_type
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_icon:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true

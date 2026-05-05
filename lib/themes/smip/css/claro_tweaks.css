@@ -1,0 +1,9 @@
+.field--widget-paragraphs .field-actions {
+  display: block;
+}
+
+/* Partner paragraph text fields have their size attribute removed. */
+.paragraph-type--partner .form-text {
+  width: 100%;
+  max-width: 60ch;
+}

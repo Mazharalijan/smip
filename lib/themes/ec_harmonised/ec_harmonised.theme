@@ -1,0 +1,728 @@
+<?php
+
+/**
+ * @file
+ * EC Harmonised Theme.
+ */
+
+use Drupal\Component\Render\FormattableMarkup;
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\block_content\BlockContentInterface;
+use Drupal\datetime\Plugin\Field\FieldType\DateTimeItemInterface;
+use Drupal\image\Entity\ImageStyle;
+use Drupal\node\Entity\Node;
+use Drupal\views\ViewExecutable;
+
+/**
+ * Prepares global variables for all templates.
+ */
+function ec_harmonised_preprocess(&$variables) {
+  $handler = \Drupal::service('theme_handler');
+  $variables['basetheme_directory'] = $handler->getTheme('ec_harmonised')->getPath();
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for menu-local-tasks templates.
+ */
+function ec_harmonised_preprocess_menu_local_task(&$variables) {
+  $variables['link']['#attributes']['class'][] = 'ecl-link ecl-tabs__link';
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function ec_harmonised_preprocess_html(&$variables) {
+  $variables['attributes']['class'][] = 'ecl';
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function ec_harmonised_preprocess_page(&$variables) {
+  $variables['site_name'] = \Drupal::config('system.site')->get('name');
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function ec_harmonised_preprocess_field__field_feature_link(&$variables) {
+  $variables['items'][0]['content']['#options']['attributes']['class'][] = 'ecl-button ecl-button--call';
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function ec_harmonised_preprocess_field__field_stat_block_link(&$variables) {
+  $variables['items'][0]['content']['#options']['attributes']['class'][] = 'ecl-button ecl-button--primary';
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function ec_harmonised_preprocess_field__field_how_to_join_link(&$variables) {
+  $variables['attributes']['class'][] = 'how-to-join__link';
+  $variables['items'][0]['content']['#options']['attributes']['class'][] = 'ecl-button ecl-button--secondary';
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function ec_harmonised_preprocess_field(&$variables) {
+  // Add a value to attributes for all taxonomy terms to add a class at the
+  // template layer.
+  // @see field--entity-reference.html.twig.
+  if ($variables['element']['#field_type'] === 'entity_reference') {
+    $items = $variables['element']['#items'];
+    $field_definition = $items->getFieldDefinition();
+    if (method_exists($field_definition, 'getSettings')) {
+      $settings = $field_definition->getSettings();
+      if ($settings['target_type'] == 'taxonomy_term') {
+        $variables['term_ref'] = TRUE;
+      }
+    }
+  }
+
+  if (in_array($variables['field_name'], [
+    'field_total_budget',
+    'field_eu_contribution',
+  ])) {
+    $variables['label'] = str_replace(', EUR', '', $variables['label']);
+  }
+
+  // Add SVG to social link fields.
+  if (in_array($variables['field_name'], [
+    'field_ambassador_x_profile',
+    'field_ambassador_insta_profile',
+    'field_ambassador_lnkdin_profile',
+    'field_ambassador_website',
+  ])) {
+    $icons = [
+      'field_ambassador_x_profile' => 'twitter',
+      'field_ambassador_insta_profile' => 'instagram',
+      'field_ambassador_lnkdin_profile' => 'linkedin',
+      'field_ambassador_website' => 'chain',
+    ];
+    $basetheme = \Drupal::service('theme_handler')->getTheme('ec_harmonised')->getPath();
+
+    foreach ($variables['items'] as &$item) {
+      $title = new FormattableMarkup('
+        <span class="visually-hidden">:title</span>
+        <svg class="ecl-icon ecl-icon--xl ecl-site-header__icon" focusable="false" aria-hidden="true">
+          <use xlink:href="/@basetheme/assets/icons-social-media.a7d77119.svg#@icon"></use>
+        </svg>
+      ', [
+        '@basetheme' => $basetheme,
+        '@icon' => $icons[$variables['field_name']],
+        ':title' => $item['content']['#title'],
+      ]);
+      $item['content']['#title'] = $title;
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_form().
+ */
+function ec_harmonised_preprocess_form(&$variables) {
+  // Add class for search.
+  if (isset($variables['element']['#id']) && preg_match('/(search-block-form|views-exposed-form-search-page-1)/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-search-form';
+  }
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function ec_harmonised_form_node_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  unset($form['moderation_state']['widget'][0]['current']['#wrapper_attributes']['class'][0]);
+  unset($form['moderation_state']['widget'][0]['state']['#wrapper_attributes']['class'][0]);
+
+  $current_user = Drupal::currentUser();
+  if ($current_user->isAnonymous()) {
+    $form['revision_information']['#access'] = FALSE;
+    $form['field_event_description']['widget']['#after_build'][] = '_allowed_formats_remove_textarea_help';
+  }
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function ec_harmonised_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $view = $form_state->get('view');
+
+  if ($form['#id'] === 'views-exposed-form-search-page-1') {
+    $form['actions']['submit']['#attributes']['class'][] = 'search-submit';
+  }
+
+  if (isset($form['created'])) {
+    $form['created']['#type'] = 'date';
+  }
+
+  if (isset($form['event_date'])) {
+    $form['event_date']['#type'] = 'date';
+    // Set date to now.
+    $timestamp = \Drupal::time()->getRequestTime();
+    // If a date has been submitted, use that instead.
+    if (($form['event_date']['#default_value'] !== $form_state->getUserInput()['event_date']) && $form_state->getUserInput()['event_date'] !== '') {
+      $timestamp = strtotime($form_state->getUserInput()['event_date']);
+    }
+    $date = DrupalDateTime::createFromTimestamp($timestamp, DateTimeItemInterface::STORAGE_TIMEZONE);
+    $storableDate = $date->format(DateTimeItemInterface::DATE_STORAGE_FORMAT);
+    $form['event_date']['#value'] = $storableDate;
+  }
+
+  if (isset($form['start_day_value'])) {
+    $form['start_day_value']['#type'] = 'date';
+  }
+
+  // Attach library to ambassador's view.
+  if ($view->id() === 'ambassadors') {
+    $form['#attached']['library'][] = 'ec_harmonised/ambassadors';
+    $form['#attached']['library'][] = 'ec_harmonised/ambassadors-filters';
+    $form['ambassadors_search']['#prefix'] = '<h2>' . t('Filter by') . '</h2>';
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function ec_harmonised_form_search_block_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $form['actions']['submit']['#attributes']['class'][] = 'search-submit';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function ec_harmonised_form_search_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $form['basic']['submit']['#attributes']['class'][] = 'search-submit';
+}
+
+/**
+ * Implements hook_preprocess_fieldset().
+ */
+function ec_harmonised_preprocess_fieldset(&$variables) {
+  if (isset($variables['element']['#id']) && preg_match('/(edit-(group-id-|category-id-))/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-form-group';
+  }
+}
+
+/**
+ * Implements hook_preprocess_form_element().
+ */
+function ec_harmonised_preprocess_form_element(&$variables) {
+  // Add class for projects listing and filters.
+  if (isset($variables['element']['#id']) && preg_match('/(edit-(group-id-|category-id-|status))/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-radio';
+  }
+
+  // Add class for search.
+  if (isset($variables['element']['#id']) && preg_match('/(edit-(keys|target-audience|search-api-fulltext))/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-form-group';
+  }
+
+  // Disables displaying of the label for checkbox elements, as the label is
+  // already rendered in the input template.
+  if (in_array($variables['element']['#type'], ['checkbox'])) {
+    $variables['label_display'] = 'none';
+  }
+  $ec_type_mappings = [
+    'textfield' => 'text-input',
+    'password' => 'text-input',
+    'textarea' => 'text-area',
+    'select' => 'select',
+  ];
+  if (isset($ec_type_mappings[$variables['element']['#type']])) {
+    $variables['ec_type'] = $ec_type_mappings[$variables['element']['#type']];
+  }
+}
+
+/**
+ * Implements hook_preprocess_form_element_label().
+ */
+function ec_harmonised_preprocess_form_element_label(&$variables) {
+  if (isset($variables['element']['#id']) && preg_match('/(edit-(group-id-|category-id-|status))/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-radio__label';
+    $title = $variables['title']['#markup'];
+    $variables['title']['#markup'] = '<span class="ecl-radio__box"><span class="ecl-radio__box-inner"></span></span><span class="ecl-radio__text">' . $title . '</span>';
+  }
+
+  if (isset($variables['element']['#id']) && preg_match('/(edit-target-audience)/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-form-label';
+  }
+}
+
+/**
+ * Implements hook_preprocess_form_element_select().
+ */
+function ec_harmonised_preprocess_select(&$variables) {
+  if (isset($variables['element']['#name']) && in_array($variables['element']['#name'],
+    [
+      'country',
+      'country_value',
+      'country_horizon_europe',
+      'event_type',
+      'objective_id',
+      'resource_type',
+      'signatory_country',
+      'signatory_type',
+      'mission_specific_objectives',
+      'mission_operational_objectives',
+      'mission_hub_dimensions',
+      'mission_hub_hotspots',
+      'mission_thematic_groups',
+      'funding_programme_target_id',
+    ])) {
+    if (isset($variables['options']['0']) && $variables['options'][0]['value'] === '_none') {
+      unset($variables['options'][0]);
+    }
+
+    // Generate a unique identifier for this select element.
+    $unique_id = $variables['element']['#name'];
+    if (isset($variables['element']['#id'])) {
+      $unique_id = $variables['element']['#id'];
+    }
+
+    $variables['attributes']['data-ecl-select-multiple'] = '';
+    $variables['attributes']['multiple'] = '';
+    $variables['attributes']['data-ecl-auto-init'] = t('Select');
+    $variables['attributes']['data-ecl-select-default'] = t('Select an item');
+    $variables['attributes']['data-ecl-select-search'] = t('Enter keyword');
+    $variables['attributes']['data-ecl-select-no-results'] = t('No results found');
+    $variables['attributes']['data-ecl-select-all'] = t('Select all');
+    $variables['attributes']['data-ecl-select-clear-all'] = t('Clear all');
+    $variables['attributes']['data-ecl-select-close'] = t('Close');
+
+    // Add a unique identifier to prevent ID conflicts.
+    $variables['attributes']['data-ecl-select-id'] = Html::getId('ecl-select-' . $unique_id);
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__radio().
+ */
+function ec_harmonised_preprocess_input__radio(&$variables) {
+  if (isset($variables['element']['#id']) && preg_match('/(edit-(group-id-|category-id-|status))/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-radio__input';
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__checkbox().
+ */
+function ec_harmonised_preprocess_input__checkbox(&$variables) {
+  if (isset($variables['element']['#id']) && preg_match('/(edit-(what-is-your-focus|role-change|agree-with-the-data-protection|field-event-logo-disclaimer-value))/', $variables['element']['#id'])) {
+    _ec_harmonised_preprocess_input_label_wrapper($variables);
+  }
+  if (isset($variables['element']['#id']) && preg_match('/(edit-(what-is-your-focus|role-change))/', $variables['element']['#id'])) {
+    $variables['input_attributes'][] = [
+      'required' => 'required',
+    ];
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__url().
+ */
+function ec_harmonised_preprocess_input__url(&$variables) {
+  if (isset($variables['element']['#id']) && preg_match('/(edit-(field-event-website))/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-text-input ecl-text-input--l';
+  }
+}
+
+/**
+ * Function to additionally preprocess checkbox elements.
+ *
+ * Moves the label element to the input template and creates some variables to
+ * be used with the templates.
+ *
+ * @param array $variables
+ *   Set of available variables.
+ */
+function _ec_harmonised_preprocess_input_label_wrapper(array &$variables): void {
+  $element = &$variables['element'];
+  $variables['invalid'] = !empty($element['#errors']);
+
+  if (isset($element['#title']) && $element['#title'] !== '') {
+    $variables['title'] = ['#markup' => $element['#title']];
+  }
+
+  // Generate the extra attributes array from the general attributes.
+  $extra_attributes = !empty($variables['attributes']) ? $variables['attributes'] : [];
+  $existing_attributes = [
+    'id' => 'id',
+    'name' => 'name',
+    'value' => 'value',
+    'disabled' => 'disabled',
+  ];
+  $extra_attributes = array_diff_key($extra_attributes, $existing_attributes);
+  foreach ($extra_attributes as $key => $value) {
+    if (is_string($value)) {
+      $variables['input_attributes'][] = [
+        'name' => $key,
+        'value' => $value,
+      ];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__search().
+ */
+function ec_harmonised_preprocess_input__search(&$variables) {
+  // Add class for search.
+  if (isset($variables['element']['#id']) && preg_match('/(edit-keys)/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-text-input ecl-text-input--m ecl-search-form__text-input';
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__textfield().
+ */
+function ec_harmonised_preprocess_input__textfield(&$variables) {
+  // Add class for textfield.
+  if (isset($variables['element']['#id']) && preg_match('/^edit-(title|name|subject|revision-log|field-tags|organisation|your-first-name|your-last-name|where-do-you-work-organisation|where-are-you-located-country|what-describes-you-best-other|what-is-your-focus-within-the-soil-mission-other|start-year|search|field-event-lead-organisation|field-location|field-event-your-name|field-event-organisation|phone|question-about-other|ambassadors-search)/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-text-input ecl-text-input--l';
+  }
+
+  if (isset($variables['element']['#id']) && preg_match('/^edit-search-api-fulltext/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-text-input ecl-text-input--m ecl-search-form__text-input';
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__textarea().
+ */
+function ec_harmonised_preprocess_textarea(&$variables) {
+  if (isset($variables['element']['#id']) && preg_match('/^edit-(message|motivation-why-do-you-want-to-become-a-soil-mission-ambassador)/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-text-area ecl-text-area--l';
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__password().
+ */
+function ec_harmonised_preprocess_input__password(&$variables) {
+  if (isset($variables['element']['#id']) && preg_match('/^edit-(current-pass|pass)/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-text-input ecl-text-input--l';
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__email().
+ */
+function ec_harmonised_preprocess_input__email(&$variables) {
+  if (isset($variables['element']['#id']) && preg_match('/^edit-(mail|email|your-email-adress|field-event-email)/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-text-input ecl-text-input--l';
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__date().
+ */
+function ec_harmonised_preprocess_input__date(&$variables) {
+  // Add class for date.
+  if (isset($variables['element']['#id']) && preg_match('/^(edit-(created|event-date|start-day-value|field-event-date))/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-text-input ecl-text-input--l';
+  }
+}
+
+/**
+ * Implements hook_preprocess_input__submit().
+ */
+function ec_harmonised_preprocess_input__submit(&$variables) {
+  // If the element id is not set, bail early as it's needed for all the things.
+  if (!isset($variables['element']['#id'])) {
+    return;
+  }
+
+  // Add class for submit button.
+  if (preg_match('/^(edit-submit(-search)*(--[0-9])*|item-submit)$/', $variables['element']['#id'])) {
+    // Check if the submit button is part of a multi-step form (e.g. users).
+    if ($variables['element']['#type'] === 'submit' && in_array('search-submit', $variables['element']['#attributes']['class'])) {
+      $variables['attributes']['class'][] = 'ecl-button ecl-button--search ecl-search-form__button';
+    }
+    else {
+      $variables['attributes']['class'][] = 'ecl-button ecl-button--primary';
+    }
+  }
+
+  // Add class for exposed filter.
+  if (preg_match('/^edit-submit-(news|resources|members|events|signatories|mission-hub|ambassadors)$/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-button ecl-button--primary';
+  }
+
+  // Add class for exposed filter.
+  if (preg_match('/^edit-(reset|previous)$/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-button ecl-button--secondary';
+  }
+
+  // Add class for Add More.
+  if (preg_match('/^edit-field-(tags-add-more)/', $variables['element']['#id'])) {
+    $variables['attributes']['class'][] = 'ecl-button ecl-button--primary';
+  }
+}
+
+/**
+ * Implements hook_views_pre_render().
+ *
+ * Add JS to projects listing.
+ */
+function ec_harmonised_views_pre_render(ViewExecutable $view) {
+  if ($view->storage->id() == 'projects') {
+    $view->element['#attached']['library'][] = 'ec_harmonised/projects';
+  }
+}
+
+/**
+ * Implements hook_preprocess_page_title().
+ */
+function ec_harmonised_preprocess_page_title(&$variables) {
+  try {
+    $variables['is_front'] = \Drupal::service('path.matcher')->isFrontPage();
+  }
+  catch (Exception $e) {
+    $variables['is_front'] = FALSE;
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ *
+ * Allows use of user--compact.html.twig template.
+ */
+function ec_harmonised_theme_suggestions_user_alter(&$suggestions, $vars, $hook) {
+  // Define the view mode.
+  $mode = $vars['elements']['#view_mode'];
+  // Create a theme hook suggestion which has the view mode name in it.
+  $suggestions[] = 'user__' . $mode;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function ec_harmonised_theme_suggestions_views_mini_pager_alter(array &$suggestions, array $variables) {
+  if (views_get_current_view() && views_get_current_view()->id() === 'excellence_in_road_safety_awards') {
+    $suggestions[] = $variables['theme_hook_original'] . '__awards';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function ec_harmonised_theme_suggestions_views_view_alter(array &$suggestions, array $variables) {
+  $suggestions[] = 'views_view__' . $variables['view']->id();
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function ec_harmonised_theme_suggestions_block_alter(array &$suggestions, array $variables) {
+  $content = $variables['elements']['content'];
+  if (isset($content['#block_content']) && $content['#block_content'] instanceof BlockContentInterface) {
+    $bundle = $content['#block_content']->bundle();
+    $view_mode = strtr($variables['elements']['#configuration']['view_mode'], '.', '_');
+
+    $suggestions[] = 'block__block_content__' . $view_mode;
+    $suggestions[] = 'block__block_content__' . $bundle;
+    $suggestions[] = 'block__block_content__' . $bundle . '__' . $view_mode;
+
+    if (!empty($variables['elements']['#id'])) {
+      $suggestions[] = 'block__block_content__' . $variables['elements']['#id'];
+      $suggestions[] = 'block__block_content__' . $variables['elements']['#id'] . '__' . $view_mode;
+    }
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_field_alter().
+ */
+function ec_harmonised_theme_suggestions_field_alter(&$suggestions, array $variables) {
+  $element = $variables['element'];
+  $suggestions[] = 'field__' . $element['#entity_type'] . '__' . $element['#field_name'] . '__' . $element['#bundle'] . '__' . $element['#view_mode'];
+}
+
+/**
+ * Implements hook_preprocess_links().
+ */
+function ec_harmonised_preprocess_links__language_block(&$variables) {
+  $currentLanguageCode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  foreach ($variables['links'] as &$link) {
+    $link['link']['#options']['attributes']['class'][] = 'ecl-link';
+    $link['link']['#options']['attributes']['class'][] = 'ecl-link--standalone';
+    $link['link']['#options']['attributes']['class'][] = 'ecl-language-list__link';
+
+    // Add custom active class to active link.
+    /** @var \Drupal\language\Entity\ConfigurableLanguage $linkLanguage */
+    $linkLanguage = $link['link']['#options']['language'];
+    if ($currentLanguageCode == $linkLanguage->get('id')) {
+      $link['attributes']->addClass('ecl-language-list__item--is-active');
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function ec_harmonised_preprocess_block(&$variables) {
+  $variables['attributes']['class'][] = Html::getClass('block__' . $variables['elements']['#plugin_id']);
+  if ($variables['plugin_id'] === 'language_block:language_interface') {
+    $currentLanguageCode = \Drupal::languageManager()->getCurrentLanguage();
+    $variables['content']['language_code'] = $currentLanguageCode->getId();
+    $variables['content']['language_name'] = $currentLanguageCode->getName();
+  }
+}
+
+/**
+ * Implements template_preprocess_field_multiple_value_form().
+ */
+function ec_harmonised_preprocess_field_multiple_value_form(&$variables) {
+  $variables['attributes']['class'][] = 'ec-harmonised-multi-value-form';
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function ec_harmonised_preprocess_node(&$variables) {
+  if ($variables['view_mode'] === 'search_result') {
+    $variables['display_submitted'] = FALSE;
+  }
+
+  // Attach cluster-tabs library to basic_page content type.
+  if ($variables['node']->getType() === 'basic_page') {
+    $variables['#attached']['library'][] = 'ec_harmonised/cluster-tabs';
+  }
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function ec_harmonised_preprocess_paragraph(&$variables) {
+  $paragraph = $variables['elements']['#paragraph'];
+  if ($paragraph->bundle() === 'list_with_illustrations_item' && isset($paragraph->field_illustration_list_image->entity)) {
+    $image_uri = $paragraph->field_illustration_list_image->entity->field_media_image->entity->uri->value;
+    $variables['styled_image'] = ImageStyle::load('medium')->buildUrl($image_uri);
+  }
+
+  if ($paragraph->bundle() === 'stat_block') {
+    $variables['attributes']['class'][] = 'highlighted rounded';
+  }
+}
+
+/**
+ * Remove help text from rich text fields.
+ *
+ * @param array $form_element
+ *   The form element.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ *
+ * @return array
+ *   The amended array of things to render.
+ */
+function _allowed_formats_remove_textarea_help($form_element, FormStateInterface $form_state) {
+  if (isset($form_element[0]['format'])) {
+    // All this stuff is needed to hide the help text.
+    unset($form_element[0]['format']['guidelines']);
+    unset($form_element[0]['format']['help']);
+    unset($form_element[0]['format']['#type']);
+    unset($form_element[0]['format']['#theme_wrappers']);
+    $form_element[0]['format']['format']['#access'] = FALSE;
+  }
+  return $form_element;
+}
+
+/**
+ * Implements hook_preprocess_media().
+ *
+ * Add classes to image and video media elements for them to pick up on styling
+ * provided by EC.
+ *
+ * @see https://ec.europa.eu/component-library/ec/components/media/gallery/code
+ */
+function ec_harmonised_preprocess_media(array &$variables) {
+  if ($variables['view_mode'] !== 'gallery') {
+    return;
+  }
+
+  $media_type = $variables['media']->bundle();
+  if ($media_type === 'image') {
+    $variables['content']['field_media_image'][0]['#item_attributes']['class'][] = 'ecl-gallery__image';
+  }
+
+  // Get video thumbnail to display on listing page.
+  if (!isset($variables['content']['field_media_oembed_video'])) {
+    return;
+  }
+  $formatter = $variables['content']['field_media_oembed_video']['#formatter'];
+
+  if ($formatter === 'oembed') {
+    /** @var \Drupal\media\Entity\Media $media */
+    $media = $variables['media'];
+    /** @var \Drupal\file\Entity\File */
+    $thumbnail = $media->get('thumbnail')->entity;
+    /** @var \Drupal\Core\File\FileUrlGeneratorInterface */
+    $file_url_generator = \Drupal::service('file_url_generator');
+
+    if ($thumbnail_uri = $thumbnail->getFileUri()) {
+      $thumbnail_path = $file_url_generator->generateString($thumbnail_uri);
+      $variables['content']['field_media_oembed_video'][0]['#attributes']['thumbnail'] = $thumbnail_path;
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_views_view_unformatted().
+ */
+function ec_harmonised_preprocess_views_view_unformatted(array &$variables) {
+  $view = $variables['view'];
+
+  // Add a title to the Ambassadors view.
+  if ($view->id() === 'ambassadors') {
+    $variables['title'] = t('The Ambassadors');
+  }
+}
+
+/**
+ * Implements hook_preprocess_breadcrumb().
+ */
+function ec_harmonised_preprocess_breadcrumb(&$variables) {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof Node && $node->bundle() === 'project') {
+    // Get index of last item in breadcrumb array.
+    $index = count($variables['breadcrumb']) - 1;
+    $title = $node->field_acronym->value;
+    $variables['breadcrumb'][$index]['text'] = $title;
+  }
+}
+
+/**
+ * Implements hook_preprocess_views_view().
+ * Attach archive events CSS only on archive events view.
+ */
+function smip_preprocess_views_view(&$variables) {
+  if ($variables['view']->id() === 'archive_events') {
+    $variables['#attached']['library'][] = 'smip/archive-events';
+  }
+}
+
+
+/**
+ * Implements hook_form_alter().
+ * Fix To Date input to use date type with placeholder.
+ */
+function smip_form_views_exposed_form_alter(&$form, &$form_state, $form_id) {
+  if ($form['#id'] === 'views-exposed-form-archive-events-page-1') {
+    // Fix To Date input
+    if (isset($form['todate'])) {
+      $form['todate']['#type'] = 'date';
+      $form['todate']['#attributes']['placeholder'] = 'dd/mm/yyyy';
+    }
+    // Fix From Date placeholder
+    if (isset($form['fromdate'])) {
+      $form['fromdate']['#type'] = 'date';
+      $form['fromdate']['#attributes']['placeholder'] = 'dd/mm/yyyy';
+    }
+  }
+}

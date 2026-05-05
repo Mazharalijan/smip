@@ -1,0 +1,22 @@
+uuid: 834132be-b2a4-4f83-bd9c-3f78bd8a9c45
+langcode: en
+status: true
+dependencies:
+  theme:
+    - smip
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: smip_primary_local_tasks
+theme: smip
+region: highlighted
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

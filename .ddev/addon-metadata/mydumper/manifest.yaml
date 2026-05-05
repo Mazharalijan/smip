@@ -1,0 +1,10 @@
+name: mydumper
+repository: stasadev/ddev-mydumper
+version: v1.0.0
+install_date: "2024-08-22T16:20:57+01:00"
+project_files:
+    - docker-compose.mydumper.yaml
+    - commands/mydumper
+    - mydumper/mydumper.cnf
+global_files: []
+removal_actions: []

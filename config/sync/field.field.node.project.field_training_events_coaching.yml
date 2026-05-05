@@ -1,0 +1,23 @@
+uuid: ddf5a1d1-cfb4-4e9e-9e30-38653a081d19
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_training_events_coaching
+    - node.type.project
+id: node.project.field_training_events_coaching
+field_name: field_training_events_coaching
+entity_type: node
+bundle: project
+label: 'Training events/ summer schools/ coaching sessions'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

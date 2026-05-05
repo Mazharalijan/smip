@@ -1,0 +1,9 @@
+uuid: 72b7dee5-1900-4215-8a8c-79537bfb89a0
+langcode: en
+status: true
+dependencies: {  }
+id: bg
+label: Bulgarian
+direction: ltr
+weight: -12
+locked: false

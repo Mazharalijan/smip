@@ -1,0 +1,6 @@
+{
+    "name": "ricardo/smip",
+    "type": "drupal-custom-theme",
+    "description": "Custom Soil MIP theme.",
+    "version": "1.0.0"
+}

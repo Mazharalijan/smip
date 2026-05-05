@@ -1,0 +1,412 @@
+<?php
+
+/**
+ * @file
+ * Custom hub objectives functionality.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\views\ViewExecutable;
+use Drupal\Core\Render\Markup;
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function smip_hub_objectives_form_node_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (in_array($form_id, [
+    'node_project_form',
+    'node_project_edit_form',
+    'node_initiative_form',
+    'node_initiative_edit_form',
+  ])) {
+    // Temporarily remove "project description long" from displaying on the form
+    // as it's not being used anywhere.
+    $form['field_project_description_long']['#access'] = FALSE;
+
+    $field_to_vid_mapping = [
+      'field_hub_main_objectives' => 'hub_objective',
+      'field_hub_operational_objectives' => 'hub_objective_operational',
+      'field_hub_mission_hotspots' => 'hub_objective_hotspot',
+      'field_hub_dimensions' => 'hub_objective_dimensions',
+    ];
+
+    $state_options = [
+      t('Not targeted'),
+      t('Partially targeted'),
+      t('Fully targeted'),
+    ];
+
+    foreach ($field_to_vid_mapping as $field_vid_map_key => $field_vid_map_value) {
+      /** @var \Drupal\taxonomy\TermStorageInterface $taxonomy */
+      $taxonomy = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+      $terms = $taxonomy->loadTree($field_vid_map_value);
+      $current_values = $form[$field_vid_map_key]['widget'][0]['value']['#default_value'];
+      if (!empty($current_values)) {
+        $current_values = json_decode($current_values, TRUE);
+      }
+
+      foreach ($terms as $item) {
+        /** @var \Drupal\taxonomy\TermInterface|null $term */
+        $term = $taxonomy->load($item->tid);
+
+        $form[$field_vid_map_key]['#markup'] = "<h2>{$form[$field_vid_map_key]['widget'][0]['#title']}</h2>";
+        $form[$field_vid_map_key][$field_vid_map_key . '_state_' . $term->id()] = [
+          '#type' => 'radios',
+          '#title' => $term->getName(),
+          '#options' => $state_options,
+          '#default_value' => $current_values ? $current_values[$field_vid_map_key . '_state_' . $term->id()] : [],
+        ];
+      }
+
+      // Remove text field from showing.
+      $form[$field_vid_map_key]['widget']['#access'] = FALSE;
+    }
+
+    smip_hub_objectives_add_handler($form, 'smip_hub_objectives_form_submit_handler');
+  }
+}
+
+/**
+ * Custom submit handler.
+ *
+ * @param array $form
+ *   The form.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function smip_hub_objectives_form_submit_handler(array $form, FormStateInterface $form_state): void {
+  $form_values = $form_state->getValues();
+
+  $fields_to_amend = [
+    'field_hub_main_objectives',
+    'field_hub_operational_objectives',
+    'field_hub_mission_hotspots',
+    'field_hub_dimensions',
+  ];
+
+  foreach ($fields_to_amend as $field) {
+    $data = [];
+    // Build object / array from submitted values.
+    foreach ($form_values as $key => $form_value) {
+      if (str_contains($key, $field) && $key !== $field) {
+        $data[$key] = $form_value ?: '0';
+      }
+    }
+    $json_data = json_encode($data);
+    $form_state->setValue($field, [['value' => $json_data]]);
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function smip_hub_objectives_theme($existing, $type, $theme, $path) {
+  return [
+    'smip_hub_objectives' => [
+      'variables' => [
+        'items' => [],
+        'label' => '',
+        'vocabulary' => '',
+      ],
+    ],
+  ];
+}
+
+/**
+ * Add given handler to start of submit array.
+ *
+ * @param array $form
+ *   The form array.
+ * @param string $handler
+ *   The handler to add.
+ */
+function smip_hub_objectives_add_handler(array &$form, string $handler): void {
+  foreach (array_keys($form['actions']) as $action) {
+    if ($action != 'preview' && isset($form['actions'][$action]['#type']) && $form['actions'][$action]['#type'] === 'submit') {
+      array_unshift($form['actions'][$action]['#submit'], $handler);
+    }
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function smip_hub_objectives_form_views_exposed_form_alter(&$form, FormStateInterface $form_state) {
+  $view = $form_state->getStorage('view');
+  if ($view['view']->id() === 'mission_hub') {
+    // Mission specific objectives.
+    if (isset($form['mission_specific_objectives'])) {
+      $options = smip_hub_objectives_create_term_options('hub_objective');
+      $form['mission_specific_objectives'] = [
+        '#type' => 'select',
+        '#multiple' => TRUE,
+        '#options' => $options,
+      ];
+      if (isset($form['funding_programme_target_id'])) {
+        smip_hub_objectives_hierarchy_process_taxonomy_terms_for_field($form, 'funding_programme', 'funding_programme');
+        $form['#attached']['library'][] = 'smip_hub_objectives/smip_hub_objectives';
+      }
+    }
+
+    // Mission operational objectives.
+    if (isset($form['mission_operational_objectives'])) {
+      $options = smip_hub_objectives_create_term_options('hub_objective_operational');
+      $form['mission_operational_objectives'] = [
+        '#type' => 'select',
+        '#multiple' => TRUE,
+        '#options' => $options,
+      ];
+    }
+
+    if (isset($form['mission_hub_dimensions'])) {
+      $options = smip_hub_objectives_create_term_options('hub_objective_dimensions');
+      $form['mission_hub_dimensions'] = [
+        '#type' => 'select',
+        '#multiple' => TRUE,
+        '#options' => $options,
+      ];
+    }
+  }
+
+  if (isset($form['mission_hub_hotspots'])) {
+    $options = smip_hub_objectives_create_term_options('hub_objective_hotspot');
+    $form['mission_hub_hotspots'] = [
+      '#type' => 'select',
+      '#multiple' => TRUE,
+      '#options' => $options,
+    ];
+  }
+}
+
+/**
+ * Implements hook_views_data_alter().
+ */
+function smip_hub_objectives_views_data_alter(array &$data) {
+  $data['views']['mission_specific_objectives'] = [
+    'title' => t('Mission specific objectives filter'),
+    'help' => t('Mission specific objectives filter'),
+    'filter' => [
+      'title' => t('Mission specific objectives filter'),
+      'help' => t('Mission specific objectives filter'),
+      'field' => 'field__hub_main_objectives',
+      'id' => 'mission_specific_objectives',
+    ],
+  ];
+
+  $data['views']['mission_operational_objectives'] = [
+    'title' => t('Mission operational objectives filter'),
+    'help' => t('Mission operational objectives filter'),
+    'filter' => [
+      'title' => t('Mission operational objectives filter'),
+      'help' => t('Mission operational objectives filter'),
+      'field' => 'field_hub_operational_objectives',
+      'id' => 'mission_operational_objectives',
+    ],
+  ];
+
+  $data['views']['mission_hub_dimensions'] = [
+    'title' => t('Cross-cutting dimensions filter'),
+    'help' => t('Cross-cutting dimensions filter'),
+    'filter' => [
+      'title' => t('Cross-cutting dimensions filter'),
+      'help' => t('Cross-cutting dimensions filter'),
+      'field' => 'field_hub_dimensions',
+      'id' => 'mission_hub_dimensions',
+    ],
+  ];
+
+  $data['views']['mission_hub_hotspots'] = [
+    'title' => t('Innovation hotspots filter'),
+    'help' => t('Innovation hotspots filter'),
+    'filter' => [
+      'title' => t('Innovation hotspots filter'),
+      'help' => t('Innovation hotspots filter'),
+      'field' => 'field_hub_mission_hotspots',
+      'id' => 'mission_hub_hotspots',
+    ],
+  ];
+}
+
+/**
+ * Create an options array using the given taxonomy vocabulary.
+ */
+function smip_hub_objectives_create_term_options(string $vocabulary): array {
+  $options = [];
+  /** @var \Drupal\taxonomy\TermStorageInterface $taxonomy */
+  $taxonomy = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $terms = $taxonomy->loadTree($vocabulary);
+  if (!empty($terms)) {
+    foreach ($terms as $term) {
+      $options[$term->tid] = $term->name;
+    }
+  }
+
+  return $options;
+}
+
+/**
+ * Implements hook_views_pre_render().
+ */
+function smip_hub_objectives_views_pre_render(ViewExecutable $view) {
+  if ($view->id() === 'mission_hub' && $view->current_display === 'data_export_1') {
+    $field_names = [
+      'field_hub_main_objectives',
+      'field_hub_operational_objectives',
+      'field_hub_mission_hotspots',
+      'field_hub_dimensions',
+    ];
+
+    $field_to_vid_mapping = [
+      'field_hub_main_objectives' => 'hub_objective',
+      'field_hub_operational_objectives' => 'hub_objective_operational',
+      'field_hub_mission_hotspots' => 'hub_objective_hotspot',
+      'field_hub_dimensions' => 'hub_objective_dimensions',
+    ];
+
+    $status_map = [
+      0 => 'Not targeted',
+      1 => 'Partially targeted',
+      2 => 'Fully targeted',
+    ];
+
+    /** @var \Drupal\taxonomy\TermStorageInterface $term_storage */
+    $term_storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+
+    foreach ($view->result as $row) {
+      _smip_hub_objectives_process_view_row($row, $field_names, $field_to_vid_mapping, $term_storage, $status_map);
+    }
+  }
+}
+
+/**
+ * Process a single Views result row and populate objective fields for export.
+ *
+ * Extracted to reduce cyclomatic complexity in the public hook implementation.
+ */
+function _smip_hub_objectives_process_view_row($row, array $field_names, array $field_to_vid_mapping, $term_storage, array $status_map) {
+  $entity = $row->_entity;
+  foreach ($field_names as $field_name) {
+    $vid = $field_to_vid_mapping[$field_name];
+    $json_data = _smip_hub_objectives_decode_json_field($entity, $field_name);
+    $terms = $term_storage->loadTree($vid);
+    $objectives = _smip_hub_objectives_build_objectives_string($terms, $json_data, $status_map, $field_name);
+    $row->_entity->$field_name->value = Markup::create($objectives);
+  }
+}
+
+/**
+ * Decode a JSON field safely from an entity, returning an array.
+ */
+function _smip_hub_objectives_decode_json_field($entity, $field_name) {
+  $raw_value = '';
+  if ($entity->hasField($field_name) && !$entity->get($field_name)->isEmpty()) {
+    $raw_value = (string) $entity->get($field_name)->value;
+  }
+  if ($raw_value === '') {
+    return [];
+  }
+  try {
+    if (defined('JSON_THROW_ON_ERROR')) {
+      return json_decode($raw_value, TRUE, 512, JSON_THROW_ON_ERROR);
+    }
+    $decoded = json_decode($raw_value, TRUE);
+    if (json_last_error() !== JSON_ERROR_NONE) {
+      throw new \Exception('JSON decode error: ' . json_last_error_msg());
+    }
+    return $decoded;
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('smip_hub_objectives')->warning('Failed to json_decode field %field for entity @id: @msg', [
+      '%field' => $field_name,
+      '@id' => method_exists($entity, 'id') ? $entity->id() : 'unknown',
+      '@msg' => $e->getMessage(),
+    ]);
+    return [];
+  }
+}
+
+/**
+ * Build the objectives string for display from term info and JSON state array.
+ */
+function _smip_hub_objectives_build_objectives_string(array $terms, array $json_data, array $status_map, string $field_name): string {
+  $objectives = '';
+  foreach ($terms as $term_info) {
+    $tid = $term_info->tid;
+    // Load the term entity to get the name.
+    /** @var \Drupal\taxonomy\TermInterface|null $term */
+    $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid);
+    $status_key = $field_name . '_state_' . $tid;
+    $status = !empty($json_data[$status_key]) ? $json_data[$status_key] : 0;
+    $label = $status_map[$status] ?? '';
+    $title = $term ? $term->getName() : '';
+    $objectives .= $title . ' - ' . $label . '&nbsp;&nbsp;&nbsp;';
+  }
+  return $objectives;
+}
+
+/**
+ * Processes taxonomy terms for a form field, attaching CSS classes.
+ *
+ * @param array &$form
+ *   The form array.
+ * @param string $field_name
+ *   The form field name to process.
+ * @param string $vocabulary
+ *   The vocabulary name to load terms from.
+ */
+function smip_hub_objectives_hierarchy_process_taxonomy_terms_for_field(&$form, $field_name, $vocabulary) {
+  // Check if the form field exists.
+  if (isset($form[$field_name]) || isset($form[$field_name . '_target_id'])) {
+    // Load all terms for the specified vocabulary.
+    /** @var \Drupal\taxonomy\TermStorageInterface $taxonomy */
+    $taxonomy = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+    $terms = $taxonomy->loadTree($vocabulary);
+
+    $attributes = [];
+
+    // Iterate through terms to find those with parents and/or children.
+    foreach ($terms as $term) {
+      // Get the first level parent(s).
+      /** @var \Drupal\taxonomy\TermInterface[] $first_level_parents */
+      $first_level_parents = $taxonomy->loadParents($term->tid);
+
+      // Check if the term has any children.
+      $children = $taxonomy->loadChildren($term->tid);
+
+      // Initialize class variable for CSS classes.
+      $class = '';
+      $parent_id = 0;
+
+      if (!empty($first_level_parents)) {
+        $first_parent = reset($first_level_parents);
+
+        // Check for a second level of parents (grandparents).
+        $second_level_parents = $taxonomy->loadParents($first_parent->id());
+        $class = 'is-child';
+
+        // Assign CSS classes based on parent levels.
+        if (!empty($second_level_parents)) {
+          $class = 'is-child';
+          $parent_id = $first_parent->id();
+        }
+        elseif (!empty($children)) {
+
+          // Assign as parent only if it has children.
+          $class = 'is-parent';
+        }
+      }
+      elseif (!empty($children)) {
+        // No parents, so this term is a top-level term.
+        $class = 'is-top-level';
+      }
+
+      // Store the class in the attributes array for this term.
+      $attributes[$term->tid] = [
+        'data-term-class' => $class,
+        'data-parent-id' => $parent_id,
+      ];
+    }
+    // Attach attributes to the form's Drupal settings.
+    $form['#attached']['drupalSettings']['smip_hub_objectives']['optionsAttributes'][$field_name] = $attributes;
+  }
+}

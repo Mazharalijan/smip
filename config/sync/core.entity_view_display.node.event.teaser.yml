@@ -1,0 +1,65 @@
+uuid: 9770f1ea-51bc-4d64-9ba2-c3473660cad3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.event.field_event_address
+    - field.field.node.event.field_event_date
+    - field.field.node.event.field_event_description
+    - field.field.node.event.field_event_email
+    - field.field.node.event.field_event_image
+    - field.field.node.event.field_event_lead_organisation
+    - field.field.node.event.field_event_logo_disclaimer
+    - field.field.node.event.field_event_organisation
+    - field.field.node.event.field_event_type
+    - field.field.node.event.field_event_website
+    - field.field.node.event.field_event_your_name
+    - field.field.node.event.field_location
+    - field.field.node.event.field_meta_tags
+    - node.type.event
+  module:
+    - address
+    - datetime_range
+    - user
+id: node.event.teaser
+targetEntityType: node
+bundle: event
+mode: teaser
+content:
+  field_event_address:
+    type: address_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_event_date:
+    type: daterange_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: medium_date_only
+      from_to: both
+      separator: '-'
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_event_description: true
+  field_event_email: true
+  field_event_image: true
+  field_event_lead_organisation: true
+  field_event_logo_disclaimer: true
+  field_event_organisation: true
+  field_event_type: true
+  field_event_website: true
+  field_event_your_name: true
+  field_location: true
+  field_meta_tags: true
+  langcode: true

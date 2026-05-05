@@ -1,0 +1,20 @@
+uuid: 2690e5d1-ffc1-4610-957f-c7fad6d131df
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - media
+id: media.field_document_publication_date
+field_name: field_document_publication_date
+entity_type: media
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

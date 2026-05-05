@@ -1,0 +1,21 @@
+uuid: ebb835c7-4514-4480-a140-21c70e6b7983
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_funding_sources_level
+    - node.type.initiative
+  module:
+    - options
+id: node.initiative.field_funding_sources_level
+field_name: field_funding_sources_level
+entity_type: node
+bundle: initiative
+label: 'Funding sources level'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,3 @@
+_core:
+  default_config_hash: rm-nxB1waR6-eHDECgSEi5ljMpuFOAAr8J2evIWATX4
+validationEndpoint: 'https://webtools.europa.eu/rest/captcha/verify'

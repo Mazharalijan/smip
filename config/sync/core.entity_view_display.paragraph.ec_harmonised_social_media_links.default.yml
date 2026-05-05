@@ -1,0 +1,36 @@
+uuid: ace666ee-4976-4509-826a-f210fb08aa1d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.ec_harmonised_social_media_links.field_ec_h_social_media_link
+    - field.field.paragraph.ec_harmonised_social_media_links.field_ec_h_social_media_type
+    - paragraphs.paragraphs_type.ec_harmonised_social_media_links
+  module:
+    - link
+    - options
+id: paragraph.ec_harmonised_social_media_links.default
+targetEntityType: paragraph
+bundle: ec_harmonised_social_media_links
+mode: default
+content:
+  field_ec_h_social_media_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_ec_h_social_media_type:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

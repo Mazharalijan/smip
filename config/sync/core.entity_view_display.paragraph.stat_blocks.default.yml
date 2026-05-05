@@ -1,0 +1,24 @@
+uuid: 96582135-cf15-4767-bf09-31de7bdf4080
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stat_blocks.field_stat_blocks
+    - paragraphs.paragraphs_type.stat_blocks
+  module:
+    - entity_reference_revisions
+id: paragraph.stat_blocks.default
+targetEntityType: paragraph
+bundle: stat_blocks
+mode: default
+content:
+  field_stat_blocks:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

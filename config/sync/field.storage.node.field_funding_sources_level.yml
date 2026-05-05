@@ -1,0 +1,30 @@
+uuid: 2c7602d8-94f0-4d76-ba79-bd8be21c8b74
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_funding_sources_level
+field_name: field_funding_sources_level
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: national
+      label: National
+    -
+      value: regional
+      label: Regional
+    -
+      value: local
+      label: Local
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

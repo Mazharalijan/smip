@@ -1,0 +1,15 @@
+uuid: 6d006c83-ec20-4cdc-8001-13635c55427b
+langcode: en
+status: true
+dependencies: {  }
+name: project_logo
+label: 'Project logo'
+effects:
+  93dff34b-2483-4c5e-98b7-ded8daafe21a:
+    uuid: 93dff34b-2483-4c5e-98b7-ded8daafe21a
+    id: image_scale
+    weight: 1
+    data:
+      width: 200
+      height: 100
+      upscale: false

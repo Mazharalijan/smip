@@ -1,0 +1,29 @@
+uuid: 0773180f-4347-4b41-8278-8aaac230c2c7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.embed_video.field_video
+    - paragraphs.paragraphs_type.embed_video
+  module:
+    - media_library
+id: paragraph.embed_video.default
+targetEntityType: paragraph
+bundle: embed_video
+mode: default
+content:
+  field_video:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  translation:
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

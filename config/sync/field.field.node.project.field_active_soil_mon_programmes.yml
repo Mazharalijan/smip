@@ -1,0 +1,23 @@
+uuid: ab7bb3fc-a47e-4f83-9d90-a2c86b7c8e3e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_active_soil_mon_programmes
+    - node.type.project
+id: node.project.field_active_soil_mon_programmes
+field_name: field_active_soil_mon_programmes
+entity_type: node
+bundle: project
+label: 'Active soil monitoring programmes'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

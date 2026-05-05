@@ -1,0 +1,22 @@
+uuid: 6e153255-c27a-44e4-936d-89ec018720ad
+langcode: en
+status: true
+dependencies:
+  theme:
+    - ec_harmonised
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: ec_harmonised_primary_local_tasks
+theme: ec_harmonised
+region: highlighted
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

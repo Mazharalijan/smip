@@ -1,0 +1,9 @@
+uuid: 6143f538-8e2c-46a3-9521-14db6b29f2ee
+langcode: en
+status: true
+dependencies: {  }
+name: 'Hub objective - hotspot'
+vid: hub_objective_hotspot
+description: null
+weight: 0
+new_revision: false

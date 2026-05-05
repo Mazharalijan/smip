@@ -1,0 +1,22 @@
+uuid: 1687b73a-72ce-4d06-98d1-84daf4991e18
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - ec_harmonised
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: ec_harmonised_help
+theme: ec_harmonised
+region: header
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

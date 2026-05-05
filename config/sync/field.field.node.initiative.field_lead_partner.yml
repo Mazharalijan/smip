@@ -1,0 +1,19 @@
+uuid: 85fe59e3-d6bd-4157-8584-c863f9a8a058
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead_partner
+    - node.type.initiative
+id: node.initiative.field_lead_partner
+field_name: field_lead_partner
+entity_type: node
+bundle: initiative
+label: 'Lead organisation'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

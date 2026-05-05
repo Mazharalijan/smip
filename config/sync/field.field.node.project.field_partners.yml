@@ -1,0 +1,73 @@
+uuid: 8aecaed4-281e-4bf9-ad6b-e40f69c55a6f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_partners
+    - node.type.project
+    - paragraphs.paragraphs_type.partner
+  module:
+    - entity_reference_revisions
+id: node.project.field_partners
+field_name: field_partners
+entity_type: node
+bundle: project
+label: Partners
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      partner: partner
+    negate: 0
+    target_bundles_drag_drop:
+      2_column_layout:
+        weight: 16
+        enabled: false
+      document:
+        weight: 17
+        enabled: false
+      ec_harmonised_image:
+        weight: 18
+        enabled: false
+      ec_harmonised_social_media_links:
+        weight: 19
+        enabled: false
+      ec_harmonised_text:
+        weight: 20
+        enabled: false
+      ec_harmonised_webform:
+        weight: 21
+        enabled: false
+      embed_audio:
+        weight: 22
+        enabled: false
+      embed_video:
+        weight: 23
+        enabled: false
+      feature:
+        weight: 24
+        enabled: false
+      list_with_illustrations:
+        weight: 26
+        enabled: false
+      list_with_illustrations_item:
+        weight: 27
+        enabled: false
+      listing_block:
+        weight: 25
+        enabled: false
+      partner:
+        weight: 28
+        enabled: true
+      stat_block:
+        weight: 29
+        enabled: false
+      stat_blocks:
+        weight: 30
+        enabled: false
+field_type: entity_reference_revisions

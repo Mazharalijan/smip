@@ -1,0 +1,10 @@
+uuid: 1c752de0-a0da-4835-9038-7b5842613aca
+langcode: en
+status: true
+dependencies: {  }
+id: list_with_illustrations
+label: 'Horizontal list with illustrations'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

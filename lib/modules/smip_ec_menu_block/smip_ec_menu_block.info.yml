@@ -1,0 +1,5 @@
+name: 'Soil MIP EC Menu Block'
+description: Provides enhancements and fixes for content.
+package: EC
+type: module
+core_version_requirement: '^9 || ^10'

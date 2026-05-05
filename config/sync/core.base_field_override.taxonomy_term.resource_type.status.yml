@@ -1,0 +1,22 @@
+uuid: 5188aa07-bf72-4bd6-b9c4-34b0994faae8
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.resource_type
+id: taxonomy_term.resource_type.status
+field_name: status
+entity_type: taxonomy_term
+bundle: resource_type
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

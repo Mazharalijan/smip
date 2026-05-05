@@ -1,0 +1,9 @@
+uuid: c39be414-79f4-410b-b8bb-a8986c8df80f
+langcode: en
+status: true
+dependencies: {  }
+name: 'Stakeholder type'
+vid: stakeholder_type
+description: null
+weight: 0
+new_revision: false

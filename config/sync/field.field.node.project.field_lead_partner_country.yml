@@ -1,0 +1,19 @@
+uuid: b3affa8e-cb6b-4d46-a0b4-b2b55a0a5df9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead_partner_country
+    - node.type.project
+id: node.project.field_lead_partner_country
+field_name: field_lead_partner_country
+entity_type: node
+bundle: project
+label: 'Lead partner country'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

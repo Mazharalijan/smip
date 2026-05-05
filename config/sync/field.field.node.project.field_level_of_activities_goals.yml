@@ -1,0 +1,21 @@
+uuid: 34e18385-4738-4b64-8f7b-33416bf93fb2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_level_of_activities_goals
+    - node.type.project
+  module:
+    - options
+id: node.project.field_level_of_activities_goals
+field_name: field_level_of_activities_goals
+entity_type: node
+bundle: project
+label: 'Level of activities or goals'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

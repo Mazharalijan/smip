@@ -1,0 +1,19 @@
+uuid: 75a6bef8-50f8-434e-be6d-5035d22a04af
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_hub_mission_hotspots
+field_name: field_hub_mission_hotspots
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

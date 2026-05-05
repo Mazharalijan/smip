@@ -1,0 +1,23 @@
+uuid: 845c62e0-752f-45df-b556-2fff0ea9a0a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_peer_reviewed_publications
+    - node.type.initiative
+id: node.initiative.field_peer_reviewed_publications
+field_name: field_peer_reviewed_publications
+entity_type: node
+bundle: initiative
+label: 'Peer-reviewed scientific publications'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

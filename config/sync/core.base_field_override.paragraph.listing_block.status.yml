@@ -1,0 +1,22 @@
+uuid: f5e1fdb4-749e-4c84-95b5-d74ca605ec5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.listing_block
+id: paragraph.listing_block.status
+field_name: status
+entity_type: paragraph
+bundle: listing_block
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

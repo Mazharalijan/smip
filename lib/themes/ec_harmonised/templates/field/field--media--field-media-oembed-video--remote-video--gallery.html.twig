@@ -1,0 +1,60 @@
+{#
+/**
+ * @file
+ * Theme override for a field.
+ *
+ * To override output, copy the "field.html.twig" from the templates directory
+ * to your theme's directory and customize it, just like customizing other
+ * Drupal templates such as page.html.twig or node.html.twig.
+ *
+ * Instead of overriding the theming for all fields, you can also just override
+ * theming for a subset of fields using
+ * @link themeable Theme hook suggestions. @endlink For example,
+ * here are some theme hook suggestions that can be used for a field_foo field
+ * on an article node type:
+ * - field--node--field-foo--article.html.twig
+ * - field--node--field-foo.html.twig
+ * - field--node--article.html.twig
+ * - field--field-foo.html.twig
+ * - field--text-with-summary.html.twig
+ * - field.html.twig
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the containing element.
+ * - label_hidden: Whether to show the field label or not.
+ * - title_attributes: HTML attributes for the title.
+ * - label: The label for the field.
+ * - multiple: TRUE if a field can contain multiple items.
+ * - items: List of all the field items. Each item contains:
+ *   - attributes: List of HTML attributes for each item.
+ *   - content: The field item's content.
+ * - entity_type: The entity type to which the field belongs.
+ * - field_name: The name of the field.
+ * - field_type: The type of the field.
+ * - label_display: The display settings for the label.
+ *
+ * @see template_preprocess_field()
+ */
+#}
+{% if items is iterable %}
+  {% for item in items %}
+    <li class="paragraph paragraph--type--ec-harmonised-image paragraph--view-mode--gallery ecl-gallery__item">
+      {% set video_url = item.content['#attributes'].src %}
+      {% set video_title = item.content['#attributes'].title %}
+      <a href="{{ video_url }}" data-ecl-gallery-item-embed-src="{{ video_url }}" data-ecl-gallery-item="" class="ecl-gallery__item-link" aria-label="{{ video_title }}">
+        <figure class="ecl-gallery__image-container">
+          <div class="ecl-gallery__item-icon-wrapper"><svg class="ecl-icon ecl-icon--l ecl-icon--inverted ecl-gallery__item-icon" focusable="false" aria-hidden="true"><use xlink:href="/themes/custom/ec_harmonised/assets/icons.148a2e16.svg#play-filled"></use></svg></div>
+          <picture class="ecl-picture ecl-gallery__picture" alt="{{ video_title }}">
+            <img loading="lazy" class="ecl-gallery__image" src="{{ item.content['#attributes'].thumbnail }}" alt="" />
+          </picture>
+          <figcaption class="ecl-gallery__description" data-ecl-gallery-description="">
+            <svg class="ecl-icon ecl-icon--l ecl-gallery__description-icon" focusable="false" aria-hidden="true">
+              <use xlink:href="/themes/custom/ec_harmonised/assets/icons.148a2e16.svg#video"></use>
+            </svg>{{ video_title }}
+            <span class="ecl-gallery__meta" data-ecl-gallery-meta=""></span>
+          </figcaption>
+        </figure>
+      </a>
+    </li>
+  {% endfor %}
+{% endif %}

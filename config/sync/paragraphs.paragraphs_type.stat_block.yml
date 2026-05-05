@@ -1,0 +1,10 @@
+uuid: 9da2717e-df91-4e14-9bec-84c90dfd201e
+langcode: en
+status: true
+dependencies: {  }
+id: stat_block
+label: 'Stat block'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

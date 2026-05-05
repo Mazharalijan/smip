@@ -1,0 +1,18 @@
+uuid: f70d040f-68f1-4cb4-ac51-d50aef89e569
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.list_with_illustrations
+id: paragraph.list_with_illustrations.created
+field_name: created
+entity_type: paragraph
+bundle: list_with_illustrations
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

@@ -1,0 +1,21 @@
+uuid: 38c4634a-7a61-4ea9-a3a3-4c1228f23a41
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_ambassador_country
+field_name: field_ambassador_country
+entity_type: node
+type: list_string
+settings:
+  allowed_values: {  }
+  allowed_values_function: smip_core_country_list
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

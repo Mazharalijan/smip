@@ -1,0 +1,9 @@
+uuid: 6f715330-50b7-4600-8c6f-c18151022afd
+langcode: en
+status: true
+dependencies: {  }
+id: lt
+label: Lithuanian
+direction: ltr
+weight: 3
+locked: false

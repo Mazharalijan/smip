@@ -1,0 +1,19 @@
+uuid: 23f30531-7a71-4596-8c05-19acc470aa81
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_objective_colour
+    - taxonomy.vocabulary.hub_objective
+id: taxonomy_term.hub_objective.field_objective_colour
+field_name: field_objective_colour
+entity_type: taxonomy_term
+bundle: hub_objective
+label: Colour
+description: 'Colour value can be in hex (<code>#123abc</code>), rgb (<code>rgb(255, 255, 0)</code>) or rgba (<code>rgba(255, 255, 0, 0.5)</code>)'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

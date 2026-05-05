@@ -1,0 +1,21 @@
+uuid: 84cfa779-814d-4be8-aba0-8295be0eeb84
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_document_file_type
+    - media.type.document
+  module:
+    - options
+id: media.document.field_document_file_type
+field_name: field_document_file_type
+entity_type: media
+bundle: document
+label: 'File type'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

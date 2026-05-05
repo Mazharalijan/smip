@@ -1,0 +1,9 @@
+uuid: 2c58b9fe-76ac-4297-8a2d-7d2f9c50a044
+langcode: en
+status: true
+dependencies: {  }
+name: 'Type of land use'
+vid: type_of_land_use
+description: null
+weight: 0
+new_revision: false

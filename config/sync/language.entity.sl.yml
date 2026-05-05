@@ -1,0 +1,9 @@
+uuid: 442e58e8-e35a-4ce9-ab4e-6af9d2f6ea42
+langcode: en
+status: true
+dependencies: {  }
+id: sl
+label: Slovenian
+direction: ltr
+weight: 9
+locked: false

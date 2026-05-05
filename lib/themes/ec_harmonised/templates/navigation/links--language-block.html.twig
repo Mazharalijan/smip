@@ -1,0 +1,87 @@
+{#
+/**
+ * @file
+ * Theme override for a set of links.
+ *
+ * Available variables:
+ * - attributes: Attributes for the UL containing the list of links.
+ * - links: Links to be output.
+ *   Each link will have the following elements:
+ *   - link: (optional) A render array that returns a link. See
+ *     template_preprocess_links() for details how it is generated.
+ *   - text: The link text.
+ *   - attributes: HTML attributes for the list item element.
+ *   - text_attributes: (optional) HTML attributes for the span element if no
+ *     'url' was supplied.
+ * - heading: (optional) A heading to precede the links.
+ *   - text: The heading text.
+ *   - level: The heading level (e.g. 'h2', 'h3').
+ *   - attributes: (optional) A keyed list of attributes for the heading.
+ *   If the heading is a string, it will be used as the text of the heading and
+ *   the level will default to 'h2'.
+ *
+ *   Headings should be used on navigation menus and any list of links that
+ *   consistently appears on multiple pages. To make the heading invisible use
+ *   the 'visually-hidden' CSS class. Do not use 'display:none', which
+ *   removes it from screen readers and assistive technology. Headings allow
+ *   screen reader and keyboard only users to navigate to or skip the links.
+ *   See http://juicystudio.com/article/screen-readers-display-none.php and
+ *   http://www.w3.org/TR/WCAG-TECHS/H42.html for more information.
+ *
+ * @see template_preprocess_links()
+ */
+#}
+{% if links -%}
+  {% set links_first_half = links|slice(0, (links|length / 2)|round) %}
+  {% set links_second_half = links|slice((links|length / 2)|round) %}
+  <div class="ecl-row ecl-language-list__eu">
+    <div class="ecl-language-list__column ecl-col-12 ecl-col-l-4 ecl-offset-l-2 ecl-col-m-5 ecl-offset-m-1">
+      <ul{{ attributes.addClass('ecl-language-list__list') }}>
+        {%- for item in links_first_half -%}
+          <li{{ item.attributes.addClass('ecl-language-list__item') }}>
+            {%- if item.link -%}
+              {% if item['attributes'].hasClass('ecl-language-list__item--is-active') %}
+                <a href="{{ item.link['#url'].toString() }}" class="{{ item.link['#options']['attributes']['class']|join(' ') }}" hreflang="{{ item.attributes.hreflang }}" data-drupal-link-system-path="{{ item.attributes['data-drupal-link-system-path']|raw }}">
+                  <span class="ecl-link__label">{{ item.text }}</span>
+                  <svg class="ecl-icon ecl-icon--xs ecl-link__icon" focusable="false" aria-hidden="true">
+                    <use xlink:href="/{{ basetheme_directory }}/assets/icons.148a2e16.svg#check"></use>
+                  </svg>
+                </a>
+              {% else %}
+                {{ item.link }}
+              {% endif %}
+            {%- elseif item.text_attributes -%}
+              <span{{ item.text_attributes }}>{{ item.text }}</span>
+            {%- else -%}
+              {{ item.text }}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="ecl-language-list__column ecl-col-12 ecl-col-l-4 ecl-col-m-5">
+      <ul{{ attributes.addClass('ecl-language-list__list') }}>
+        {%- for item in links_second_half -%}
+          <li{{ item.attributes.addClass('ecl-language-list__item') }}>
+            {%- if item.link -%}
+              {% if item['attributes'].hasClass('ecl-language-list__item--is-active') %}
+                <a href="{{ item.link['#url'].toString() }}" class="{{ item.link['#options']['attributes']['class']|join(' ') }}" hreflang="{{ item.attributes.hreflang }}" data-drupal-link-system-path="{{ item.attributes['data-drupal-link-system-path']|raw }}">
+                  <span class="ecl-link__label">{{ item.text }}</span>
+                  <svg class="ecl-icon ecl-icon--xs ecl-link__icon" focusable="false" aria-hidden="true">
+                    <use xlink:href="/{{ basetheme_directory }}/assets/icons.148a2e16.svg#check"></use>
+                  </svg>
+                </a>
+              {% else %}
+                {{ item.link }}
+              {% endif %}
+            {%- elseif item.text_attributes -%}
+              <span{{ item.text_attributes }}>{{ item.text }}</span>
+            {%- else -%}
+              {{ item.text }}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif %}

@@ -1,0 +1,14 @@
+uuid: 5fe20145-0ea3-41e3-aa8f-70332238cf64
+langcode: en
+status: true
+dependencies: {  }
+id: openstreetmap
+label: OpenStreetMap
+plugin: openstreetmap
+configuration:
+  throttle:
+    period: 2
+    limit: 1
+  rootUrl: 'https://nominatim.openstreetmap.org'
+  userAgent: '*'
+  referer: '*'

@@ -1,0 +1,35 @@
+uuid: 0e428f58-edc6-4731-a2c8-5d5f4bb964be
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.home_page.field_banner_background_image
+    - field.field.node.home_page.field_banner_cta
+    - field.field.node.home_page.field_banner_enable
+    - field.field.node.home_page.field_banner_text
+    - field.field.node.home_page.field_banner_title
+    - field.field.node.home_page.field_dynamic_content
+    - field.field.node.home_page.field_meta_tags
+    - node.type.home_page
+  module:
+    - user
+id: node.home_page.teaser
+targetEntityType: node
+bundle: home_page
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_banner_background_image: true
+  field_banner_cta: true
+  field_banner_enable: true
+  field_banner_text: true
+  field_banner_title: true
+  field_dynamic_content: true
+  field_meta_tags: true
+  langcode: true

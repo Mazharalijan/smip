@@ -1,0 +1,20 @@
+uuid: 7be41b0e-5144-40b0-a7aa-687dc2f7e5c4
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_bus_plans_market_research
+field_name: field_bus_plans_market_research
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

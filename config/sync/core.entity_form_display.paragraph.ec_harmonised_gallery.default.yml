@@ -1,0 +1,37 @@
+uuid: 7d8ad221-417d-4466-ab0d-dc8380f44ee1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.ec_harmonised_gallery.field_gallery_items
+    - paragraphs.paragraphs_type.ec_harmonised_gallery
+  module:
+    - paragraphs
+id: paragraph.ec_harmonised_gallery.default
+targetEntityType: paragraph
+bundle: ec_harmonised_gallery
+mode: default
+content:
+  field_gallery_items:
+    type: paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        convert: '0'
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,24 @@
+uuid: 8a7c9f1a-714d-4f14-9e34-6ab9c8368bf6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hub_key_words
+    - filter.format.plain_text
+    - node.type.initiative
+  module:
+    - text
+id: node.initiative.field_hub_key_words
+field_name: field_hub_key_words
+entity_type: node
+bundle: initiative
+label: 'Key words'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - plain_text
+field_type: text_long

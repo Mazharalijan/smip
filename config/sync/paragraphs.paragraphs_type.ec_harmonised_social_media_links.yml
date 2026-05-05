@@ -1,0 +1,10 @@
+uuid: 95657577-02f4-43de-91cb-dfcb17e890de
+langcode: en
+status: true
+dependencies: {  }
+id: ec_harmonised_social_media_links
+label: 'Social media links'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

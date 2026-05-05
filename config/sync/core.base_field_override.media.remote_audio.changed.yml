@@ -1,0 +1,18 @@
+uuid: 12a553d4-f836-4264-9949-e879c76864de
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.remote_audio
+id: media.remote_audio.changed
+field_name: changed
+entity_type: media
+bundle: remote_audio
+label: Changed
+description: 'The time the media item was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

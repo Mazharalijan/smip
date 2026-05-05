@@ -1,0 +1,18 @@
+uuid: 38a9aba3-f84e-4e11-9ebe-204727ecfd27
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective_hotspot
+id: taxonomy_term.hub_objective_hotspot.changed
+field_name: changed
+entity_type: taxonomy_term
+bundle: hub_objective_hotspot
+label: Changed
+description: 'The time that the term was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

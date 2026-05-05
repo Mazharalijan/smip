@@ -1,0 +1,18 @@
+uuid: 6213206d-beaa-4fbc-af4c-066b1f7a5fff
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.2_column_layout
+id: paragraph.2_column_layout.created
+field_name: created
+entity_type: paragraph
+bundle: 2_column_layout
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

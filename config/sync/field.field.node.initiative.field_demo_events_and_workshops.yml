@@ -1,0 +1,23 @@
+uuid: 28c16527-2988-45b2-a4ad-efe545ced745
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_demo_events_and_workshops
+    - node.type.initiative
+id: node.initiative.field_demo_events_and_workshops
+field_name: field_demo_events_and_workshops
+entity_type: node
+bundle: initiative
+label: 'Demonstration events and workshops'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,123 @@
+uuid: 75435e1d-43d8-43af-a005-1d968ff16a79
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.initiative.field_acronym
+    - field.field.node.initiative.field_active_soil_mon_programmes
+    - field.field.node.initiative.field_bus_plans_market_research
+    - field.field.node.initiative.field_country
+    - field.field.node.initiative.field_datasets
+    - field.field.node.initiative.field_demo_events_and_workshops
+    - field.field.node.initiative.field_document_link
+    - field.field.node.initiative.field_eu_contribution
+    - field.field.node.initiative.field_funding_programme
+    - field.field.node.initiative.field_funding_sources_level
+    - field.field.node.initiative.field_funding_sources_type
+    - field.field.node.initiative.field_hub_dimensions
+    - field.field.node.initiative.field_hub_key_words
+    - field.field.node.initiative.field_hub_main_objectives
+    - field.field.node.initiative.field_hub_mission_hotspots
+    - field.field.node.initiative.field_hub_operational_objectives
+    - field.field.node.initiative.field_hub_results
+    - field.field.node.initiative.field_lead_institution_website
+    - field.field.node.initiative.field_lead_partner
+    - field.field.node.initiative.field_lead_partner_contact
+    - field.field.node.initiative.field_lead_partner_country
+    - field.field.node.initiative.field_level_of_activities_goals
+    - field.field.node.initiative.field_meta_tags
+    - field.field.node.initiative.field_methodology_analysis
+    - field.field.node.initiative.field_name_native_language
+    - field.field.node.initiative.field_networking_events
+    - field.field.node.initiative.field_on_field_sites
+    - field.field.node.initiative.field_on_field_sites_location
+    - field.field.node.initiative.field_patents_industrial_designs
+    - field.field.node.initiative.field_peer_reviewed_publications
+    - field.field.node.initiative.field_project_description
+    - field.field.node.initiative.field_project_description_long
+    - field.field.node.initiative.field_project_lead_partner_type
+    - field.field.node.initiative.field_project_logo
+    - field.field.node.initiative.field_project_teaser_description
+    - field.field.node.initiative.field_project_website
+    - field.field.node.initiative.field_promotion_activities
+    - field.field.node.initiative.field_prototypes
+    - field.field.node.initiative.field_reports
+    - field.field.node.initiative.field_social_media_links
+    - field.field.node.initiative.field_soil_educational_materials
+    - field.field.node.initiative.field_sources_of_information
+    - field.field.node.initiative.field_stakeholder_type
+    - field.field.node.initiative.field_start_day
+    - field.field.node.initiative.field_success_story
+    - field.field.node.initiative.field_thematic_groups
+    - field.field.node.initiative.field_toolboxes_and_models
+    - field.field.node.initiative.field_total_budget
+    - field.field.node.initiative.field_training_events_coaching
+    - field.field.node.initiative.field_type_of_land_use
+    - field.field.node.initiative.field_web_platforms_and_apps
+    - node.type.initiative
+  module:
+    - user
+id: node.initiative.teaser
+targetEntityType: node
+bundle: initiative
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_acronym: true
+  field_active_soil_mon_programmes: true
+  field_bus_plans_market_research: true
+  field_country: true
+  field_datasets: true
+  field_demo_events_and_workshops: true
+  field_document_link: true
+  field_eu_contribution: true
+  field_funding_programme: true
+  field_funding_sources_level: true
+  field_funding_sources_type: true
+  field_hub_dimensions: true
+  field_hub_key_words: true
+  field_hub_main_objectives: true
+  field_hub_mission_hotspots: true
+  field_hub_operational_objectives: true
+  field_hub_results: true
+  field_lead_institution_website: true
+  field_lead_partner: true
+  field_lead_partner_contact: true
+  field_lead_partner_country: true
+  field_level_of_activities_goals: true
+  field_meta_tags: true
+  field_methodology_analysis: true
+  field_name_native_language: true
+  field_networking_events: true
+  field_on_field_sites: true
+  field_on_field_sites_location: true
+  field_patents_industrial_designs: true
+  field_peer_reviewed_publications: true
+  field_project_description: true
+  field_project_description_long: true
+  field_project_lead_partner_type: true
+  field_project_logo: true
+  field_project_teaser_description: true
+  field_project_website: true
+  field_promotion_activities: true
+  field_prototypes: true
+  field_reports: true
+  field_social_media_links: true
+  field_soil_educational_materials: true
+  field_sources_of_information: true
+  field_stakeholder_type: true
+  field_start_day: true
+  field_success_story: true
+  field_thematic_groups: true
+  field_toolboxes_and_models: true
+  field_total_budget: true
+  field_training_events_coaching: true
+  field_type_of_land_use: true
+  field_web_platforms_and_apps: true
+  langcode: true

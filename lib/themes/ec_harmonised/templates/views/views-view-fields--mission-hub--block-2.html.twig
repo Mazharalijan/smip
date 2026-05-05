@@ -1,0 +1,41 @@
+<div class="project-details project-details--upper">
+    <div class="ecl-container">
+        <div class="ecl-row">
+            {% if fields['field_project_logo'].content|trim %}
+            <div class="ecl-col-12 ecl-col-l-4">
+                <div class="project-details--image">{{ fields['field_project_logo'].content }}</div>
+            </div>
+            <div class="ecl-col-12 ecl-col-l-8">
+            {% else %}
+            <div class="ecl-col-12">
+            {% endif %}
+            <div>
+                <div class="project-details--acronym">{{ fields['field_acronym'].content }}</div>
+                <div class="project-details--date"><img class="text-icon" src="/themes/custom/ec_harmonised/assets/icon-resources-clock.png">{{ fields['field_start_day'].content }} {% if fields['field_end_date'].content|trim %} - {{ fields['field_end_date'].content }} {% endif %}</div>
+            </div>
+            <div class="project-details--title">{{ fields['title'].content }}</div>
+            </div> 
+        </div>
+    </div>
+</div>
+<div class="project-details project-details--lower">
+    <div class="ecl-container">
+        <div class="ecl-row">
+            <span class="project-details--budget"><strong> Total cost</strong> € {{ fields['field_total_budget'].content }}</span>
+            <span class="project-details--eu"><strong>EU contribution</strong> € {{ fields['field_eu_contribution'].content }}</span>
+
+            {% set originalvalues = fields['field_funding_programme'].content|trim %}
+            {% set funding_values = originalvalues|lower %}
+            {% set replaced_lower = funding_values|replace({'mission soil': 'horizon europe - Mission Soil'}) %}
+            {% if replaced_lower != funding_values %}
+              {% set output_programme = replaced_lower|title %}
+            {% else %}
+              {% set output_programme = originalvalues %}
+            {% endif %}
+
+            <span class="project-details--programme">
+                <strong>Funding Programme</strong> {{ output_programme }}
+            </span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+uuid: e0141ae6-bd6e-4916-8c34-da75442b6982
+langcode: en
+status: true
+dependencies: {  }
+id: remote_audio
+label: 'Remote audio'
+description: ''
+providers:
+  - SoundCloud

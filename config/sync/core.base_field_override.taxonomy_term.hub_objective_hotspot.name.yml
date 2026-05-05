@@ -1,0 +1,18 @@
+uuid: bdcf012e-3456-488c-81fd-7b3215a7e593
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective_hotspot
+id: taxonomy_term.hub_objective_hotspot.name
+field_name: name
+entity_type: taxonomy_term
+bundle: hub_objective_hotspot
+label: Name
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: 7d6b3e9a-450e-47b0-b13e-ffc4c1119300
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_eu_contribution
+    - node.type.initiative
+id: node.initiative.field_eu_contribution
+field_name: field_eu_contribution
+entity_type: node
+bundle: initiative
+label: 'EU contribution, EUR'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

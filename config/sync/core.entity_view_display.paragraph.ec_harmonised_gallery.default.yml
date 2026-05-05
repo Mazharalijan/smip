@@ -1,0 +1,24 @@
+uuid: 27876e92-b3ac-480a-9597-7fa133c528a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.ec_harmonised_gallery.field_gallery_items
+    - paragraphs.paragraphs_type.ec_harmonised_gallery
+  module:
+    - entity_reference_revisions
+id: paragraph.ec_harmonised_gallery.default
+targetEntityType: paragraph
+bundle: ec_harmonised_gallery
+mode: default
+content:
+  field_gallery_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: gallery
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

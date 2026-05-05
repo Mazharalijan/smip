@@ -1,0 +1,23 @@
+uuid: 8860be5e-863e-4b1e-acd3-20646128f5dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_soil_educational_materials
+    - node.type.project
+id: node.project.field_soil_educational_materials
+field_name: field_soil_educational_materials
+entity_type: node
+bundle: project
+label: 'Soil educational materials'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

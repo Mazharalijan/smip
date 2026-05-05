@@ -1,0 +1,12 @@
+<div{{ attributes.addClass('ecl-site-header__login-container') }}>
+  {% for key,value in links %}
+    <a class="ecl-button ecl-button--ghost ecl-site-header__login-toggle" href="{{ value.url }}">
+      {% if loop.index0 == 1 %}
+        <svg class="ecl-icon ecl-icon--s ecl-site-header__icon" focusable="false" aria-hidden="true">
+          <use xlink:href="/themes/custom/ec_harmonised/assets/icons.148a2e16.svg#log-in"></use>
+        </svg>
+      {% endif %}
+      {{ value.text }}
+    </a>
+  {% endfor %}
+</div>

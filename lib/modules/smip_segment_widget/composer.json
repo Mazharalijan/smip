@@ -1,0 +1,6 @@
+{
+    "name": "ricardo/smip_segment_widget",
+    "type": "drupal-custom-module",
+    "description": "Provides custom field formatter for taxonomy terms.",
+    "version": "1.0.0"
+}

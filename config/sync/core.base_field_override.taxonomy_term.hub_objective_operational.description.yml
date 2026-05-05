@@ -1,0 +1,20 @@
+uuid: a57a2c86-11b3-4e69-b7b7-ad70e69b5326
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective_operational
+  module:
+    - text
+id: taxonomy_term.hub_objective_operational.description
+field_name: description
+entity_type: taxonomy_term
+bundle: hub_objective_operational
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

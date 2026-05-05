@@ -1,0 +1,41 @@
+{% extends 'node.html.twig' %}
+
+{% block node_content %}
+  {{ attach_library('smip/hub') }}
+
+
+
+
+
+  <div class="hub__header ecl-row">
+    <div class="ecl-col-m-6 ecl-col-l-8 project-listing--description">
+      {{ content.field_project_description }}
+    </div>
+    <div class="ecl-col-m-6 ecl-col-l-4 hub__details">
+      {{ content.field_funding_call_for_proposal }}
+      <div class="project-listing--thematic-groups"> {{ content.field_thematic_groups}}  </div>
+      {{ content.field_social_media_links }}
+      {% if node.field_project_database_website.uri %}
+      <div><a class="project-listing--database" href="{{ node.field_project_database_website.uri }}">{{ 'Project database'|t }}</a></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <h2>{{ 'Project contribution to Mission Soil’s:'|t }}</h2>
+  {{ content.field_hub_main_objectives }}
+
+  <div class="ecl-row">
+    <div class="ecl-col-m-12 ecl-col-l-4">
+      {{ content.field_hub_operational_objectives }}
+    </div>
+    <div class="ecl-col-m-6 ecl-col-l-4">
+      {{ content.field_hub_mission_hotspots }}
+    </div>
+    <div class="ecl-col-m-6 ecl-col-l-4">
+      {{ content.field_hub_dimensions }}
+    </div>
+  </div> 
+
+  <p>{{ '&copy; European Union, 2024. Image sources: Adobe.Stock.com'|t }}</p>
+
+{% endblock %}

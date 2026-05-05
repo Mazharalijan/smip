@@ -1,0 +1,10 @@
+uuid: 4b3d28cf-d92e-4422-a8c6-24cf165fe1d7
+langcode: en
+status: true
+dependencies: {  }
+id: listing_block
+label: 'Listing block'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

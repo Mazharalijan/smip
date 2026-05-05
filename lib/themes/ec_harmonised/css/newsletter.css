@@ -1,0 +1,63 @@
+.simplenews-subscriber-form {
+  color: var(--color-ec-blue);
+  padding: 2rem;
+  background: var(--color-ec-yellow);
+  background-size: 45%;
+}
+
+@media (min-width: 768px) {
+  .simplenews-subscriber-form {
+    padding: 4rem 2rem;
+    background: url(/themes/custom/ec_harmonised/assets/newsletter_road.png) no-repeat center right, linear-gradient(to bottom, transparent 0 2rem, var(--color-ec-yellow) 2rem calc(100% - 2rem), transparent calc(100% - 2rem));
+    background-size: 45%, 100%;
+  }
+}
+
+@media (min-width: 996px) {
+  .simplenews-subscriber-form {
+    background-size: 35%, 100%;
+  }
+}
+
+.simplenews-subscriber-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+@media (min-width: 768px) {
+  .simplenews-subscriber-form form {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.simplenews-subscriber-form form > *:empty {
+  order: 10;
+}
+
+.simplenews-subscriber-form .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.simplenews-subscriber-form .form-actions a {
+  white-space: nowrap;
+}
+
+.simplenews-subscriber-form h2 {
+  margin-block: 0;
+}
+
+.field__field-ersc-block-ref {
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .field__field-ersc-block-ref .simplenews-subscriber-form {
+    padding: 2rem;
+    background: var(--color-ec-yellow);
+  }
+}

@@ -1,0 +1,9 @@
+uuid: 13c7993a-7553-4c3a-a82c-07bcf66cdfaf
+langcode: en
+status: true
+dependencies: {  }
+name: 'Hub objective'
+vid: hub_objective
+description: null
+weight: 0
+new_revision: false

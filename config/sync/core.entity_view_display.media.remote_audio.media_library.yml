@@ -1,0 +1,33 @@
+uuid: efb97016-c86f-4eea-95cd-e104b3dd5bb2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.media_library
+    - field.field.media.remote_audio.field_media_oembed_remote_audio
+    - image.style.medium
+    - media.type.remote_audio
+  module:
+    - image
+id: media.remote_audio.media_library
+targetEntityType: media
+bundle: remote_audio
+mode: media_library
+content:
+  thumbnail:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_media_oembed_remote_audio: true
+  langcode: true
+  name: true
+  uid: true

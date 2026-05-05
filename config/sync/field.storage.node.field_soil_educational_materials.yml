@@ -1,0 +1,20 @@
+uuid: 60faab5b-65a3-4547-8bae-4b22e3734b69
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_soil_educational_materials
+field_name: field_soil_educational_materials
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

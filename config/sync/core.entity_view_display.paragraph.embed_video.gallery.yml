@@ -1,0 +1,23 @@
+uuid: 7ba62d95-2bc1-4fae-a32b-df6322111f55
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.gallery
+    - field.field.paragraph.embed_video.field_video
+    - paragraphs.paragraphs_type.embed_video
+id: paragraph.embed_video.gallery
+targetEntityType: paragraph
+bundle: embed_video
+mode: gallery
+content:
+  field_video:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: gallery
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

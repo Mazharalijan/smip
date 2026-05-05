@@ -1,0 +1,22 @@
+uuid: b46c82a4-4721-48c7-8fe0-45c71165589d
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.list_with_illustrations_item
+id: paragraph.list_with_illustrations_item.status
+field_name: status
+entity_type: paragraph
+bundle: list_with_illustrations_item
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

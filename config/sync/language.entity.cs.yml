@@ -1,0 +1,9 @@
+uuid: 509774a3-edd8-4c8b-9304-421bd63b0a03
+langcode: en
+status: true
+dependencies: {  }
+id: cs
+label: Czech
+direction: ltr
+weight: -10
+locked: false

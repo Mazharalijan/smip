@@ -1,0 +1,20 @@
+uuid: 08f296ab-48f1-4044-a5ea-839801057e5c
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective_hotspot
+  module:
+    - path
+id: taxonomy_term.hub_objective_hotspot.path
+field_name: path
+entity_type: taxonomy_term
+bundle: hub_objective_hotspot
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

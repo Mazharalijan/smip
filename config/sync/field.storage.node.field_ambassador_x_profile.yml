@@ -1,0 +1,19 @@
+uuid: 03dedaab-d5ee-47dd-8fd2-f32c5e2f868a
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - node
+id: node.field_ambassador_x_profile
+field_name: field_ambassador_x_profile
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

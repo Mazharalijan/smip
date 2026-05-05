@@ -1,0 +1,23 @@
+uuid: 413c8131-9367-42a6-8fcb-a40bc4122d16
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.listing_block.field_listing_view
+    - paragraphs.paragraphs_type.listing_block
+  module:
+    - viewsreference
+id: paragraph.listing_block.default
+targetEntityType: paragraph
+bundle: listing_block
+mode: default
+content:
+  field_listing_view:
+    type: viewsreference_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

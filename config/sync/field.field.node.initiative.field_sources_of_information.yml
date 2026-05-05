@@ -1,0 +1,19 @@
+uuid: 73b248ee-6220-4d34-9d84-d916af6e75ec
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sources_of_information
+    - node.type.initiative
+id: node.initiative.field_sources_of_information
+field_name: field_sources_of_information
+entity_type: node
+bundle: initiative
+label: 'Sources of information'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

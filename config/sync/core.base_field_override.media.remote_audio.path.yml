@@ -1,0 +1,20 @@
+uuid: 86b67659-9b90-4ce1-9e7a-4aa6af17fa27
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.remote_audio
+  module:
+    - path
+id: media.remote_audio.path
+field_name: path
+entity_type: media
+bundle: remote_audio
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

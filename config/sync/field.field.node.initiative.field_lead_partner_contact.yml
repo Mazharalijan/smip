@@ -1,0 +1,19 @@
+uuid: a8c6f827-5428-42ef-802a-8d780c7e7042
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead_partner_contact
+    - node.type.initiative
+id: node.initiative.field_lead_partner_contact
+field_name: field_lead_partner_contact
+entity_type: node
+bundle: initiative
+label: 'Lead partner contact'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

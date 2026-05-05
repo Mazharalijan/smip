@@ -1,0 +1,9 @@
+uuid: 28fa6eb2-0bdb-4c5f-92bf-e9d96e8f3a5f
+langcode: en
+status: true
+dependencies: {  }
+id: pl
+label: Polish
+direction: ltr
+weight: 5
+locked: false

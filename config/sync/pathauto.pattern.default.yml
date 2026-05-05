@@ -1,0 +1,14 @@
+uuid: 8030e53a-b9d3-410f-90d8-2ce7b35e2bc9
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: default
+label: Default
+type: 'canonical_entities:node'
+pattern: '/[node:menu-link:parent]/[node:title]'
+selection_criteria: {  }
+selection_logic: and
+weight: -4
+relationships: {  }

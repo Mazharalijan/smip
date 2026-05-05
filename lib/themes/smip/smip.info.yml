@@ -1,0 +1,27 @@
+name: Soil MIP
+type: theme
+description: 'Soil MIP theme.'
+core_version_requirement: '^9 || ^10'
+base theme: ec_harmonised
+
+regions:
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  etranslation: 'eTranslation'
+  highlighted: 'Highlighted'
+  help: 'Help'
+  content_fullwidth: 'Content (fullwidth)'
+  content: 'Content'
+  sidebar_first: 'Left sidebar'
+  sidebar_second: 'Right sidebar'
+  footer_top_first: 'Footer top first'
+  footer_top_second: 'Footer top second'
+  footer_top_third: 'Footer top third'
+  footer: 'Footer'
+  footer_bottom_first: 'Footer bottom first'
+  footer_bottom_second: 'Footer bottom second'
+  footer_bottom_third: 'Footer bottom third'
+  breadcrumb: 'Breadcrumb'
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'

@@ -1,0 +1,19 @@
+uuid: 1018abf3-2126-4352-b420-4475440c66ab
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hub_mission_hotspots
+    - node.type.project
+id: node.project.field_hub_mission_hotspots
+field_name: field_hub_mission_hotspots
+entity_type: node
+bundle: project
+label: 'Innovation hotspots'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

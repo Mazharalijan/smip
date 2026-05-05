@@ -1,0 +1,22 @@
+uuid: 3f4d7604-ac77-4ea3-b708-cf5714025bf7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.embed_audio.field_audio
+    - paragraphs.paragraphs_type.embed_audio
+id: paragraph.embed_audio.default
+targetEntityType: paragraph
+bundle: embed_audio
+mode: default
+content:
+  field_audio:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -1,0 +1,24 @@
+{% set event_date = fields['field_event_date'].content|striptags %}
+{% set now = "now"|date("U") %}
+{% set item = event_date|date('U')  %}
+{% if now > item %}
+    {% set class = 'ecl-date-block--past' %}
+{% else %}
+    {% set class = '' %}
+{% endif %}
+
+<div class="ecl-row">
+    <div class="ecl-col-m-2">
+        <time class="ecl-date-block {{ class }} ecl-content-item__date">
+            <span class="ecl-date-block__day">{{ event_date |split(' ')[0] }}</span>
+            <abbr class="ecl-date-block__month">{{ event_date |split(' ')[1] |slice(0,3) }}</abbr>
+            <span class="ecl-date-block__year">{{ event_date |split(' ')[2] }}</span>
+        </time>
+    </div>
+
+    <div class="ecl-col-m-10">
+        <div class="events--title">{{ fields['title'].content }}</div>
+        <div class="events--description">{{ fields['field_event_address'].content }}</div>
+    </div>
+
+</div>

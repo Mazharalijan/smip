@@ -1,0 +1,11 @@
+uuid: b199db93-da95-4b58-9bea-3056e8058052
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.thematic_groups
+id: taxonomy_term.thematic_groups
+target_entity_type_id: taxonomy_term
+target_bundle: thematic_groups
+default_langcode: site_default
+language_alterable: false

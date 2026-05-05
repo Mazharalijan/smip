@@ -1,0 +1,20 @@
+uuid: 54713f3c-7326-4e62-bb6c-dcf1ac6f0941
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_thematic_groups
+field_name: field_thematic_groups
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

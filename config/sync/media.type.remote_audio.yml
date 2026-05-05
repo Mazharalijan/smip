@@ -1,0 +1,19 @@
+uuid: b9a8976e-cb1e-40aa-a5ad-3dc36f2f4141
+langcode: en
+status: true
+dependencies:
+  config:
+    - oembed_providers.bucket.remote_audio
+  module:
+    - oembed_providers
+id: remote_audio
+label: 'Remote audio'
+description: ''
+source: 'oembed:remote_audio'
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_oembed_remote_audio
+  thumbnails_directory: 'public://oembed_thumbnails/[date:custom:Y-m]'
+  providers: {  }
+field_map: {  }

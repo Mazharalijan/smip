@@ -1,0 +1,21 @@
+uuid: 25e03d97-2872-468f-befb-f432179ce6bb
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - options
+id: media.field_document_language
+field_name: field_document_language
+entity_type: media
+type: list_string
+settings:
+  allowed_values: {  }
+  allowed_values_function: smip_core_available_languages
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

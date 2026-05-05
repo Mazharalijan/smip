@@ -1,0 +1,19 @@
+uuid: a2e2ab70-306f-46ef-a67e-e850bd3d32e8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_total_budget
+    - node.type.initiative
+id: node.initiative.field_total_budget
+field_name: field_total_budget
+entity_type: node
+bundle: initiative
+label: 'Total budget, EUR'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

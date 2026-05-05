@@ -1,0 +1,18 @@
+uuid: dcb37c78-e7db-48ad-bf5c-2eb5e0aaf6c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project
+id: node.project.title
+field_name: title
+entity_type: node
+bundle: project
+label: 'Title (EN)'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

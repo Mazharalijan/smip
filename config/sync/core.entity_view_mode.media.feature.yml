@@ -1,0 +1,11 @@
+uuid: d9855053-2b99-44f8-b30c-84fb31f8ec1f
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.feature
+label: Feature
+description: ''
+targetEntityType: media
+cache: true

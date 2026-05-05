@@ -1,0 +1,50 @@
+uuid: 3c223886-a140-4bd6-b035-85725c302199
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.home_page.field_banner_background_image
+    - field.field.node.home_page.field_banner_cta
+    - field.field.node.home_page.field_banner_enable
+    - field.field.node.home_page.field_banner_text
+    - field.field.node.home_page.field_banner_title
+    - field.field.node.home_page.field_dynamic_content
+    - field.field.node.home_page.field_meta_tags
+    - node.type.home_page
+  module:
+    - entity_reference_revisions
+    - metatag
+    - user
+id: node.home_page.default
+targetEntityType: node
+bundle: home_page
+mode: default
+content:
+  field_dynamic_content:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_meta_tags:
+    type: metatag_empty_formatter
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_banner_background_image: true
+  field_banner_cta: true
+  field_banner_enable: true
+  field_banner_text: true
+  field_banner_title: true
+  langcode: true

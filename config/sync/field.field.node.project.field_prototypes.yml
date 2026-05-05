@@ -1,0 +1,23 @@
+uuid: 3ac8e2f9-a72d-4a76-82c0-2431e107d35e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_prototypes
+    - node.type.project
+id: node.project.field_prototypes
+field_name: field_prototypes
+entity_type: node
+bundle: project
+label: Prototypes
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

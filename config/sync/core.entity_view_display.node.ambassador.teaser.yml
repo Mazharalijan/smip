@@ -1,0 +1,137 @@
+uuid: 0a82e32f-9720-4dfa-9b09-94c8941261d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.ambassador.field_ambassador_bio
+    - field.field.node.ambassador.field_ambassador_country
+    - field.field.node.ambassador.field_ambassador_email
+    - field.field.node.ambassador.field_ambassador_insta_profile
+    - field.field.node.ambassador.field_ambassador_lnkdin_profile
+    - field.field.node.ambassador.field_ambassador_location
+    - field.field.node.ambassador.field_ambassador_objective
+    - field.field.node.ambassador.field_ambassador_profile_photo
+    - field.field.node.ambassador.field_ambassador_rank
+    - field.field.node.ambassador.field_ambassador_statement
+    - field.field.node.ambassador.field_ambassador_website
+    - field.field.node.ambassador.field_ambassador_x_profile
+    - image.style.ambassador_profile_picture
+    - node.type.ambassador
+  module:
+    - image
+    - link
+    - options
+    - text
+    - user
+id: node.ambassador.teaser
+targetEntityType: node
+bundle: ambassador
+mode: teaser
+content:
+  field_ambassador_bio:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_ambassador_country:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_ambassador_email:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_ambassador_insta_profile:
+    type: link
+    label: hidden
+    settings:
+      trim_length: null
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: '0'
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_ambassador_lnkdin_profile:
+    type: link
+    label: hidden
+    settings:
+      trim_length: null
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: '0'
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_ambassador_location:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_ambassador_objective:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_ambassador_profile_photo:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ambassador_profile_picture
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_ambassador_statement:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_ambassador_website:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: _blank
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_ambassador_x_profile:
+    type: link
+    label: hidden
+    settings:
+      trim_length: null
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: '0'
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_ambassador_rank: true
+  langcode: true
+  links: true

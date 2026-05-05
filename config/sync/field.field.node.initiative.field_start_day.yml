@@ -1,0 +1,21 @@
+uuid: 66dbabe2-d003-4f1e-925f-2aecb79f3631
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_start_day
+    - node.type.initiative
+  module:
+    - datetime
+id: node.initiative.field_start_day
+field_name: field_start_day
+entity_type: node
+bundle: initiative
+label: 'Start day'
+description: 'Date when the initiative started.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

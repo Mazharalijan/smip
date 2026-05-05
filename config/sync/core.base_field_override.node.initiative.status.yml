@@ -1,0 +1,22 @@
+uuid: 116b5aaf-d2a0-4506-a30f-89658ef41b14
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.initiative
+id: node.initiative.status
+field_name: status
+entity_type: node
+bundle: initiative
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

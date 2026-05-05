@@ -1,0 +1,21 @@
+uuid: 76a9fc9d-87e2-4fde-9efc-345ce880590f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ambassador_country
+    - node.type.ambassador
+  module:
+    - options
+id: node.ambassador.field_ambassador_country
+field_name: field_ambassador_country
+entity_type: node
+bundle: ambassador
+label: Country
+description: 'This will not be displayed and is only used for filtering. Please ensure the correct country is entered into the Location field below.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

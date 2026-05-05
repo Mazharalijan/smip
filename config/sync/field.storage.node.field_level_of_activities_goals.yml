@@ -1,0 +1,39 @@
+uuid: 0f0424af-5642-4e41-8a2b-97e53650bb1d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_level_of_activities_goals
+field_name: field_level_of_activities_goals
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: eu
+      label: EU
+    -
+      value: _national
+      label: National
+    -
+      value: regional
+      label: Regional
+    -
+      value: local
+      label: Local
+    -
+      value: not_specified
+      label: 'Not specified'
+    -
+      value: international
+      label: International
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

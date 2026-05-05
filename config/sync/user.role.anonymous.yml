@@ -1,0 +1,22 @@
+uuid: fb61672f-4593-4333-9fea-71c68f45282a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.event
+  module:
+    - media
+    - node
+    - search
+    - system
+_core:
+  default_config_hash: 6WavjUYXIegP9AAg2zXGx54MWIVoomC3SZhNiqe-Dyk
+id: anonymous
+label: 'Anonymous user'
+weight: -10
+is_admin: false
+permissions:
+  - 'access content'
+  - 'create event content'
+  - 'search content'
+  - 'view media'

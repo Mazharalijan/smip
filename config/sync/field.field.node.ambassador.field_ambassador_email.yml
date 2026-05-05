@@ -1,0 +1,19 @@
+uuid: 3e502bd7-43ba-4c9d-bf7d-d483da6f0d44
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ambassador_email
+    - node.type.ambassador
+id: node.ambassador.field_ambassador_email
+field_name: field_ambassador_email
+entity_type: node
+bundle: ambassador
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

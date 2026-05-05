@@ -1,0 +1,100 @@
+{#
+/**
+ * @file
+ * Theme override to display unformatted rows for ambassadors view block_1.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ */
+#}
+
+{% if title %}
+  <h2 class="ecl-heading ecl-heading--h2">{{ title }}</h2>
+{% endif %}
+
+<div class="ecl-row ambassadors-row">
+    <div class="ecl-col-12 ecl-col-m-8 no-underline ambassadors-row--section">
+
+      <div class="ambassadors-row--section-title dgreen">
+        {{ fields.title.content }}
+      </div>
+
+      {% if fields.field_ambassador_insta_profile.content|striptags|trim %}
+        <a class="no-underline" href="{{ fields.field_ambassador_insta_profile.content|striptags|trim }}">
+          <svg class="ecl-icon ecl-icon--m ecl-site-header__icon" focusable="false" aria-hidden="true">
+            <use xlink:href="/themes/custom/ec_harmonised/assets/icons-social-media.a7d77119.svg#instagram"></use>
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if fields.field_ambassador_lnkdin_profile.content|striptags|trim %}
+        <a class="" href="{{ fields.field_ambassador_lnkdin_profile.content|striptags|trim }}">
+          <svg class="ecl-icon ecl-icon--m ecl-site-header__icon" focusable="false" aria-hidden="true">
+            <use xlink:href="/themes/custom/ec_harmonised/assets/icons-social-media.a7d77119.svg#linkedin"></use>
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if fields.field_ambassador_x_profile.content|striptags|trim %}
+        <a class="no-underline" href="{{ fields.field_ambassador_x_profile.content|striptags|trim }}">
+          <svg class="ecl-icon ecl-icon--m ecl-site-header__icon" focusable="false" aria-hidden="true">
+            <use xlink:href="/themes/custom/ec_harmonised/assets/icons-social-media.50ee4d61.svg#x-color"></use>
+          </svg>
+        </a>
+      {% endif %}
+
+      <div class="ambassadors-row--padded">
+        {{ fields.field_ambassador_email.content }}
+      </div>
+
+      <div class="ambassadors-row--padded">
+        {{ fields.field_ambassador_website.content }} 
+      </div>
+
+      <div class="ambassadors-row--padded">
+        <img class="ambassadors-row--flag" width="35" src="/themes/custom/ec_harmonised/assets/flags/4x3/{{ fields.field_ambassador_country.content|striptags|trim|lower }}.svg">
+        <div class="ambassadors-row--location">{{ fields.field_ambassador_location.content }}</div>
+      </div>
+
+    </div>
+    <div class="ecl-col-12 ecl-col-m-4">
+      <div class="ambassadors-row--image">
+        {{ fields.field_ambassador_profile_photo.content }}
+      </div>
+    </div>
+
+    <div class="ecl-col-12 ambassadors-row--bio ambassadors-row--section">
+      <div class="ambassadors-row--section-title lblue">
+        Bio
+      </div>
+        {{ fields.field_ambassador_bio.content }} 
+    </div>
+
+    <div class="ecl-col-12 ambassadors-row--statement ambassadors-row--section">
+      <div class="ambassadors-row--section-title lgreen">
+        Statement 
+      </div>
+      <div class="ambassadors-row--statement__content ambassadors-row--section">
+        {{ fields.field_ambassador_statement.content }} 
+      </div>
+    </div>
+
+    <div class="ecl-col-12 ambassadors-row--objectives ambassadors-row--section">
+      <div class="ambassadors-row--section-title brown">
+        Specific objectives
+      </div>
+      {{ fields.field_ambassador_objective.content }}  
+    </div>
+
+    <div class="ambassadors-row--section-footer">
+    </div>
+
+</div>

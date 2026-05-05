@@ -1,0 +1,23 @@
+uuid: c434321a-3eef-4caf-9f08-20bd78b6f7b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_datasets
+    - node.type.initiative
+id: node.initiative.field_datasets
+field_name: field_datasets
+entity_type: node
+bundle: initiative
+label: Datasets
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

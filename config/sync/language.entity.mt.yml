@@ -1,0 +1,9 @@
+uuid: 89c56b9e-812f-40ea-9844-b2cdf60f199e
+langcode: en
+status: true
+dependencies: {  }
+id: mt
+label: Maltese
+direction: ltr
+weight: 4
+locked: false

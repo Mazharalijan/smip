@@ -1,0 +1,80 @@
+uuid: 4d7bfc3f-aa6b-48e0-986a-fded7cbf5f26
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.signatory.field_meta_tags
+    - field.field.node.signatory.field_signatory_byline
+    - field.field.node.signatory.field_signatory_country
+    - field.field.node.signatory.field_signatory_description
+    - field.field.node.signatory.field_signatory_link
+    - field.field.node.signatory.field_signatory_logo
+    - field.field.node.signatory.field_signatory_type
+    - node.type.signatory
+  module:
+    - address
+    - link
+    - metatag
+    - text
+    - user
+id: node.signatory.default
+targetEntityType: node
+bundle: signatory
+mode: default
+content:
+  field_meta_tags:
+    type: metatag_empty_formatter
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  field_signatory_byline:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_signatory_country:
+    type: address_country_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_signatory_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_signatory_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_signatory_type:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_signatory_logo: true
+  langcode: true

@@ -1,0 +1,312 @@
+<?php
+
+/**
+ * @file
+ * Soil MIP Core module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\views\ViewExecutable;
+use Drupal\views\Plugin\views\query\QueryPluginBase;
+
+/**
+ * Set dynamic allowed values for the organisation type's field.
+ */
+function smip_core_available_languages() {
+  return smip_ec_menu_block_language_options();
+}
+
+/**
+ * Set dynamic allowed values for the social media links paragraph.
+ */
+function smip_core_social_media_links() {
+  return [
+    'facebook-color' => 'Facebook',
+    'instagram-color' => 'Instagram',
+    'linkedin-color' => 'LinkedIn',
+    'telegram-color' => 'Telegram',
+    'twitter-color' => 'Twitter',
+    'youtube-color' => 'YouTube',
+  ];
+}
+
+/**
+ * Get full list of countries from Drupal.
+ */
+function smip_core_country_list() {
+  $country_manager = \Drupal::service('country_manager');
+  $list = $country_manager->getList();
+
+  $country_codes = [
+    'AT',
+    'BE',
+    'BG',
+    'HR',
+    'CY',
+    'CZ',
+    'DK',
+    'EE',
+    'FI',
+    'FR',
+    'DE',
+    'GR',
+    'HU',
+    'IE',
+    'IT',
+    'LV',
+    'LT',
+    'LU',
+    'MT',
+    'NL',
+    'PL',
+    'PT',
+    'RO',
+    'SK',
+    'SI',
+    'ES',
+    'SE',
+    'AL',
+    'BA',
+    'CA',
+    'FO',
+    'GE',
+    'IS',
+    'IL',
+  // Kosovo.
+    'XK',
+    'MA',
+    'MD',
+    'ME',
+  // North Macedonia.
+    'MK',
+    'NZ',
+    'NO',
+    'RS',
+    'CH',
+    'TN',
+    'TR',
+    'UA',
+    'GB',
+  ];
+
+  $countries = [];
+
+  foreach ($country_codes as $code) {
+    if (isset($list[$code])) {
+      $countries[$code] = $list[$code]->__toString();
+    }
+  }
+
+  return $countries;
+}
+
+/**
+ * Full list of countries (all available countries from Drupal).
+ *
+ * @return array
+ *   Associative array: country code => country name.
+ */
+function smip_core_all_country_list() {
+  $countries = smip_core_country_list();
+
+  // Ensure Ghana is present.
+  if (empty($countries['GH'])) {
+    $countries['GH'] = 'Ghana';
+  }
+
+  // Sort alphabetically by country name.
+  asort($countries);
+
+  return $countries;
+}
+
+/**
+ * Implements hook_pathauto_pattern_alter().
+ */
+function smip_core_pathauto_pattern_alter(&$pattern, array &$context) {
+  if (isset($context['bundle'])) {
+    $menu_name = 'main';
+    $menu_id = NULL;
+    $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+    $menu_links = $storage->loadByProperties(['menu_name' => $menu_name]);
+
+    // @todo consider moving this to custom config, allowing parent menus to be
+    // set against content types.
+    switch ($context['bundle']) {
+      case 'news':
+        $menu_id = '8';
+        break;
+
+      case 'event':
+        $menu_id = '9';
+        break;
+
+      case 'resource':
+        $menu_id = '11';
+        break;
+
+      case 'signatory':
+        $menu_id = '5';
+        break;
+    }
+
+    if ($menu_id) {
+      $menu_path_url = $menu_links[$menu_id]->getUrlObject();
+      $nid = $menu_path_url->getRouteParameters()['node'];
+      $alias_by_path = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $nid);
+      $pattern->setPattern($alias_by_path . '/[node:title]');
+    }
+  }
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function smip_core_form_node_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Add required nature of contact fields to anonymous users.
+  if (in_array($form_id, ['node_event_form', 'node_event_edit_form'])) {
+    $current_user = \Drupal::currentUser();
+    $roles = $current_user->getRoles();
+
+    if (in_array('anonymous', $roles)) {
+      $form['field_event_your_name']['widget']['#required'] = TRUE;
+      $form['field_event_your_name']['widget'][0]['#required'] = TRUE;
+      $form['field_event_your_name']['widget'][0]['value']['#required'] = TRUE;
+      $form['field_event_organisation']['widget']['#required'] = TRUE;
+      $form['field_event_organisation']['widget'][0]['#required'] = TRUE;
+      $form['field_event_organisation']['widget'][0]['value']['#required'] = TRUE;
+      $form['field_event_email']['widget']['#required'] = TRUE;
+      $form['field_event_email']['widget'][0]['#required'] = TRUE;
+      $form['field_event_email']['widget'][0]['value']['#required'] = TRUE;
+    }
+  }
+}
+
+/**
+ * Implements hook_form_FORMID_alter().
+ */
+function smip_core_form_node_project_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $form['#attached']['library'][] = 'smip/claro_tweaks';
+
+  // Remove size of text fields to stop them spilling out of the parent.
+  $form['field_partners']['widget'][0]['subform']['field_partner_name']['widget'][0]['value']['#size'] = '';
+  $form['field_partners']['widget'][0]['subform']['field_partner_country']['widget'][0]['value']['#size'] = '';
+  $form['field_partners']['widget'][0]['subform']['field_partner_type']['widget'][0]['value']['#size'] = '';
+}
+
+/**
+ * Get custom ordered list of countries for ambassador display.
+ */
+function smip_core_ambassador_country_order() {
+  $country_manager = \Drupal::service('country_manager');
+  $list = $country_manager->getList();
+
+  // EU Member States (in order).
+  $eu_countries = [
+    'AT',
+    'BE',
+    'BG',
+    'HR',
+    'CY',
+    'CZ',
+    'DK',
+    'EE',
+    'FI',
+    'FR',
+    'DE',
+    'GR',
+    'HU',
+    'IE',
+    'IT',
+    'LV',
+    'LT',
+    'LU',
+    'MT',
+    'NL',
+    'PL',
+    'PT',
+    'RO',
+    'SK',
+    'SI',
+    'ES',
+    'SE',
+  ];
+
+  // Associated Countries (in order).
+  $associated_countries = [
+    'AL',
+    'BA',
+    'CA',
+    'FO',
+    'GE',
+    'IS',
+    'IL',
+  // Kosovo.
+    'XK',
+    'MA',
+    'MD',
+    'ME',
+  // North Macedonia.
+    'MK',
+    'NZ',
+    'NO',
+    'RS',
+    'CH',
+    'TN',
+    'TR',
+    'UA',
+    'GB',
+  ];
+
+  // Combine: EU countries first, then associated countries.
+  $country_codes = array_merge($eu_countries, $associated_countries);
+
+  $countries = [];
+  foreach ($country_codes as $code) {
+    if (isset($list[$code])) {
+      $countries[$code] = $list[$code]->__toString();
+    }
+  }
+
+  return $countries;
+}
+
+/**
+ * Implements hook_views_query_alter().
+ */
+function smip_core_views_query_alter(ViewExecutable $view, QueryPluginBase $query) {
+  // Only target the ambassadors view.
+  if ($view->id() == 'ambassadors' && $view->current_display == 'block_1') {
+    // Clear existing order by clauses.
+    $query->orderby = [];
+
+    // Get the CORRECT country field table - field_ambassador_country.
+    try {
+      $country_table = $query->ensureTable('node__field_ambassador_country');
+    }
+    catch (Exception $e) {
+      return;
+    }
+
+    // Use the custom ambassador country order.
+    $countries = smip_core_ambassador_country_order();
+    $case_parts = [];
+    $order_value = 1;
+
+    foreach ($countries as $code => $country_name) {
+      $escaped_code = $query->getConnection()->quote($code);
+      // Use the correct field column name for field_ambassador_country.
+      $case_parts[] = "WHEN {$country_table}.field_ambassador_country_value = {$escaped_code} THEN {$order_value}";
+      $order_value++;
+    }
+
+    if (!empty($case_parts)) {
+      $case_statement = 'CASE ' . implode(' ', $case_parts) . ' ELSE 9999 END';
+      // Add the custom order by.
+      $query->addOrderBy(NULL, $case_statement, 'ASC', 'country_order');
+
+      // Add secondary sort by title.
+      $query->addOrderBy('node_field_data', 'title', 'ASC');
+    }
+  }
+}

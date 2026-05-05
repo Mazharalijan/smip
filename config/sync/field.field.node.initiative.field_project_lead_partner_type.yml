@@ -1,0 +1,19 @@
+uuid: dc929b7a-5292-43e5-8f01-588403bed186
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_lead_partner_type
+    - node.type.initiative
+id: node.initiative.field_project_lead_partner_type
+field_name: field_project_lead_partner_type
+entity_type: node
+bundle: initiative
+label: 'Lead partner type'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

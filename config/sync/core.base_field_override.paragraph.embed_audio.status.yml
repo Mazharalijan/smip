@@ -1,0 +1,22 @@
+uuid: de29fc55-6418-4003-a44c-7d80be9e6ee6
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.embed_audio
+id: paragraph.embed_audio.status
+field_name: status
+entity_type: paragraph
+bundle: embed_audio
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

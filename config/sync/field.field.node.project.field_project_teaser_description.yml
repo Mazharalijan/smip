@@ -1,0 +1,22 @@
+uuid: ecb01e4a-7070-455b-a670-8fd93482d7e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_teaser_description
+    - node.type.project
+  module:
+    - text
+id: node.project.field_project_teaser_description
+field_name: field_project_teaser_description
+entity_type: node
+bundle: project
+label: 'Project teaser description'
+description: 'This text will display on the listing page only.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

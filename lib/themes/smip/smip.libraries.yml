@@ -1,0 +1,26 @@
+hub:
+  css:
+    theme:
+      css/hub.css: {}
+
+claro_tweaks:
+  css:
+    theme:
+      css/claro_tweaks.css: {}
+archive-events:
+  css:
+    theme:
+      css/archive-events.css: {}
+
+smip:
+  js:
+    js/smip.js: {}
+  dependencies:
+    - core/jquery
+    - core/jquery.once
+    - core/drupalSettings
+    - core/drupal
+    - core/drupal.dialog
+    - core/jquery.ui.dialog
+    - core/jquery.ui.tabs
+    - core/jquery.ui.accordion

@@ -1,0 +1,22 @@
+uuid: 6d24d110-8518-4948-a491-97d5dca0b20d
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.2_column_layout
+id: paragraph.2_column_layout.status
+field_name: status
+entity_type: paragraph
+bundle: 2_column_layout
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

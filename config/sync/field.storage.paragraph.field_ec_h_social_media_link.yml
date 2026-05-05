@@ -1,0 +1,19 @@
+uuid: 14ab95fb-4f46-4ba8-96f6-5d09c4388cb9
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_ec_h_social_media_link
+field_name: field_ec_h_social_media_link
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

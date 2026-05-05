@@ -1,0 +1,25 @@
+uuid: d22eb46e-41d3-46b7-97a0-1f83a2ad404a
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic_block:4c13b41e-4bba-41db-bc80-becc550fc005'
+  module:
+    - block_content
+  theme:
+    - smip
+id: contactfollow
+theme: smip
+region: footer_top_second
+weight: 0
+provider: null
+plugin: 'block_content:4c13b41e-4bba-41db-bc80-becc550fc005'
+settings:
+  id: 'block_content:4c13b41e-4bba-41db-bc80-becc550fc005'
+  label: Contact/follow
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

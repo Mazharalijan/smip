@@ -1,0 +1,20 @@
+uuid: c38270ce-f199-4962-ad99-f46505684c5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.signatory
+  module:
+    - path
+id: node.signatory.path
+field_name: path
+entity_type: node
+bundle: signatory
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

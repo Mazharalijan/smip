@@ -1,0 +1,5 @@
+name: 'Soil Core'
+description: Provides enhancements and fixes for content.
+package: Soil
+type: module
+core_version_requirement: '^9 || ^10'

@@ -1,0 +1,18 @@
+uuid: b257437a-9a80-4c2c-9b6c-efe627d8af6a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.initiative
+id: node.initiative.title
+field_name: title
+entity_type: node
+bundle: initiative
+label: 'Title (EN)'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

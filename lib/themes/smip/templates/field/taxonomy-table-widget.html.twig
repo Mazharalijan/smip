@@ -1,0 +1,14 @@
+{{ attach_library('smip_taxonomy_table_widget/taxonomy_table_widget') }}
+
+<div class="taxonomy-table taxonomy-table__{{ vocabulary|clean_class }}">
+  <h2>{{ label }}</h2>
+  <ol class="taxonomy-table__items">
+    {% for item in items %}
+      <li class="taxonomy-table__title">
+        {{ item.icon }}
+        {{ item.title }}
+        <div class="taxonomy-table__state {{ item.active ? 'taxonomy-table__active' : 'taxonomy-table__inactive' }}"><span>{{ item.active ? 'Fully Targeted' : 'Partially Targeted' }}</span></div>
+      </li>
+    {% endfor %}
+  </ol>
+</div>

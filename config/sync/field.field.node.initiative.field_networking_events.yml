@@ -1,0 +1,23 @@
+uuid: 411617c9-8a70-4b21-ba0f-cad837f05153
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_networking_events
+    - node.type.initiative
+id: node.initiative.field_networking_events
+field_name: field_networking_events
+entity_type: node
+bundle: initiative
+label: 'Networking events'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

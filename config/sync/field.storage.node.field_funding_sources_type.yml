@@ -1,0 +1,30 @@
+uuid: 19f8b460-2a4e-4a59-bbf2-de1c03d4e31f
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_funding_sources_type
+field_name: field_funding_sources_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: public_sources
+      label: Public
+    -
+      value: private_sources
+      label: Private
+    -
+      value: mixed_sources
+      label: Mixed
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

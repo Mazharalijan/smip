@@ -1,0 +1,10 @@
+uuid: 1509cb01-d339-409f-ab5f-37ec86d1a599
+langcode: en
+status: true
+dependencies: {  }
+id: embed_video
+label: 'Embed video'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

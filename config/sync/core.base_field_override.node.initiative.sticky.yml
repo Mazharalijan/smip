@@ -1,0 +1,22 @@
+uuid: fb418f59-4b24-46ca-b875-08b4dc83ef0f
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.initiative
+id: node.initiative.sticky
+field_name: sticky
+entity_type: node
+bundle: initiative
+label: 'Sticky at top of lists'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

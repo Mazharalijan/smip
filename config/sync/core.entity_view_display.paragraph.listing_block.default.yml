@@ -1,0 +1,24 @@
+uuid: 8f23c0b0-f72a-45cc-a6c8-f8afdf39cc3e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.listing_block.field_listing_view
+    - paragraphs.paragraphs_type.listing_block
+  module:
+    - viewsreference
+id: paragraph.listing_block.default
+targetEntityType: paragraph
+bundle: listing_block
+mode: default
+content:
+  field_listing_view:
+    type: viewsreference_formatter
+    label: hidden
+    settings:
+      plugin_types:
+        - block
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

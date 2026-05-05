@@ -1,0 +1,10 @@
+uuid: bcc79760-015a-4c72-82e2-2d47430793dc
+langcode: en
+status: true
+dependencies: {  }
+id: list_with_illustrations_item
+label: 'List item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

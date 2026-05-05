@@ -1,0 +1,23 @@
+uuid: de705167-52ae-4490-87c3-dac3e655955f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_document_link
+    - node.type.initiative
+  module:
+    - link
+id: node.initiative.field_document_link
+field_name: field_document_link
+entity_type: node
+bundle: initiative
+label: 'Document link'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

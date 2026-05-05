@@ -1,0 +1,18 @@
+uuid: 1edbf3fc-b3d3-4cb9-b648-581c0110b40e
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.ec_harmonised_image
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+    bundle_settings:
+      untranslatable_fields_hide: '1'
+id: paragraph.ec_harmonised_image
+target_entity_type_id: paragraph
+target_bundle: ec_harmonised_image
+default_langcode: site_default
+language_alterable: true

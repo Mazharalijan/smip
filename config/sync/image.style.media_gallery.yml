@@ -1,0 +1,15 @@
+uuid: ec986649-cac8-4d3e-b7d6-eaf66babf5b8
+langcode: en
+status: true
+dependencies: {  }
+name: media_gallery
+label: 'Media gallery'
+effects:
+  d78de2df-5c20-403c-bbf3-745e71dd2e70:
+    uuid: d78de2df-5c20-403c-bbf3-745e71dd2e70
+    id: image_scale
+    weight: 1
+    data:
+      width: null
+      height: 1200
+      upscale: false

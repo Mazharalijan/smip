@@ -1,0 +1,9 @@
+uuid: 3a3bce18-3ad1-45cb-92dc-04ee272902f0
+langcode: en
+status: true
+dependencies: {  }
+name: 'Thematic groups'
+vid: thematic_groups
+description: null
+weight: 0
+new_revision: false

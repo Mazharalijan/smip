@@ -1,0 +1,24 @@
+uuid: d4e97c37-caa4-490d-979a-c22685f81f23
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hub_key_words
+    - filter.format.plain_text
+    - node.type.project
+  module:
+    - text
+id: node.project.field_hub_key_words
+field_name: field_hub_key_words
+entity_type: node
+bundle: project
+label: 'Key words'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - plain_text
+field_type: text_long

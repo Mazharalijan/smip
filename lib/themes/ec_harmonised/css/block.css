@@ -1,0 +1,9 @@
+.ec-harmonised-block {
+  padding: 2rem;
+  color: white;
+  background-color: var(--color-ec-blue);
+}
+
+.ec-harmonised-block__title {
+  margin-block-start: 0;
+}

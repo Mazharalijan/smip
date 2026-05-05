@@ -1,0 +1,9 @@
+uuid: b19eaa23-8cc4-449b-aed4-eb6635470c61
+langcode: en
+status: true
+dependencies: {  }
+id: nl
+label: Dutch
+direction: ltr
+weight: -8
+locked: false

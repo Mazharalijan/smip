@@ -1,0 +1,21 @@
+uuid: 20f1a1f2-14f8-478b-88c8-a4d1681e1b17
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_country
+field_name: field_country
+entity_type: node
+type: list_string
+settings:
+  allowed_values: {  }
+  allowed_values_function: smip_core_all_country_list
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

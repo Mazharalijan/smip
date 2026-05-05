@@ -1,0 +1,17 @@
+uuid: f2ceb252-1d63-4007-8237-9a273b4827f3
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Signatory
+type: signatory
+description: null
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

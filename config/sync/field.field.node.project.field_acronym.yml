@@ -1,0 +1,19 @@
+uuid: 4f350b3a-acb6-4e1c-91cf-6d38392decfd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_acronym
+    - node.type.project
+id: node.project.field_acronym
+field_name: field_acronym
+entity_type: node
+bundle: project
+label: Acronym
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

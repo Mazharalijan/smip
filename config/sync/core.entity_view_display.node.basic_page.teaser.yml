@@ -1,0 +1,25 @@
+uuid: 5d850f8e-7cb2-4de9-bda9-e07905b1a2be
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.basic_page.field_dynamic_content
+    - field.field.node.basic_page.field_meta_tags
+    - node.type.basic_page
+  module:
+    - user
+id: node.basic_page.teaser
+targetEntityType: node
+bundle: basic_page
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_dynamic_content: true
+  field_meta_tags: true
+  langcode: true

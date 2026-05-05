@@ -1,0 +1,20 @@
+uuid: 6df5bdf9-41e9-4464-b1ba-32b84a64144f
+langcode: en
+status: true
+dependencies:
+  theme:
+    - ec_harmonised
+_core:
+  default_config_hash: Q9_2whdOj1YIomfvsIfopROW4FT_X5pY0DjdOiOaQ5U
+id: ec_harmonised_primary_admin_actions
+theme: ec_harmonised
+region: highlighted
+weight: -5
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

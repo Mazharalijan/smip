@@ -1,0 +1,71 @@
+uuid: 6d2f217c-c855-4929-b9f3-e87539074241
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_dynamic_content
+    - node.type.resource
+    - paragraphs.paragraphs_type.ec_harmonised_social_media_links
+    - paragraphs.paragraphs_type.list_with_illustrations_item
+    - paragraphs.paragraphs_type.stat_block
+  module:
+    - entity_reference_revisions
+id: node.resource.field_dynamic_content
+field_name: field_dynamic_content
+entity_type: node
+bundle: resource
+label: 'Dynamic content'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      ec_harmonised_social_media_links: ec_harmonised_social_media_links
+      stat_block: stat_block
+      list_with_illustrations_item: list_with_illustrations_item
+    negate: 1
+    target_bundles_drag_drop:
+      2_column_layout:
+        weight: -15
+        enabled: false
+      document:
+        weight: -14
+        enabled: false
+      ec_harmonised_image:
+        weight: -11
+        enabled: false
+      ec_harmonised_social_media_links:
+        weight: 19
+        enabled: true
+      ec_harmonised_text:
+        weight: -9
+        enabled: false
+      ec_harmonised_webform:
+        weight: 15
+        enabled: false
+      embed_audio:
+        weight: -13
+        enabled: false
+      embed_video:
+        weight: -12
+        enabled: false
+      list_with_illustrations:
+        weight: 21
+        enabled: false
+      list_with_illustrations_item:
+        weight: 22
+        enabled: true
+      listing_block:
+        weight: -10
+        enabled: false
+      stat_block:
+        weight: 19
+        enabled: true
+      stat_blocks:
+        weight: 20
+        enabled: false
+field_type: entity_reference_revisions

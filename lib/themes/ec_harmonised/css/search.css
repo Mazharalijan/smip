@@ -1,0 +1,43 @@
+/* Extended from EC provided, as we have a div we don't want. */
+.ecl-search-form div:not(.ecl-form-group) {
+  display: flex;
+  margin: 0;
+  position: relative;
+}
+
+.ecl-search-form label {
+  /* Shamelessly borrowed from Drupal's CSS. */
+  position: absolute !important;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  width: 1px;
+  height: 1px;
+  word-wrap: normal;
+}
+
+.ecl-search-form .search-help-link,
+.ecl-search-form .search-advanced {
+  display: none;
+}
+
+.ecl-search-form .ecl-form-group {
+  min-width: 25vw;
+}
+
+.search-result {
+  padding: 2rem 1rem 0;
+}
+
+.search-result + .search-result {
+  margin: 2rem 0;
+  border-top: 1px solid darkblue;
+}
+
+.ecl-search-form__text-input {
+  display: inline-block;
+  width: auto;
+}
+
+.search-form .container-inline {
+  display: flex;
+}

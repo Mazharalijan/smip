@@ -1,0 +1,7 @@
+.ersc-user-profile .ecl-row {
+  padding-block: 2rem;
+}
+
+.ersc-user-profile .ecl-row--zebra {
+  background: var(--color-ec-grey-5);
+}

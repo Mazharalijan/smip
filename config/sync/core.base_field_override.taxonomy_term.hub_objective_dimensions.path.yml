@@ -1,0 +1,20 @@
+uuid: 010aa6dd-0e65-4e74-a9f1-ad1658b4defe
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective_dimensions
+  module:
+    - path
+id: taxonomy_term.hub_objective_dimensions.path
+field_name: path
+entity_type: taxonomy_term
+bundle: hub_objective_dimensions
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

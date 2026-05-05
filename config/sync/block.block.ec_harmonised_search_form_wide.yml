@@ -1,0 +1,23 @@
+uuid: 0f90df61-4b46-4db3-a0fd-3bc2e2cd5f53
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - ec_harmonised
+_core:
+  default_config_hash: imMyHD6LYci0gtXq56qr9ZKGHzbEG9uFydrN5EhKtSU
+id: ec_harmonised_search_form_wide
+theme: ec_harmonised
+region: secondary_menu
+weight: -5
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (wide)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }

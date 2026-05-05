@@ -1,0 +1,19 @@
+uuid: 2b0a0bae-e7a5-4563-9bac-3635edf4f761
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_signatory_byline
+    - node.type.signatory
+id: node.signatory.field_signatory_byline
+field_name: field_signatory_byline
+entity_type: node
+bundle: signatory
+label: Byline
+description: 'Short description that will be used as introductory text on the main display page of the signatory as well as on the listing page.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

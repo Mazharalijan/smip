@@ -1,0 +1,19 @@
+uuid: cb0d2b80-a1ea-44bf-b3bd-376f4d81204b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_stakeholder_type
+    - node.type.project
+id: node.project.field_stakeholder_type
+field_name: field_stakeholder_type
+entity_type: node
+bundle: project
+label: 'Type of stakeholder'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

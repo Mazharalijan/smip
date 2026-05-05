@@ -1,0 +1,291 @@
+uuid: d5c4e304-57b5-4234-af77-4927365f26f8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.project.field_acronym
+    - field.field.node.project.field_active_soil_mon_programmes
+    - field.field.node.project.field_bus_plans_market_research
+    - field.field.node.project.field_country
+    - field.field.node.project.field_datasets
+    - field.field.node.project.field_demo_events_and_workshops
+    - field.field.node.project.field_end_date
+    - field.field.node.project.field_eu_contribution
+    - field.field.node.project.field_funding_call_for_proposal
+    - field.field.node.project.field_funding_programme
+    - field.field.node.project.field_funding_scheme
+    - field.field.node.project.field_hub_dimensions
+    - field.field.node.project.field_hub_key_words
+    - field.field.node.project.field_hub_main_objectives
+    - field.field.node.project.field_hub_mission_hotspots
+    - field.field.node.project.field_hub_operational_objectives
+    - field.field.node.project.field_hub_results
+    - field.field.node.project.field_lead_partner
+    - field.field.node.project.field_lead_partner_contact
+    - field.field.node.project.field_lead_partner_country
+    - field.field.node.project.field_level_of_activities_goals
+    - field.field.node.project.field_meta_tags
+    - field.field.node.project.field_methodology_analysis
+    - field.field.node.project.field_networking_events
+    - field.field.node.project.field_on_field_sites
+    - field.field.node.project.field_on_field_sites_location
+    - field.field.node.project.field_partners
+    - field.field.node.project.field_patents_industrial_designs
+    - field.field.node.project.field_peer_reviewed_publications
+    - field.field.node.project.field_project_database_website
+    - field.field.node.project.field_project_description
+    - field.field.node.project.field_project_description_long
+    - field.field.node.project.field_project_id
+    - field.field.node.project.field_project_lead_partner_type
+    - field.field.node.project.field_project_logo
+    - field.field.node.project.field_project_teaser_description
+    - field.field.node.project.field_promotion_activities
+    - field.field.node.project.field_prototypes
+    - field.field.node.project.field_reports
+    - field.field.node.project.field_social_media_links
+    - field.field.node.project.field_soil_educational_materials
+    - field.field.node.project.field_sources_of_information
+    - field.field.node.project.field_stakeholder_type
+    - field.field.node.project.field_start_day
+    - field.field.node.project.field_success_story
+    - field.field.node.project.field_thematic_groups
+    - field.field.node.project.field_toolboxes_and_models
+    - field.field.node.project.field_total_budget
+    - field.field.node.project.field_training_events_coaching
+    - field.field.node.project.field_type_of_action
+    - field.field.node.project.field_type_of_land_use
+    - field.field.node.project.field_web_platforms_and_apps
+    - image.style.project_logo
+    - node.type.project
+  module:
+    - datetime
+    - image
+    - link
+    - metatag
+    - smip_hub_objectives
+    - text
+    - user
+id: node.project.default
+targetEntityType: node
+bundle: project
+mode: default
+content:
+  field_acronym:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_end_date:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium_date_only
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_eu_contribution:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_funding_call_for_proposal:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_funding_programme:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_funding_scheme:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_hub_dimensions:
+    type: smip_hub_objectives_formatter
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_hub_main_objectives:
+    type: smip_hub_objectives_formatter
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 17
+    region: content
+  field_hub_mission_hotspots:
+    type: smip_hub_objectives_formatter
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 19
+    region: content
+  field_hub_operational_objectives:
+    type: smip_hub_objectives_formatter
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 18
+    region: content
+  field_meta_tags:
+    type: metatag_empty_formatter
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 16
+    region: content
+  field_project_database_website:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_project_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_project_id:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_project_logo:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: project_logo
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_social_media_links:
+    type: link
+    label: hidden
+    settings:
+      trim_length: null
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: '0'
+    third_party_settings: {  }
+    weight: 21
+    region: content
+  field_stakeholder_type:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_start_day:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium_date_only
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_success_story:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  field_thematic_groups:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 22
+    region: content
+  field_total_budget:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_type_of_action:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_active_soil_mon_programmes: true
+  field_bus_plans_market_research: true
+  field_country: true
+  field_datasets: true
+  field_demo_events_and_workshops: true
+  field_hub_key_words: true
+  field_hub_results: true
+  field_lead_partner: true
+  field_lead_partner_contact: true
+  field_lead_partner_country: true
+  field_level_of_activities_goals: true
+  field_methodology_analysis: true
+  field_networking_events: true
+  field_on_field_sites: true
+  field_on_field_sites_location: true
+  field_partners: true
+  field_patents_industrial_designs: true
+  field_peer_reviewed_publications: true
+  field_project_description_long: true
+  field_project_lead_partner_type: true
+  field_project_teaser_description: true
+  field_promotion_activities: true
+  field_prototypes: true
+  field_reports: true
+  field_soil_educational_materials: true
+  field_sources_of_information: true
+  field_toolboxes_and_models: true
+  field_training_events_coaching: true
+  field_type_of_land_use: true
+  field_web_platforms_and_apps: true
+  langcode: true

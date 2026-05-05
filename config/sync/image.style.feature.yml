@@ -1,0 +1,15 @@
+uuid: fc8ef3a5-5caa-4090-a91d-a54831853a38
+langcode: en
+status: true
+dependencies: {  }
+name: feature
+label: Feature
+effects:
+  a9cf312d-69af-45d1-b50b-282fc4765544:
+    uuid: a9cf312d-69af-45d1-b50b-282fc4765544
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 500
+      height: 500
+      anchor: center-center

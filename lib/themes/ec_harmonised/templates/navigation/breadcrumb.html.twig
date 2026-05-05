@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Theme override for a breadcrumb trail.
+ *
+ * Available variables:
+ * - breadcrumb: Breadcrumb trail items.
+ */
+#}
+{% if breadcrumb %}
+  <nav role="navigation" aria-labelledby="system-breadcrumb" class="ecl-breadcrumb-harmonised ecl-page-header-harmonised__breadcrumb" data-ecl-breadcrumb data-ecl-auto-init="Breadcrumb">
+    <h2 id="system-breadcrumb" class="visually-hidden">{{ 'Breadcrumb'|t }}</h2>
+    <ol class="ecl-breadcrumb-harmonised__container">
+    {% for item in breadcrumb %}
+      <li class="ecl-breadcrumb-harmonised__segment" data-ecl-breadcrumb-harmonised-item="static">
+        {% if not loop|last %}
+          {% if item.url %}
+            <a href="{{ item.url }}" class="ecl-link ecl-link--standalone ecl-link--no-visited ecl-breadcrumb-harmonised__link">{{ item.text }}</a>
+          {% else %}
+            {{ item.text }}
+          {% endif %}
+          <svg class="ecl-icon ecl-icon--2xs ecl-icon--rotate-90 ecl-breadcrumb-harmonised__icon" focusable="false" aria-hidden="true" role="presentation">
+            <use xlink:href="/themes/custom/ec_harmonised/assets/icons.148a2e16.svg#corner-arrow"></use>
+          </svg>
+        {% else %}
+          <li class="ecl-breadcrumb__segment ecl-breadcrumb__current-page" data-ecl-breadcrumb-item="static" aria-current="page">{{ item.text }}</li>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

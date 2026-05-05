@@ -1,0 +1,21 @@
+uuid: b3fadc55-8792-42ad-ae49-1b5c88805019
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.ec_harmonised_text
+  module:
+    - text
+id: paragraph.ec_harmonised_text.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: ec_harmonised_text
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

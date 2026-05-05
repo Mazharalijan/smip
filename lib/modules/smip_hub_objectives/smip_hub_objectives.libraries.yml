@@ -1,0 +1,10 @@
+smip_hub_objectives:
+  css:
+    theme:
+      css/smip_hub_objectives.css: {}
+
+  js:
+    js/smip_hub_objectives.js: {}
+  dependencies:
+    - core/jquery
+    - core/once

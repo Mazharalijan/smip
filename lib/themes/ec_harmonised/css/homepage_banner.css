@@ -1,0 +1,31 @@
+.homepage-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-ec-blue);
+  color: white;
+}
+
+.homepage-banner .ecl-container {
+  padding-block: 4rem;
+}
+
+.homepage-banner .ecl-container > * + * {
+  margin-block-start: 2rem;
+}
+
+.homepage-banner__image {
+  position: absolute;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+}
+
+.homepage-banner__title {
+  font-size: var(--font-size-larger);
+}
+
+/* Horrible, but necessary to override the specificity of EC provided CSS. */
+.ecl-page-header-harmonised .homepage-banner .ecl-container > :first-child:not(.ecl-page-header-harmonised__breadcrumb) {
+  padding-block-start: unset;
+}

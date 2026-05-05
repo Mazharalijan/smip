@@ -1,0 +1,129 @@
+global:
+  header: true
+  css:
+    theme:
+      https://cdn1.fpfis.tech.ec.europa.eu/ecl/v3.3.0/ec/styles/optional/ecl-reset.css: { type: external, minified: true, attributes: { integrity: 'sha256-QhuNiJf+0cQ83bJLZgjccIN9ERUZFEbFMazqx3dDMbA= sha384-wu1kUyhFDiJzZ07/o0YWqOBPil454yx0hBrQplOBnJHY2PAT8MiPrHTnVf7i9gTG sha512-BPi6YsZMRjwhFHrFVoynJ37ZrD+RJ7UZqYN3DwTnCjE1b7LKAWlmzjWTuD/xbAmCQTAEajrxW2m4ZrFv/Fd2pw==', crossorigin: anonymous, media: screen } }
+      https://cdn1.fpfis.tech.ec.europa.eu/ecl/v3.3.0/ec/styles/ecl-ec.css: { type: external, minified: true, attributes: { integrity: 'sha256-JmPqVPmB14SJiG+5hI/UfbZ9NRj6x2QqSuKoP/3JSbw= sha384-+tnddQt1w0refYNsfYrvF6VRBQGGniiUnIYkJZqrVL5n/w1lJKvH4weF+NOYfI1+ sha512-W3J9AhBr/8apT4j2ONWvcclIUZ+7RJpFVJLz6kNqlpUND/yAftme9AyjX6UB47Gf0iauZSt/i3BNUPG1tTws2A==', crossorigin: anonymous, media: screen } }
+      https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/tiny-slider.css: { type: external, minified: true, attributes: { crossorigin: anonymous } }
+      css/_variables.css: {}
+      css/global.css: {}
+  js:
+    https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.3/moment.min.js: { type: external, minified: true, attributes: { crossorigin: anonymous } }
+    https://cdn1.fpfis.tech.ec.europa.eu/ecl/v3.3.0/ec/scripts/ecl-ec.js: { type: external, minified: true, attributes: { integrity: 'sha256-euASXaZirYGMABRi8pTHkm7kf4BmmkKVLFP20UM4NaI= sha384-rXK1DRiAhDy8605rFvTXcKjXU+RStrOfTxgX0ikQndR4iuAJHmjfXMlHuHT5CDUl sha512-4/ir0zbVF/wet0vJqfcP3CWCfqO7DK2eX3F9HKDwFookCTohrtEkImE4V6AjKnDzOukzYfXjUhBe7cwC+QO3Rw==', crossorigin: anonymous } }
+    https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/min/tiny-slider.js: { type: external, minified: true, attributes: { crossorigin: anonymous } }
+    js/global.js: { attributes: { defer: true } }
+    js/select-multiple-fix.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/drupal.debounce
+
+paragraphs:
+  css:
+    theme:
+      css/paragraphs.css: {}
+
+news:
+  css:
+    theme:
+      css/news.css: {}
+
+events:
+  css:
+    theme:
+      css/events.css: {}
+
+forms:
+  css:
+    theme:
+      css/forms.css: {}
+
+homepage:
+  css:
+    theme:
+      css/homepage.css: {}
+
+search:
+  css:
+    theme:
+      css/search.css: {}
+
+projects:
+  js:
+    js/projects.js: { attributes: { defer: true } }
+
+views:
+  css:
+    theme:
+      css/views.css: {}
+
+block:
+  css:
+    theme:
+      css/block.css: {}
+
+how_to_join:
+  css:
+    theme:
+      css/how_to_join.css: {}
+
+newsletter:
+  css:
+    theme:
+      css/newsletter.css: {}
+
+homepage_spotlight:
+  css:
+    theme:
+      css/spotlight.css: {}
+
+user_profile:
+  css:
+    theme:
+      css/user_profile.css: {}
+
+media:
+  css:
+    theme:
+      css/media.css: {}
+
+resources:
+  css:
+    theme:
+      css/resources.css: {}
+
+signatories:
+  css:
+    theme:
+      css/signatories.css: {}
+
+homepage_banner:
+  css:
+    theme:
+      css/homepage_banner.css: {}
+
+ambassadors:
+  css:
+    theme:
+      css/ambassadors.css: {}
+
+ambassadors-filters:
+  js:
+    js/ambassadors.js: {}
+
+archive-events:
+  css:
+    theme:
+      css/archive-events.css: {}
+
+cluster-tabs:
+  css:
+    theme:
+      css/cluster-tabs.css: {}
+  js:
+    js/cluster-tabs.js: {}
+
+# See https://github.com/lipis/flag-icons.
+flag-icons:
+  css:
+    theme:
+      css/flag-icons.css: {}

@@ -1,0 +1,9 @@
+uuid: af81a5aa-90b4-4e54-9272-ac32815517d3
+langcode: en
+status: true
+dependencies: {  }
+id: et
+label: Estonian
+direction: ltr
+weight: -6
+locked: false

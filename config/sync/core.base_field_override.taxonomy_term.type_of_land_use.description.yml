@@ -1,0 +1,20 @@
+uuid: 0571a00a-73c4-4bbe-8941-6fb9aa1f513a
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.type_of_land_use
+  module:
+    - text
+id: taxonomy_term.type_of_land_use.description
+field_name: description
+entity_type: taxonomy_term
+bundle: type_of_land_use
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

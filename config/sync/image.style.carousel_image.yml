@@ -1,0 +1,15 @@
+uuid: 7d5c13fc-78dd-496c-a59a-bcb5a6c4678c
+langcode: en
+status: true
+dependencies: {  }
+name: carousel_image
+label: 'Carousel image'
+effects:
+  c6537ca8-b482-44a9-a81e-0ab81ba98555:
+    uuid: c6537ca8-b482-44a9-a81e-0ab81ba98555
+    id: image_scale
+    weight: 1
+    data:
+      width: 480
+      height: null
+      upscale: true

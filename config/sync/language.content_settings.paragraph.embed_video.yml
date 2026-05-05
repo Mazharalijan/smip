@@ -1,0 +1,18 @@
+uuid: 049c2455-ebfa-432c-bda1-61ae310dc464
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.embed_video
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+    bundle_settings:
+      untranslatable_fields_hide: '1'
+id: paragraph.embed_video
+target_entity_type_id: paragraph
+target_bundle: embed_video
+default_langcode: site_default
+language_alterable: true

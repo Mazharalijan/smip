@@ -1,0 +1,29 @@
+uuid: 3e90a1a4-64a2-4cb7-876d-ec8aca9a5013
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ambassador_objective
+    - node.type.ambassador
+    - taxonomy.vocabulary.hub_objective
+id: node.ambassador.field_ambassador_objective
+field_name: field_ambassador_objective
+entity_type: node
+bundle: ambassador
+label: 'Specific Mission Soil Objectives'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      hub_objective: hub_objective
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

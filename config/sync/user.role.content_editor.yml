@@ -1,0 +1,124 @@
+uuid: 9fcdbf3c-b88c-4251-b16d-256634aa40c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.full_html
+    - node.type.ambassador
+    - node.type.basic_page
+    - node.type.event
+    - node.type.home_page
+    - node.type.initiative
+    - node.type.news
+    - node.type.project
+    - node.type.resource
+    - node.type.signatory
+  module:
+    - content_translation
+    - contextual
+    - file
+    - filter
+    - geocoder
+    - media
+    - metatag_extended_perms
+    - node
+    - path
+    - system
+    - taxonomy
+    - toolbar
+    - view_unpublished
+_core:
+  default_config_hash: Wur9kcEOwY1Jal81NssKnz3RhVJxAvBwyWQBGcA_1Go
+id: content_editor
+label: 'Content editor'
+weight: -8
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'access geocoder api endpoints'
+  - 'access media overview'
+  - 'access metatag basic__abstract'
+  - 'access metatag basic__description'
+  - 'access metatag basic__keywords'
+  - 'access metatag basic__title'
+  - 'access site in maintenance mode'
+  - 'access taxonomy overview'
+  - 'access toolbar'
+  - 'administer media'
+  - 'administer menu'
+  - 'administer nodes'
+  - 'administer taxonomy'
+  - 'administer url aliases'
+  - 'create ambassador content'
+  - 'create basic_page content'
+  - 'create event content'
+  - 'create home_page content'
+  - 'create initiative content'
+  - 'create media'
+  - 'create news content'
+  - 'create project content'
+  - 'create resource content'
+  - 'create signatory content'
+  - 'create url aliases'
+  - 'delete any ambassador content'
+  - 'delete any basic_page content'
+  - 'delete any event content'
+  - 'delete any home_page content'
+  - 'delete any initiative content'
+  - 'delete any media'
+  - 'delete any news content'
+  - 'delete any project content'
+  - 'delete any resource content'
+  - 'delete any signatory content'
+  - 'delete media'
+  - 'delete own ambassador content'
+  - 'delete own basic_page content'
+  - 'delete own event content'
+  - 'delete own files'
+  - 'delete own home_page content'
+  - 'delete own initiative content'
+  - 'delete own news content'
+  - 'delete own project content'
+  - 'delete own resource content'
+  - 'delete own signatory content'
+  - 'edit any ambassador content'
+  - 'edit any basic_page content'
+  - 'edit any event content'
+  - 'edit any home_page content'
+  - 'edit any initiative content'
+  - 'edit any news content'
+  - 'edit any project content'
+  - 'edit any resource content'
+  - 'edit any signatory content'
+  - 'edit own ambassador content'
+  - 'edit own basic_page content'
+  - 'edit own event content'
+  - 'edit own home_page content'
+  - 'edit own initiative content'
+  - 'edit own news content'
+  - 'edit own project content'
+  - 'edit own resource content'
+  - 'edit own signatory content'
+  - 'revert all revisions'
+  - 'translate editable entities'
+  - 'update any media'
+  - 'update media'
+  - 'use text format full_html'
+  - 'view all media revisions'
+  - 'view all revisions'
+  - 'view any unpublished ambassador content'
+  - 'view any unpublished basic_page content'
+  - 'view any unpublished content'
+  - 'view any unpublished event content'
+  - 'view any unpublished home_page content'
+  - 'view any unpublished initiative content'
+  - 'view any unpublished news content'
+  - 'view any unpublished project content'
+  - 'view any unpublished resource content'
+  - 'view any unpublished signatory content'
+  - 'view own unpublished content'
+  - 'view the administration theme'

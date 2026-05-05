@@ -1,0 +1,21 @@
+uuid: 21c8f83e-b532-4972-9a74-c80df0a74eca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_description_long
+    - node.type.project
+  module:
+    - text
+id: node.project.field_project_description_long
+field_name: field_project_description_long
+entity_type: node
+bundle: project
+label: 'Project description long'
+description: 'Extended text / all relevant information from the websites (result from crawler tool, website screening, other sources).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

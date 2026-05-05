@@ -1,0 +1,25 @@
+uuid: c1fc4406-af0c-4e12-b513-781ae5d24153
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic_block:4e04e075-56cb-4e99-8f97-de1ca5c2854f'
+  module:
+    - block_content
+  theme:
+    - smip
+id: sitename
+theme: smip
+region: footer_top_first
+weight: 0
+provider: null
+plugin: 'block_content:4e04e075-56cb-4e99-8f97-de1ca5c2854f'
+settings:
+  id: 'block_content:4e04e075-56cb-4e99-8f97-de1ca5c2854f'
+  label: 'Site name'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

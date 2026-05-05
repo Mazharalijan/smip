@@ -1,0 +1,23 @@
+uuid: 089044a7-b82d-4cb3-ad4e-75efb5ab8b3a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.ec_harmonised_webform.field_webform
+    - paragraphs.paragraphs_type.ec_harmonised_webform
+  module:
+    - webform
+id: paragraph.ec_harmonised_webform.default
+targetEntityType: paragraph
+bundle: ec_harmonised_webform
+mode: default
+content:
+  field_webform:
+    type: webform_entity_reference_entity_view
+    label: hidden
+    settings:
+      source_entity: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

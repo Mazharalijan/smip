@@ -1,0 +1,23 @@
+uuid: 7b3da300-082c-4840-a1cd-c2d1f0c6d17f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_banner_enable
+    - node.type.home_page
+id: node.home_page.field_banner_enable
+field_name: field_banner_enable
+entity_type: node
+bundle: home_page
+label: 'Enable banner'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

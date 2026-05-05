@@ -1,0 +1,21 @@
+uuid: 4ed8ec8e-736d-46e3-92f6-254741e3b7c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_funding_sources_type
+    - node.type.initiative
+  module:
+    - options
+id: node.initiative.field_funding_sources_type
+field_name: field_funding_sources_type
+entity_type: node
+bundle: initiative
+label: 'Funding sources type'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

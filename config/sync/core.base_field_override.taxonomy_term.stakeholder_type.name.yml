@@ -1,0 +1,18 @@
+uuid: 435d23e9-7d92-4158-a6a9-05031d4390c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.stakeholder_type
+id: taxonomy_term.stakeholder_type.name
+field_name: name
+entity_type: taxonomy_term
+bundle: stakeholder_type
+label: Name
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

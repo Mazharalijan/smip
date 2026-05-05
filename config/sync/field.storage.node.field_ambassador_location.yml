@@ -1,0 +1,20 @@
+uuid: 9a1aee22-52b5-47c8-bc9f-e8adae6c7c6b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_ambassador_location
+field_name: field_ambassador_location
+entity_type: node
+type: text
+settings:
+  max_length: 255
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

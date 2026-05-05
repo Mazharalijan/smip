@@ -1,0 +1,21 @@
+uuid: 58845d26-1de9-4804-9795-743b90718d30
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_start_day
+    - node.type.project
+  module:
+    - datetime
+id: node.project.field_start_day
+field_name: field_start_day
+entity_type: node
+bundle: project
+label: 'Start date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

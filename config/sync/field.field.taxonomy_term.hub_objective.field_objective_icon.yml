@@ -1,0 +1,38 @@
+uuid: a60d4e12-bd2b-4c8c-b204-49ff3df0b6c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_objective_icon
+    - taxonomy.vocabulary.hub_objective
+  module:
+    - image
+id: taxonomy_term.hub_objective.field_objective_icon
+field_name: field_objective_icon
+entity_type: taxonomy_term
+bundle: hub_objective
+label: Icon
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

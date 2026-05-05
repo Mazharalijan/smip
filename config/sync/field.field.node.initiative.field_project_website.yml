@@ -1,0 +1,23 @@
+uuid: da17313a-3da1-4be9-ab73-959ddebdeeff
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_website
+    - node.type.initiative
+  module:
+    - link
+id: node.initiative.field_project_website
+field_name: field_project_website
+entity_type: node
+bundle: initiative
+label: 'Project website'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

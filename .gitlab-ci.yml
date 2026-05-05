@@ -1,0 +1,3 @@
+include: https://gitlab.rcdo.co.uk/devops/ds-ci-templates/-/raw/3.0.1/drupal-base.yml
+variables:
+  CHARTFILE: $CI_PROJECT_DIR/.ricardo/chart/*/Chart.yaml

@@ -1,0 +1,75 @@
+{#
+/**
+ * @file
+ * Theme override for a views exposed form.
+ *
+ * Available variables:
+ * - form: A render element representing the form.
+ *
+ * @see template_preprocess_views_exposed_form()
+ */
+#}
+{% if q is not empty %}
+  {#
+    This ensures that, if clean URLs are off, the 'q' is added first,
+    as a hidden form element, so that it shows up first in the POST URL.
+  #}
+  {{ q }}
+{% endif %}
+
+<div class="ecl-row">
+  <div class="ecl-col-12">
+    <div class="search-container ecl-u-mv-m">
+      <div class="search-container__input">
+        <label for="{{ form.resources_keywords['#id'] }}">
+          <strong>{{ 'Keywords'|t }}</strong>
+        </label>
+        {# Manually add classes to the input field #}
+        {% set attributes = form.resources_keywords['#attributes'] %}
+        {% set attributes = attributes|merge({'class': (attributes.class|default([]))|merge(['ecl-text-input', 'ecl-text-input--l'])}) %}
+        {{ form.resources_keywords|merge({'#attributes': attributes}) |without('#title') }}
+      </div>
+    </div>
+  </div>
+
+  {# Resource type select #}
+  <div class="ecl-col-12 label-100">
+    <div class="form-item">
+      <label for="{{ form.resource_type['#id'] }}"><strong>{{ 'Resource Type'|t }}</strong></label>
+    {{ form.resource_type |without('#title') }}
+  </div>
+  </div>
+
+ 
+  {# Publication date #}
+  <div class="ecl-col-12 label-100 ecl-u-mt-m">
+    <div class="form-item">
+      <label for="{{ form.publication_date['#id'] }}"><strong>{{ 'Publication Date'|t }}:</strong></label>
+    </div>
+  </div>
+  <div class="ecl-col-12 label-100 ecl-u-mv-m">
+    <div class="ecl-u-mb-s">
+      <label for="{{ form.publication_date_wrapper.publication_date_wrapper.publication_date.min['#id'] }}">
+        From
+      </label>
+      {{ form.publication_date_wrapper.publication_date_wrapper.publication_date.min |without('#title') }}
+    </div>
+
+    <div class="ecl-u-mb-s">
+      <label for="{{ form.publication_date_wrapper.publication_date_wrapper.publication_date.max['#id'] }}">
+        To
+      </label>
+      {{ form.publication_date_wrapper.publication_date_wrapper.publication_date.max |without('#title') }}
+    </div>
+  </div>
+
+  {# Submit and Reset buttons #}
+  <div class="ecl-col-12 ecl-u-mt-m">
+    <span class="ecl-u-d-inline-block ecl-u-mr-m ecl-u-mb-s">{{ form.actions.submit }}</span>
+    <span class="ecl-u-d-inline-block ecl-u-mr-m ecl-u-mb-s">
+      {% set reset_attrs = form.actions.reset['#attributes'] %}
+      {% set reset_attrs = reset_attrs|merge({'class': (reset_attrs.class|default([]))|merge(['ecl-button', 'ecl-button--secondary'])}) %}
+      {{ form.actions.reset|merge({'#attributes': reset_attrs}) }}
+    </span>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+{{ attach_library('smip_hub_objectives/smip_hub_objectives') }}
+
+<div class="hub-objectives hub-objectives__{{ vocabulary|clean_class }}">
+  <h3 class="hub-objectives__label">{{ label }}</h3>
+  <ul class="hub-objectives__items">
+    {% for item in items %}
+      {% if item.status == 0 %}
+        {% set item_class = '' %}
+        {% set item_text = 'Not targeted' %}
+      {% endif %}
+      {% if item.status == 1 %}
+        {% set item_class = 'hub-objectives__inactive' %}
+        {% set item_text = 'Partially targeted' %}
+      {% endif %}
+      {% if item.status == 2 %}
+        {% set item_class = 'hub-objectives__active' %}
+        {% set item_text = 'Targeted' %}
+      {% endif %}
+      <li class="hub-objectives__title {% if item.status == 1 or item.status == 2 %}active{% endif %}">
+        {{ item.icon }}
+        {{ item.title }}
+        <div class="hub-objectives__state {{ item_class }}"><span>{{ item_text }}</span></div>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

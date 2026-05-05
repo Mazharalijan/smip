@@ -1,0 +1,7 @@
+uuid: 4d103e41-cacb-44bc-8c04-7e68a029ecc3
+langcode: en
+status: false
+dependencies: {  }
+formId: node_ambassador_form
+captchaType: default
+label: node_ambassador_form

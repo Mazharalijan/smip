@@ -1,0 +1,4 @@
+taxonomy_table_widget:
+  css:
+    theme:
+      css/taxonomy_table_widget.css: {}

@@ -1,0 +1,63 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ *   - label: The configured label for the block.
+ *   - label_display: The display settings for the label.
+ *   - provider: The module or other provider that provided this block plugin.
+ *   - Block plugin specific settings will also be stored here.
+ * - content: The content of this block.
+ * - attributes: array of HTML attributes populated by modules, intended to
+ *   be added to the main container tag of this template.
+ *   - id: A valid HTML ID and guaranteed unique.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @see template_preprocess_block()
+ */
+#}
+<button class="ecl-button ecl-button--ghost ecl-site-header__language-selector" data-ecl-language-selector="" aria-label="Change language" aria-controls="language-list-overlay">
+  <span class="ecl-site-header__language-icon">
+    <svg class="ecl-icon ecl-icon--s ecl-site-header__icon" focusable="false" aria-hidden="true">
+      <use xlink:href="/{{ basetheme_directory }}/assets/icons.148a2e16.svg#language"></use>
+    </svg>
+    <span class="ecl-site-header__language-code">{{ content.language_code }}</span>
+  </span>
+  {{ content.language_name }}
+</button>
+<div class="ecl-language-list ecl-language-list--overlay" data-ecl-language-list-overlay="" aria-labelledby="ecl-language-list__title" role="dialog" hidden="" id="language-list-overlay">
+  <div class="ecl-language-list__container ecl-container">
+    <div class="ecl-language-list--overlay__header">
+      <div class="ecl-language-list__close ecl-col-12 ecl-col-l-8 ecl-col-m-11 ecl-offset-l-2">
+        <button class="ecl-button ecl-button--ghost ecl-language-list__close-button" type="submit" data-ecl-language-list-close="">
+          <span class="ecl-button__container">
+            <span class="ecl-button__label" data-ecl-label="true">{{ 'Close'|t }}</span>
+            <svg class="ecl-icon ecl-icon--s ecl-button__icon ecl-button__icon--after" focusable="false" aria-hidden="true" data-ecl-icon="">
+              <use xlink:href="/{{ basetheme_directory }}/assets/icons.148a2e16.svg#close"></use>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="ecl-language-list__title ecl-col-12 ecl-col-l-8 ecl-offset-l-2 ecl-col-m-11 ecl-offset-m-1" id="ecl-language-list__title">
+        <svg class="ecl-icon ecl-icon--m ecl-language-list__title-icon" focusable="false" aria-hidden="true">
+          <use xlink:href="/{{ basetheme_directory }}/assets/icons.148a2e16.svg#generic-lang"></use>
+        </svg>
+        {{ 'Select your language'|t }}
+      </div>
+    </div>
+    {{ title_prefix }}
+    {{ title_suffix }}
+    {% block content %}
+      {{ content|without('language_code', 'language_name') }}
+    {% endblock %}
+  </div>
+</div>

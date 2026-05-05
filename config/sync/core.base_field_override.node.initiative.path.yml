@@ -1,0 +1,20 @@
+uuid: 2954a754-1b29-4c83-90fd-440e5eceb771
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.initiative
+  module:
+    - path
+id: node.initiative.path
+field_name: path
+entity_type: node
+bundle: initiative
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

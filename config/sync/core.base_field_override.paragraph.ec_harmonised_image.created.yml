@@ -1,0 +1,18 @@
+uuid: f780e62a-fe50-4812-b9a0-45e83660231c
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.ec_harmonised_image
+id: paragraph.ec_harmonised_image.created
+field_name: created
+entity_type: paragraph
+bundle: ec_harmonised_image
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

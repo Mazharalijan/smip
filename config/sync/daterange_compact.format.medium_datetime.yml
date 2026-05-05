@@ -1,0 +1,22 @@
+uuid: 32e22961-1559-4129-89d0-e98da9ecc400
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: UzrHDpFi6WSM0SE26eKNjgptwQXWC643PMcp_EX8kBA
+id: medium_datetime
+label: 'Medium (date & time)'
+default_pattern: 'j F Y H:i'
+default_separator: ' – '
+same_day_start_pattern: 'j F Y H:i'
+same_day_end_pattern: 'H:i'
+same_day_separator: ' – '
+same_day_omit_duplicate_ampm: false
+same_month_start_pattern: ''
+same_month_end_pattern: ''
+same_month_separator: ''
+same_year_start_pattern: ''
+same_year_end_pattern: ''
+same_year_separator: ''
+zero_minutes_omit: false
+zero_minutes_omit_pattern: ':i'

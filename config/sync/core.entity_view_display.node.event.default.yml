@@ -1,0 +1,208 @@
+uuid: 1105d018-fb10-418e-89c5-9bbf66fb5e98
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.event.field_event_address
+    - field.field.node.event.field_event_date
+    - field.field.node.event.field_event_description
+    - field.field.node.event.field_event_email
+    - field.field.node.event.field_event_image
+    - field.field.node.event.field_event_lead_organisation
+    - field.field.node.event.field_event_logo_disclaimer
+    - field.field.node.event.field_event_organisation
+    - field.field.node.event.field_event_type
+    - field.field.node.event.field_event_website
+    - field.field.node.event.field_event_your_name
+    - field.field.node.event.field_location
+    - field.field.node.event.field_meta_tags
+    - image.style.large
+    - node.type.event
+  module:
+    - address
+    - daterange_compact
+    - geofield_map
+    - image
+    - link
+    - metatag
+    - text
+    - user
+id: node.event.default
+targetEntityType: node
+bundle: event
+mode: default
+content:
+  field_event_address:
+    type: address_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_event_date:
+    type: daterange_compact
+    label: hidden
+    settings:
+      daterange_compact_format: medium_datetime
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_event_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_event_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_event_lead_organisation:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_event_type:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_event_website:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_location:
+    type: geofield_google_map
+    label: hidden
+    settings:
+      map_dimensions:
+        width: 100%
+        height: 450px
+      map_empty:
+        empty_behaviour: '0'
+        empty_message: 'No Geofield Value entered for this field'
+      map_center:
+        lat: 42.0
+        lon: 12.5
+        center_force: false
+        geocode: 'Find my location'
+      map_zoom_and_pan:
+        zoom:
+          initial: 14
+          force: false
+          min: 1
+          max: 22
+          finer: 0
+        gestureHandling: auto
+        scrollwheel: false
+        draggable: false
+        map_reset_position: TOP_RIGHT
+        map_reset: false
+      map_controls:
+        zoom_control: true
+        map_type_id: roadmap
+        map_type_control: false
+        map_type_control_options_type_ids:
+          roadmap: roadmap
+          satellite: satellite
+          hybrid: hybrid
+          terrain: terrain
+        scale_control: true
+        street_view_control: false
+        fullscreen_control: true
+        disable_default_ui: false
+      map_marker_and_infowindow:
+        icon_image_mode: icon_file
+        icon_file_wrapper:
+          icon_file:
+            fids: ''
+            upload_button: Upload
+            remove_button: Remove
+            upload: ''
+            is_svg: false
+          image_style: geofield_map_default_icon_style
+        icon_image_path: ''
+        infowindow_field: title
+        view_mode: full
+        tooltip_field: title
+        multivalue_split: false
+        force_open: false
+      map_oms:
+        map_oms_control: false
+        map_oms_options: '{"markersWontMove":"true","markersWontHide":"true","basicFormatEvents":"true","nearbyDistance":3}'
+      map_additional_options: ''
+      map_geometries_options: '{"strokeColor":"black","strokeOpacity":"0.8","strokeWeight":2,"fillColor":"blue","fillOpacity":"0.1","clickable":false}'
+      custom_style_map:
+        custom_style_name: ''
+        custom_style_options: ''
+        custom_style_control: false
+        custom_style_default: false
+      map_markercluster:
+        markercluster_additional_options: '{"maxZoom":12,"gridSize":50}'
+        markercluster_control: false
+      map_geocoder:
+        control: 0
+        settings:
+          providers:
+            openstreetmap:
+              weight: 0
+              checked: false
+          min_terms: 4
+          delay: 800
+          options: ''
+          zoom: 16
+          infowindow: false
+          position: TOP_LEFT
+          input_size: 25
+      map_additional_libraries:
+        places: false
+        drawing: false
+        geometry: false
+        visualization: false
+      map_lazy_load:
+        lazy_load: false
+      gmap_api_key: ''
+      weight: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_meta_tags:
+    type: metatag_empty_formatter
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_event_email: true
+  field_event_logo_disclaimer: true
+  field_event_organisation: true
+  field_event_your_name: true
+  langcode: true

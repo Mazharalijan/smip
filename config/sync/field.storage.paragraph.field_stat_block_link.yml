@@ -1,0 +1,19 @@
+uuid: 5137c038-c9a6-4454-ae9e-b881c28a458e
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_stat_block_link
+field_name: field_stat_block_link
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,29 @@
+uuid: 6f74a95f-85c1-43a9-b061-1a625fb4fc90
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_banner_background_image
+    - media.type.image
+    - node.type.home_page
+id: node.home_page.field_banner_background_image
+field_name: field_banner_background_image
+entity_type: node
+bundle: home_page
+label: 'Banner background image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,18 @@
+uuid: 02b6d44d-3320-4e95-a116-954016dd9e22
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.funding_programme
+id: taxonomy_term.funding_programme.changed
+field_name: changed
+entity_type: taxonomy_term
+bundle: funding_programme
+label: Changed
+description: 'The time that the term was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

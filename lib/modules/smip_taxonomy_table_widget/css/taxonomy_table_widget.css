@@ -1,0 +1,64 @@
+.taxonomy-table {
+  --padding: 1rem;
+  margin-block-end: 2rem;
+}
+
+.taxonomy-table__hub-objective .taxonomy-table__items {
+  display: grid;
+  column-gap: 4rem;
+}
+
+@media (width >= 996px) {
+  .taxonomy-table__hub-objective .taxonomy-table__items {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.taxonomy-table__items {
+  padding: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.taxonomy-table__title {
+  margin-bottom: 2rem;
+}
+
+.taxonomy-table__state {
+  span {
+    display: inline-block;
+    margin-inline-start: -1rem;
+    padding: 0.25rem var(--padding);
+    border-radius: 2rem;
+    background-color: inherit;
+  }
+  margin-block-start: 1rem;
+  background-color: #edeeee;
+  border-radius: 2rem;
+}
+
+.taxonomy-table__active {
+  span {
+    color: white;
+    background-color: #4a7d61;
+    width: calc(100% - var(--padding));
+  }
+}
+
+.taxonomy-table__inactive {
+  span {
+    color: black;
+    background-color: #eac953;
+    min-width: calc(50% - var(--padding));
+  }
+}
+
+.taxonomy-table__icon {
+  position: absolute;
+  left: -8rem;
+  width: 6rem;
+}
+
+.taxonomy-table__title:has(.taxonomy-table__icon) {
+  position: relative;
+  margin-inline-start: 7rem;
+}

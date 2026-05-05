@@ -1,0 +1,22 @@
+uuid: 6380e127-d2af-420c-b7e6-5aca8aaadd3f
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - smip
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: smip_help
+theme: smip
+region: help
+weight: -5
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

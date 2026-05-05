@@ -1,0 +1,18 @@
+uuid: 93232864-7036-499f-a5a9-17d24bf7c706
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.basic_page
+id: node.basic_page.changed
+field_name: changed
+entity_type: node
+bundle: basic_page
+label: Changed
+description: 'The time that the node was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

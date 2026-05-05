@@ -1,0 +1,18 @@
+uuid: d9b30fb6-05d8-4280-852c-bf7bae9c14d7
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_on_field_sites
+field_name: field_on_field_sites
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,29 @@
+uuid: 9b4bb5cf-de1d-4abe-9742-76019867be9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_file
+    - media.type.document
+    - paragraphs.paragraphs_type.document
+id: paragraph.document.field_file
+field_name: field_file
+entity_type: paragraph
+bundle: document
+label: File
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      document: document
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

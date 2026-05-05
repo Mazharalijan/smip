@@ -1,0 +1,36 @@
+{%
+  set social_list = [
+    'facebook',
+    'instagram',
+    'linkedin',
+    'mastodon',
+    'telegram'
+  ]
+%}
+
+{% if items is iterable %}
+  <div class="ecl-social-media-follow--vertical ecl-social-media-follow--left">
+    <ul class="ecl-social-media-follow__list">
+      {% for item in items %}
+        {% set icon = 'chain' %}
+        {% set url = item.content['#url'].uri %}
+        {% for key, social_item in social_list %}
+          {% if social_item in url %}
+            {% set icon = social_item %}
+          {% endif %}
+          {% if '//x.com' in url %}
+            {% set icon = 'twitter' %}
+          {% endif %}
+        {% endfor %}
+        <li class="ecl-social-media-follow__item">
+          <a href="{{ url }}" class="ecl-link ecl-link--standalone ecl-link--no-visited ecl-link--icon ecl-social-media-follow__link">
+            <svg class="ecl-icon ecl-icon--m ecl-link__icon ecl-social-media-follow__icon" focusable="false" aria-hidden="true">
+              <use xlink:href="/themes/custom/ec_harmonised/assets/icons-social-media.a7d77119.svg#{{ icon }}-color"></use>
+            </svg>
+            <span class="ecl-link__label">{{ item.content['#title'] }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

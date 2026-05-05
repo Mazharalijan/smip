@@ -1,0 +1,18 @@
+uuid: eb72cba8-0624-4cdb-8de8-962cd3cca973
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.ambassador
+id: node.ambassador.title
+field_name: title
+entity_type: node
+bundle: ambassador
+label: 'Display name'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

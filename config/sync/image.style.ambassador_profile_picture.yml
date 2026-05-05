@@ -1,0 +1,15 @@
+uuid: fa61a1e7-d180-457e-ad5c-2eebeb41d258
+langcode: en
+status: true
+dependencies: {  }
+name: ambassador_profile_picture
+label: 'Ambassador profile picture (640w)'
+effects:
+  ef980020-a8c7-4d74-9c51-2edac4aabd30:
+    uuid: ef980020-a8c7-4d74-9c51-2edac4aabd30
+    id: image_scale
+    weight: 1
+    data:
+      width: 640
+      height: null
+      upscale: false

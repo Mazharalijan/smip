@@ -1,0 +1,8 @@
+uuid: f0c1078c-66e6-422b-a637-04ef99b32181
+langcode: en
+status: true
+dependencies: {  }
+id: basic_block
+label: 'Basic block'
+revision: true
+description: ''

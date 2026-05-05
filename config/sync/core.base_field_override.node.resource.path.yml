@@ -1,0 +1,20 @@
+uuid: 1258af72-0799-422e-b692-278719e652d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.resource
+  module:
+    - path
+id: node.resource.path
+field_name: path
+entity_type: node
+bundle: resource
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

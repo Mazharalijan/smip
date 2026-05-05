@@ -1,0 +1,23 @@
+uuid: e31c30c7-93c3-4fb0-a76f-57ad423934ee
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_methodology_analysis
+    - node.type.initiative
+id: node.initiative.field_methodology_analysis
+field_name: field_methodology_analysis
+entity_type: node
+bundle: initiative
+label: 'Methodology, analysis'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

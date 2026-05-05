@@ -1,0 +1,18 @@
+uuid: 46d72974-565c-483f-8e99-f9a19ac940e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective_dimensions
+id: taxonomy_term.hub_objective_dimensions.name
+field_name: name
+entity_type: taxonomy_term
+bundle: hub_objective_dimensions
+label: Name
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

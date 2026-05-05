@@ -1,0 +1,11 @@
+uuid: d9ffa6d4-8ffa-4365-9cb3-e9c04fc34ab1
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.banner
+label: Banner
+description: ''
+targetEntityType: media
+cache: true

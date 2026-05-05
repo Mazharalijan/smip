@@ -1,0 +1,20 @@
+uuid: 31aebece-71f4-41b5-86c2-1bb985c0f09b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_peer_reviewed_publications
+field_name: field_peer_reviewed_publications
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

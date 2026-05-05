@@ -1,0 +1,9 @@
+uuid: 921e8d23-e7d3-4563-a20d-a0986b8f300e
+langcode: en
+status: true
+dependencies: {  }
+name: 'Hub objective - dimensions'
+vid: hub_objective_dimensions
+description: null
+weight: 0
+new_revision: false

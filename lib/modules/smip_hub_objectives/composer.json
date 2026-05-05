@@ -1,0 +1,6 @@
+{
+    "name": "ricardo/smip_hub_objectives",
+    "type": "drupal-custom-module",
+    "description": "Provides custom form alters for project hub objectives.",
+    "version": "1.0.0"
+}

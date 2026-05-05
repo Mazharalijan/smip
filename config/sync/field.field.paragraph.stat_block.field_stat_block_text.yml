@@ -1,0 +1,19 @@
+uuid: b745e754-c74c-4f59-b252-d4caeff41794
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_stat_block_text
+    - paragraphs.paragraphs_type.stat_block
+id: paragraph.stat_block.field_stat_block_text
+field_name: field_stat_block_text
+entity_type: paragraph
+bundle: stat_block
+label: 'Supporting text'
+description: 'Short text to support the statistic above.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

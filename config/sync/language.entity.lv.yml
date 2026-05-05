@@ -1,0 +1,9 @@
+uuid: 9a151f9d-22d6-4bbf-ba60-3dc27c1496b3
+langcode: en
+status: true
+dependencies: {  }
+id: lv
+label: Latvian
+direction: ltr
+weight: 2
+locked: false

@@ -1,0 +1,9 @@
+uuid: 5cf1522d-a378-4fdb-bea9-0c2af2543373
+langcode: en
+status: true
+dependencies: {  }
+id: el
+label: Greek
+direction: ltr
+weight: -2
+locked: false

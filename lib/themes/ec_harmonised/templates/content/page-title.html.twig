@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Theme override for page titles.
+ *
+ * Available variables:
+ * - title_attributes: HTML attributes for the page title element.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title: The page title, for use in the actual content.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ * - remove_h1_tag: Used when the title is being replaced by something else, to
+ *   ensure we don't have duplicate h1 tags.
+ */
+#}
+<div class="page-title">
+  {{ title_prefix }}
+  {% if title %}
+    {% set title_classes = [
+      remove_h1_tag ? 'ecl-page-header-harmonised__description' : 'ecl-page-header-harmonised__title',
+      is_front ? 'visually-hidden',
+    ]%}
+    {% if remove_h1_tag %}
+      <div{{ title_attributes.addClass(title_classes) }}>{{ title }}</div>
+    {% else %}
+      <h1{{ title_attributes.addClass(title_classes) }}>{{ title }}</h1>
+    {% endif %}
+  {% endif %}
+  {{ title_suffix }}
+</div>
+
+{% if project_logo.0 %}
+{%
+  set project_logo_styled = {
+    '#theme': 'image_style',
+    '#style_name': 'project_logo',
+    '#uri': project_logo.entity.uri.value,
+    '#alt': project_logo.0.alt,
+    '#attributes': {
+      'class': 'project-logo',
+    },
+  }
+%}
+{{ project_logo_styled }}
+{% endif %}

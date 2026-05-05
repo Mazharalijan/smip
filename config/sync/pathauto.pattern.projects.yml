@@ -1,0 +1,23 @@
+uuid: f25940e1-df5a-44dd-9a3b-8dad3dba1e52
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: projects
+label: Projects
+type: 'canonical_entities:node'
+pattern: '/project-hub/[node:field_acronym]'
+selection_criteria:
+  38c25856-bd5c-4f55-bae8-d934eea8cc2d:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 38c25856-bd5c-4f55-bae8-d934eea8cc2d
+    context_mapping:
+      node: node
+    bundles:
+      initiative: initiative
+      project: project
+selection_logic: and
+weight: -5
+relationships: {  }

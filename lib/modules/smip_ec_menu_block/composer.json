@@ -1,0 +1,6 @@
+{
+    "name": "ricardo/smip_ec_menu_block",
+    "type": "drupal-custom-module",
+    "description": "Provides enhancements and fixes for content.",
+    "version": "1.0.0"
+}

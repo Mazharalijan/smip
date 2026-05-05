@@ -1,0 +1,29 @@
+uuid: e9302782-e35b-4f5b-a074-0e34e397ba08
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_type_of_land_use
+    - node.type.project
+    - taxonomy.vocabulary.type_of_land_use
+id: node.project.field_type_of_land_use
+field_name: field_type_of_land_use
+entity_type: node
+bundle: project
+label: 'Type of land use'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      type_of_land_use: type_of_land_use
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

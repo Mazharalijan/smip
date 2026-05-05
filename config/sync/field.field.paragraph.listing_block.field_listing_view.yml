@@ -1,0 +1,35 @@
+uuid: 2537805d-be7a-4df5-b1c9-36f8768b105b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_listing_view
+    - paragraphs.paragraphs_type.listing_block
+  module:
+    - viewsreference
+id: paragraph.listing_block.field_listing_view
+field_name: field_listing_view
+entity_type: paragraph
+bundle: listing_block
+label: 'Listing view'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:view'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+  plugin_types:
+    block: block
+  preselect_views:
+    ambassadors: ambassadors
+    events: events
+    mission_hub: mission_hub
+    news: news
+    resources: resources
+    signatories: signatories
+  enabled_settings: {  }
+field_type: viewsreference

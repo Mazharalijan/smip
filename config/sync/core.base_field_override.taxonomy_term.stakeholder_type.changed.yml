@@ -1,0 +1,18 @@
+uuid: ccd3541e-1c3b-40cc-94ff-4fee66ee62b1
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.stakeholder_type
+id: taxonomy_term.stakeholder_type.changed
+field_name: changed
+entity_type: taxonomy_term
+bundle: stakeholder_type
+label: Changed
+description: 'The time that the term was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

@@ -1,0 +1,20 @@
+uuid: d414e368-2c0b-4a24-92ca-a75d4917b22d
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.signatory_type
+  module:
+    - path
+id: taxonomy_term.signatory_type.path
+field_name: path
+entity_type: taxonomy_term
+bundle: signatory_type
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

@@ -1,0 +1,64 @@
+{#
+/**
+ * @file
+ * Default view template to display all the fields in a row.
+ *
+ * Available variables:
+ * - view: The view in use.
+ * - fields: A list of fields, each one contains:
+ *   - content: The output of the field.
+ *   - raw: The raw data for the field, if it exists. This is NOT output safe.
+ *   - class: The safe class ID to use.
+ *   - handler: The Views field handler controlling this field.
+ *   - inline: Whether or not the field should be inline.
+ *   - wrapper_element: An HTML element for a wrapper.
+ *   - wrapper_attributes: List of attributes for wrapper element.
+ *   - separator: An optional separator that may appear before a field.
+ *   - label: The field's label text.
+ *   - label_element: An HTML element for a label wrapper.
+ *   - label_attributes: List of attributes for label wrapper.
+ *   - label_suffix: Colon after the label.
+ *   - element_type: An HTML element for the field content.
+ *   - element_attributes: List of attributes for HTML element for field content.
+ *   - has_label_colon: A boolean indicating whether to display a colon after
+ *     the label.
+ *   - element_type: An HTML element for the field content.
+ *   - element_attributes: List of attributes for HTML element for field content.
+ * - row: The raw result from the query, with all data it fetched.
+ *
+ * @see template_preprocess_views_view_fields()
+ *
+ * @ingroup themeable
+ */
+#}
+
+{% set event_date = fields['field_event_date_1'].content|striptags %}
+{% set now = "now"|date("U") %}
+{% set item = event_date|date('U')  %}
+{% if now > item %}
+    {% set class = 'ecl-date-block--past' %}
+{% else %}
+    {% set class = '' %}
+{% endif %}
+
+<div class="ecl-row homepage-events--row">
+    <div class="ecl-col-m-4">
+
+        <time class="ecl-date-block {{ class }} ecl-content-item__date">
+            <span class="ecl-date-block__day">{{ event_date |split(' ')[0] }}</span>
+            <abbr class="ecl-date-block__month">{{ event_date |split(' ')[1] |slice(0,3) }}</abbr>
+            <span class="ecl-date-block__year">{{ event_date |split(' ')[2] }}</span>
+        </time>
+
+        <div class="homepage-button--link">
+            {{ fields['view_node'].content }}   
+        </div>
+
+    </div>
+
+    <div class="ecl-col-m-8">
+        <div class="homepage-events--title">{{ fields['title'].content }}</div>
+        <div class="homepage-events--description">{{ fields['field_event_description'].content }}</div>
+    </div>
+
+</div>

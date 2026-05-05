@@ -1,0 +1,18 @@
+uuid: 0ecef80a-5b82-47f4-92fb-9a51ed5f19ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.initiative
+id: node.initiative.changed
+field_name: changed
+entity_type: node
+bundle: initiative
+label: Changed
+description: 'The time that the node was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

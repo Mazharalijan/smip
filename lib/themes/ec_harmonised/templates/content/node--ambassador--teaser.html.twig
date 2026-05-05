@@ -1,0 +1,41 @@
+{{ attach_library('ec_harmonised/flag-icons') }}
+
+<article{{ attributes.addClass('ambassadors-list') }}>
+  {% block node_content %}
+    <div>
+      {{ content.field_ambassador_profile_photo }}
+      {% set country_code = content.field_ambassador_country['#items'].getString()|lower %}
+      <h3>{{ content.field_ambassador_location['#title'] }}</h3>
+      <p>
+        <span class="fi fi-{{ country_code }}"></span>
+        {{ content.field_ambassador_location.0['#text'] }}
+      </p>
+      {% if content.field_ambassador_x_profile.0 or content.field_ambassador_insta_profile.0 or content.field_ambassador_lnkdin_profile.0 %}
+        <h3>{{ 'Social Media'|t }}</h3>
+        <div class="ambassador-links">
+          {{ content.field_ambassador_x_profile }}
+          {{ content.field_ambassador_insta_profile }}
+          {{ content.field_ambassador_lnkdin_profile }}
+          {{ content.field_ambassador_website }}
+        </div>
+      {% endif %}
+    </div>
+    <div>
+      <div class="ambassador-name">
+        {{ title_prefix }}
+        <h3{{ title_attributes }}>{{ 'Name'|t }}</h3>
+        {{ label }}
+        {{ title_suffix }}
+      </div>
+      {{ content|without(
+        'field_ambassador_profile_photo',
+        'field_ambassador_location',
+        'field_ambassador_x_profile',
+        'field_ambassador_insta_profile',
+        'field_ambassador_lnkdin_profile',
+        'field_ambassador_website',
+        'field_ambassador_country'
+      ) }}
+    </div>
+  {% endblock %}
+</article>

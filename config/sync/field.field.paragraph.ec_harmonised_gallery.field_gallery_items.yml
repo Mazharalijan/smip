@@ -1,0 +1,78 @@
+uuid: e981f5c3-8463-44dc-ad9f-f4563f76a509
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_gallery_items
+    - paragraphs.paragraphs_type.ec_harmonised_gallery
+    - paragraphs.paragraphs_type.ec_harmonised_image
+    - paragraphs.paragraphs_type.embed_video
+  module:
+    - entity_reference_revisions
+id: paragraph.ec_harmonised_gallery.field_gallery_items
+field_name: field_gallery_items
+entity_type: paragraph
+bundle: ec_harmonised_gallery
+label: 'Gallery items'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      ec_harmonised_image: ec_harmonised_image
+      embed_video: embed_video
+    negate: 0
+    target_bundles_drag_drop:
+      2_column_layout:
+        weight: 17
+        enabled: false
+      document:
+        weight: 18
+        enabled: false
+      ec_harmonised_gallery:
+        weight: 19
+        enabled: false
+      ec_harmonised_image:
+        weight: 20
+        enabled: true
+      ec_harmonised_social_media_links:
+        weight: 21
+        enabled: false
+      ec_harmonised_text:
+        weight: 22
+        enabled: false
+      ec_harmonised_webform:
+        weight: 23
+        enabled: false
+      embed_audio:
+        weight: 24
+        enabled: false
+      embed_video:
+        weight: 25
+        enabled: true
+      feature:
+        weight: 26
+        enabled: false
+      list_with_illustrations:
+        weight: 28
+        enabled: false
+      list_with_illustrations_item:
+        weight: 29
+        enabled: false
+      listing_block:
+        weight: 27
+        enabled: false
+      partner:
+        weight: 30
+        enabled: false
+      stat_block:
+        weight: 31
+        enabled: false
+      stat_blocks:
+        weight: 32
+        enabled: false
+field_type: entity_reference_revisions

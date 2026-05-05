@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * EC Menu Block module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function smip_ec_menu_block_theme($existing, $type, $theme, $path) {
+  return [
+    'ec_user_menu_block' => [
+      'variables' => [
+        'links' => [],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Gets all the possible language options for the site as an options array.
+ */
+function smip_ec_menu_block_language_options(): array {
+  $languages = \Drupal::languageManager()->getLanguages();
+  $options = [];
+  foreach ($languages as $langcode => $language) {
+    $options[$langcode] = $language->getName();
+  }
+
+  return $options;
+}

@@ -1,0 +1,11 @@
+uuid: 7a134335-bde1-42cc-ad47-665b9ac466e6
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.gallery
+label: Gallery
+description: ''
+targetEntityType: paragraph
+cache: true

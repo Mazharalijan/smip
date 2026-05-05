@@ -1,0 +1,42 @@
+uuid: a3592584-38ba-4fdc-a644-b7e69217918b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.list_with_illustrations_item.field_illustration_list_desc
+    - field.field.paragraph.list_with_illustrations_item.field_illustration_list_heading
+    - field.field.paragraph.list_with_illustrations_item.field_illustration_list_image
+    - paragraphs.paragraphs_type.list_with_illustrations_item
+  module:
+    - media_library
+id: paragraph.list_with_illustrations_item.default
+targetEntityType: paragraph
+bundle: list_with_illustrations_item
+mode: default
+content:
+  field_illustration_list_desc:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_illustration_list_heading:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_illustration_list_image:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

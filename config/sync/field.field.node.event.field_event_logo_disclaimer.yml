@@ -1,0 +1,23 @@
+uuid: 065f2715-bf73-4832-9f39-5e1c1d7f39e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_logo_disclaimer
+    - node.type.event
+id: node.event.field_event_logo_disclaimer
+field_name: field_event_logo_disclaimer
+entity_type: node
+bundle: event
+label: 'By uploading the event logo, you agree that the logo will be used in the event description and displayed on the website, according to the privacy notice.'
+description: "<p>Any image which depicts the event or logo of the event is further defined as ‘Entry’.</p>\r\n<p>By submitting an Entry in the Mission Soil Platform website, I hereby grant European Commission a non-exclusive, royalty-free, transferable, sub-licensable worldwide licence to use my Entry.</p>\r\n<p>The right to use includes the following: reproduce, store, distribute, modify, publish, display, disseminate, create derivative works, broadcast, communicate to the public or otherwise make publicly available, in any format, medium and language.</p>\r\n<p>The European Commission is permitted to authorise the reuse of the Entry in accordance with the Commission Decision of 12 December 2011 on the reuse of Commission documents (2011/833/EU) and under the terms of the Creative Commons Attribution 4.0 International Public Licence (CC BY 4.0).</p>\r\n<p>The license is granted for the entire duration of the copyright and where applicable, related rights.</p>\r\n<p>I hereby confirm that I am authorized to grant this licence, that my Entry does not infringe any intellectual property or other rights of third parties and that I have obtained all necessary authorizations, including of persons depicted in the Entry, where applicable.</p>"
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,0 +1,37 @@
+.segment-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-block-end: 2rem;
+}
+
+@media (min-width: 768px) {
+  .segment-widget {
+    flex-direction: row;
+  }
+}
+
+.segments {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+}
+
+.segments__legend {
+  list-style: none;
+  margin: unset;
+  padding: unset;
+}
+
+.segments__legend li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.segments__legend-colour {
+  display: inline-block;
+  flex-shrink: 0;
+  height: 1.3rem;
+  width: 2rem;
+}

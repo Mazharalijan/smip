@@ -1,0 +1,9 @@
+uuid: c71c71f4-5b80-43fe-9fa9-640dbbdc37ad
+langcode: en
+status: true
+dependencies: {  }
+name: 'Resource type'
+vid: resource_type
+description: null
+weight: 0
+new_revision: false

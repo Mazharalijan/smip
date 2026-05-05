@@ -1,0 +1,67 @@
+uuid: 2daf9225-e1e5-40f6-90d0-efcfaf5cf26c
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.social_media
+    - field.storage.block_content.field_social_media_channel
+    - paragraphs.paragraphs_type.ec_harmonised_social_media_links
+  module:
+    - entity_reference_revisions
+id: block_content.social_media.field_social_media_channel
+field_name: field_social_media_channel
+entity_type: block_content
+bundle: social_media
+label: Channel
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      ec_harmonised_social_media_links: ec_harmonised_social_media_links
+    negate: 0
+    target_bundles_drag_drop:
+      2_column_layout:
+        weight: 14
+        enabled: false
+      document:
+        weight: 15
+        enabled: false
+      ec_harmonised_image:
+        weight: 16
+        enabled: false
+      ec_harmonised_social_media_links:
+        weight: 17
+        enabled: true
+      ec_harmonised_text:
+        weight: 18
+        enabled: false
+      ec_harmonised_webform:
+        weight: 19
+        enabled: false
+      embed_audio:
+        weight: 20
+        enabled: false
+      embed_video:
+        weight: 21
+        enabled: false
+      list_with_illustrations:
+        weight: 22
+        enabled: false
+      list_with_illustrations_item:
+        weight: 23
+        enabled: false
+      listing_block:
+        weight: 24
+        enabled: false
+      stat_block:
+        weight: 25
+        enabled: false
+      stat_blocks:
+        weight: 26
+        enabled: false
+field_type: entity_reference_revisions

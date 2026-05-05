@@ -1,0 +1,22 @@
+uuid: 1d4dcde9-0c04-4c1a-a410-c7aad64a21c2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.ec_harmonised_text.field_text
+    - paragraphs.paragraphs_type.ec_harmonised_text
+  module:
+    - text
+id: paragraph.ec_harmonised_text.default
+targetEntityType: paragraph
+bundle: ec_harmonised_text
+mode: default
+content:
+  field_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

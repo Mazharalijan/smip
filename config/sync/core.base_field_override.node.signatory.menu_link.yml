@@ -1,0 +1,20 @@
+uuid: 8fc9b1fb-6844-4e1f-9ed7-55f2c45404ee
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.signatory
+id: node.signatory.menu_link
+field_name: menu_link
+entity_type: node
+bundle: signatory
+label: 'Menu link'
+description: 'Computed menu link for the node (only available during node saving).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

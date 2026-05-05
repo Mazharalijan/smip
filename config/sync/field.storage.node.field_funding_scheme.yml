@@ -1,0 +1,21 @@
+uuid: 84026176-d742-48b6-914b-632fbbf6350d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_funding_scheme
+field_name: field_funding_scheme
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

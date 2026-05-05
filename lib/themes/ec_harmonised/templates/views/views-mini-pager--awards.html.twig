@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * Theme override for a views mini-pager.
+ *
+ * Available variables:
+ * - heading_id: Pagination heading ID.
+ * - items: List of pager items.
+ *
+ * @see template_preprocess_views_mini_pager()
+ */
+#}
+{% if items.previous or items.next %}
+  <nav role="navigation" aria-labelledby="{{ heading_id }}" class="ersc-awards__nav">
+    <h4 id="{{ heading_id }}" class="visually-hidden">{{ 'Pagination'|t }}</h4>
+    {% if items.previous %}
+      <a href="{{ items.previous.href }}" title="{{ 'Go to previous page'|t }}" rel="prev"{{ items.previous.attributes|without('href', 'title', 'rel') }} class="ecl-button ecl-button--ghost">
+        <span class="visually-hidden">{{ 'Previous page'|t }}</span>
+        <span aria-hidden="true">{{ items.previous.text|default('‹‹'|t) }}</span>
+      </a>
+    {% endif %}
+    {% if items.next %}
+      <a href="{{ items.next.href }}" title="{{ 'Go to next page'|t }}" rel="next"{{ items.next.attributes|without('href', 'title', 'rel') }} class="ecl-button ecl-button--ghost">
+        <span class="visually-hidden">{{ 'Next page'|t }}</span>
+        <span aria-hidden="true">{{ items.next.text|default('››'|t) }}</span>
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}

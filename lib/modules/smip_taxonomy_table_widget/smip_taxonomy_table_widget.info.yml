@@ -1,0 +1,5 @@
+name: "Taxonomy Table Widget"
+description: "Provides a field formatter for taxonomy fields to display them as a table."
+package: 'Field formatters'
+type: module
+core_version_requirement: ^9 || ^10

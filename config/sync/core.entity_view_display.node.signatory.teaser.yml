@@ -1,0 +1,63 @@
+uuid: 509fca95-c2cf-4efa-b04f-184d0b6d6405
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.signatory.field_meta_tags
+    - field.field.node.signatory.field_signatory_byline
+    - field.field.node.signatory.field_signatory_country
+    - field.field.node.signatory.field_signatory_description
+    - field.field.node.signatory.field_signatory_link
+    - field.field.node.signatory.field_signatory_logo
+    - field.field.node.signatory.field_signatory_type
+    - node.type.signatory
+  module:
+    - address
+    - link
+    - user
+id: node.signatory.teaser
+targetEntityType: node
+bundle: signatory
+mode: teaser
+content:
+  field_signatory_byline:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_signatory_country:
+    type: address_country_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_signatory_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_signatory_type:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_meta_tags: true
+  field_signatory_description: true
+  field_signatory_logo: true
+  langcode: true
+  links: true

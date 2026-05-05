@@ -1,0 +1,28 @@
+uuid: bcbc37ce-37ef-4b38-9cc2-a7bf527633b9
+langcode: en
+status: true
+dependencies:
+  module:
+    - smip_ec_menu_block
+    - user
+  theme:
+    - smip
+id: usermenublock
+theme: smip
+region: header
+weight: -7
+provider: null
+plugin: ec_user_menu_block
+settings:
+  id: ec_user_menu_block
+  label: 'User menu block'
+  label_display: '0'
+  provider: smip_ec_menu_block
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated

@@ -1,0 +1,21 @@
+uuid: 1668b51b-7ccd-4cb3-922c-4e2528e3f9f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_description
+    - node.type.initiative
+  module:
+    - text
+id: node.initiative.field_project_description
+field_name: field_project_description
+entity_type: node
+bundle: initiative
+label: 'Project description'
+description: 'Short, non-technical description of the project goals, activities and methods, and potentially stakeholders’ involvement if such activities are envisaged.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

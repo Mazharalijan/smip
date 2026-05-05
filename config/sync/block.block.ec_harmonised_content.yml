@@ -1,0 +1,22 @@
+uuid: 6ee00c70-963c-4872-a10f-27dcbc962e3f
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - ec_harmonised
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: ec_harmonised_content
+theme: ec_harmonised
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

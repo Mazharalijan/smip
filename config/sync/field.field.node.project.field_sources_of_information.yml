@@ -1,0 +1,19 @@
+uuid: fd9b2bec-cc78-4eb6-8383-bbc8a93fb286
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sources_of_information
+    - node.type.project
+id: node.project.field_sources_of_information
+field_name: field_sources_of_information
+entity_type: node
+bundle: project
+label: 'Sources of information'
+description: 'Listed all sources of information, weblinks where available.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

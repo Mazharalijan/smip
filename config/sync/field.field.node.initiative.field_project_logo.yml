@@ -1,0 +1,38 @@
+uuid: abaf4720-a76b-44b4-94b6-d5d5d182b6f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_logo
+    - node.type.initiative
+  module:
+    - image
+id: node.initiative.field_project_logo
+field_name: field_project_logo
+entity_type: node
+bundle: initiative
+label: 'Project logo'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'project-logo/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

@@ -1,0 +1,20 @@
+uuid: 508fe448-db4b-4194-94da-9ffb5e2cdb21
+langcode: en
+status: true
+dependencies:
+  module:
+    - smip_core
+  theme:
+    - smip
+id: smip_etranslationblock
+theme: smip
+region: etranslation
+weight: 0
+provider: null
+plugin: smip_etranslation
+settings:
+  id: smip_etranslation
+  label: 'eTranslation block'
+  label_display: '0'
+  provider: smip_core
+visibility: {  }

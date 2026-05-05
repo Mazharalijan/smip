@@ -1,0 +1,23 @@
+uuid: ed7c5ef7-c33b-426c-a44d-85879e852656
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_on_field_sites
+    - node.type.initiative
+id: node.initiative.field_on_field_sites
+field_name: field_on_field_sites
+entity_type: node
+bundle: initiative
+label: 'On-field sites'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

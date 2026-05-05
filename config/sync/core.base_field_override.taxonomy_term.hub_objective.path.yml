@@ -1,0 +1,20 @@
+uuid: 426fad1d-30b6-43ac-85cc-f19e0b587ecc
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective
+  module:
+    - path
+id: taxonomy_term.hub_objective.path
+field_name: path
+entity_type: taxonomy_term
+bundle: hub_objective
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

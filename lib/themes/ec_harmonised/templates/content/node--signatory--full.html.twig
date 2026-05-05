@@ -1,0 +1,27 @@
+<article{{ attributes.addClass('signatory--full') }}>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <div{{ content_attributes }}>
+    <div class="signatory__info">
+      <div class="signatory__text">
+        {{ content.field_signatory_type }}
+        {{ content.field_signatory_byline }}
+        {% if node.field_signatory_link.0.uri %}
+          <a href="{{ node.field_signatory_link.0.uri }}">{{ 'Visit our website'|t }}</a>
+        {% endif %}
+        {% if content.field_signatory_country.0 %}
+          <div><strong>{{ content.field_signatory_country['#title'] }}</strong>: {{ content.field_signatory_country.0 }}</div>
+        {% endif %}
+      </div>
+      <div class="signatory__logo">
+        {{ content.field_signatory_logo }}
+      </div>
+    </div>
+    <div class="signatory__content">
+      {{ content|without('field_signatory_type', 'field_signatory_byline', 'field_signatory_link', 'field_signatory_logo', 'field_signatory_country') }}
+    </div>
+  </div>
+
+</article>

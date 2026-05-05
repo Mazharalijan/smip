@@ -1,0 +1,9 @@
+uuid: 679aebd4-23e7-483f-8d32-b076a88ab76b
+langcode: en
+status: true
+dependencies: {  }
+id: pt-pt
+label: 'Portuguese, Portugal'
+direction: ltr
+weight: 6
+locked: false

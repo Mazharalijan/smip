@@ -1,0 +1,19 @@
+uuid: c7d13649-1b95-4be8-862e-966c6da5f5e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hub_dimensions
+    - node.type.project
+id: node.project.field_hub_dimensions
+field_name: field_hub_dimensions
+entity_type: node
+bundle: project
+label: 'Cross-cutting dimensions'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

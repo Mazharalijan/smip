@@ -1,0 +1,9 @@
+uuid: 9c5af91b-c3d9-40c9-b220-fa527c9bd759
+langcode: en
+status: true
+dependencies: {  }
+name: 'Hub objective - operational'
+vid: hub_objective_operational
+description: null
+weight: 0
+new_revision: false

@@ -1,0 +1,19 @@
+uuid: 6803bb05-9afb-413e-b8cb-e2ffee397a63
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead_partner
+    - node.type.project
+id: node.project.field_lead_partner
+field_name: field_lead_partner
+entity_type: node
+bundle: project
+label: 'Lead partner name'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

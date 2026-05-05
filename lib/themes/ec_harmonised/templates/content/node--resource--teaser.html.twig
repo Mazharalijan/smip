@@ -1,0 +1,14 @@
+<article{{ attributes.addClass('resource__teaser') }}>
+
+  {{ title_prefix }}
+  <h3{{ title_attributes.addClass('resource__teaser-title') }}>
+    <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+  </h3>
+  {{ title_suffix }}
+
+  <div{{ content_attributes }}>
+    <div class="resource__teaser-published">{{ 'Publication date'|t }}</div>
+    {{ content }}
+  </div>
+
+</article>

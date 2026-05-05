@@ -1,0 +1,34 @@
+{{ attach_library('smip_segment_widget/segment_widget') }}
+
+{% set segment_default_colour = 'grey' %}
+{% set spacing = 0.1 %}
+
+<h2>{{ 'Objectives'|t }}</h2>
+<div class="segment-widget">
+  <svg height="20" width="20" viewBox="0 0 20 20" class="segments">
+    <circle r="10" cx="10" cy="10" fill="white" />
+    {% for segment in segments %}
+      <circle r="5" cx="10" cy="10" fill="transparent"
+        stroke="{{ segment.active ? segment.colour : segment_default_colour }}"
+        stroke-width="10"
+        {# Output the width of each segment as a percentage of a whole circle, allowing for spacing. #}
+        stroke-dasharray="{{ (100 / segments|length * 0.314) - spacing }} 31.4"
+        {# Rotate each segment starting with top, centre then going clockwise, allowing for the gap set above. #}
+        transform="rotate({{ (loop.index * (360 / segments|length)) - (90 + (360 / segments|length)) + (spacing / 100 * 360 * 3.14 / 2) }} 10 10)"
+      />
+    {% endfor %}
+    <circle r="7" cx="10" cy="10" fill="white" />
+  </svg>
+
+  {# Build the legend. #}
+  <ul class="segments__legend">
+    {% for segment in segments %}
+      {% if segment.active %}
+        <li>
+          <div class="segments__legend-colour" style="background-color: {{ segment.colour }}"></div>
+          <div>{{ segment.title }}</div>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>

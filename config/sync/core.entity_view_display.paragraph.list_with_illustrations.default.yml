@@ -1,0 +1,24 @@
+uuid: 8536aa12-fd03-442e-99f8-fdc3ce20b6e8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.list_with_illustrations.field_list_item
+    - paragraphs.paragraphs_type.list_with_illustrations
+  module:
+    - entity_reference_revisions
+id: paragraph.list_with_illustrations.default
+targetEntityType: paragraph
+bundle: list_with_illustrations
+mode: default
+content:
+  field_list_item:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

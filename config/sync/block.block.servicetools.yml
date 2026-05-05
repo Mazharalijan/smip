@@ -1,0 +1,25 @@
+uuid: e02886e7-5740-4b01-ad8c-5cf3ac932dce
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.service-tools
+  module:
+    - system
+  theme:
+    - smip
+id: servicetools
+theme: smip
+region: footer_bottom_third
+weight: 0
+provider: null
+plugin: 'system_menu_block:service-tools'
+settings:
+  id: 'system_menu_block:service-tools'
+  label: 'Service tools'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

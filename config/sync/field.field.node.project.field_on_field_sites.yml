@@ -1,0 +1,23 @@
+uuid: 2e89369f-84cc-4c53-b0ca-185e5bde8afe
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_on_field_sites
+    - node.type.project
+id: node.project.field_on_field_sites
+field_name: field_on_field_sites
+entity_type: node
+bundle: project
+label: 'On-field sites'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

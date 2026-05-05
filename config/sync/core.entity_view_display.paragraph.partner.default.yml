@@ -1,0 +1,39 @@
+uuid: c897285c-0e3f-49b1-9590-34da48a003ef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.partner.field_partner_country
+    - field.field.paragraph.partner.field_partner_name
+    - field.field.paragraph.partner.field_partner_type
+    - paragraphs.paragraphs_type.partner
+id: paragraph.partner.default
+targetEntityType: paragraph
+bundle: partner
+mode: default
+content:
+  field_partner_country:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_partner_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_partner_type:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

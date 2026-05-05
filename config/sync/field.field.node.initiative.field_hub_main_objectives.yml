@@ -1,0 +1,19 @@
+uuid: 961168f6-788f-4aeb-acfd-c248cb110a93
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hub_main_objectives
+    - node.type.initiative
+id: node.initiative.field_hub_main_objectives
+field_name: field_hub_main_objectives
+entity_type: node
+bundle: initiative
+label: 'Specific objectives'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

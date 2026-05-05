@@ -1,0 +1,45 @@
+name: EC Harmonised
+type: theme
+description: 'EC Harmonised theme.'
+core_version_requirement: '^9 || ^10'
+base theme: stable9
+
+libraries:
+  - ec_harmonised/global
+  - ec_harmonised/homepage
+  - ec_harmonised/search
+  - ec_harmonised/paragraphs
+  - ec_harmonised/forms
+  - ec_harmonised/media
+  - ec_harmonised/news
+  - ec_harmonised/events
+  - ec_harmonised/resources
+  - ec_harmonised/signatories
+  - ec_harmonised/views
+
+libraries-override:
+  system/admin:
+    css:
+      theme:
+        css/system.admin.css: false
+
+regions:
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  etranslation: 'eTranslation'
+  highlighted: 'Highlighted'
+  help: 'Help'
+  content: 'Content'
+  sidebar_first: 'Left sidebar'
+  sidebar_second: 'Right sidebar'
+  footer_top_first: 'Footer top first'
+  footer_top_second: 'Footer top second'
+  footer_top_third: 'Footer top third'
+  footer: 'Footer'
+  footer_bottom_first: 'Footer bottom first'
+  footer_bottom_second: 'Footer bottom second'
+  footer_bottom_third: 'Footer bottom third'
+  breadcrumb: 'Breadcrumb'
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'

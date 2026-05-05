@@ -1,0 +1,21 @@
+uuid: 93f23a15-6bd6-424d-b257-8f6357007c7c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_success_story
+    - node.type.initiative
+  module:
+    - text
+id: node.initiative.field_success_story
+field_name: field_success_story
+entity_type: node
+bundle: initiative
+label: 'Success story'
+description: 'Non-mandatory filed for strategic documents/initiatives – only those that achieved/exceeded what was planned; If possible identify contributing external factors.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

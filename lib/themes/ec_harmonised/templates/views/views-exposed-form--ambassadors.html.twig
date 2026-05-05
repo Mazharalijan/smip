@@ -1,0 +1,61 @@
+{#
+/**
+ * @file
+ * Theme override for a views exposed form.
+ *
+ * Available variables:
+ * - form: A render element representing the form.
+ *
+ * @see template_preprocess_views_exposed_form()
+ */
+#}
+{% if q is not empty %}
+  {#
+    This ensures that, if clean URLs are off, the 'q' is added first,
+    as a hidden form element, so that it shows up first in the POST URL.
+  #}
+  {{ q }}
+{% endif %}
+
+
+<div class="ecl-row">
+
+  {# Search input #}
+  <div class="ecl-col-12">
+    <div class="search-container">
+      <div class="search-container__input">
+        {{ form.ambassadors_search}}
+      </div>
+    </div>
+  </div>
+
+  {# Country label #}
+  <div class="ecl-col-12 label-100 ecl-u-mt-m">
+    <div class="form-item">
+      <label for="{{ form.country_value['#id'] }}"><strong>{{ 'Country'|t }}:</strong></label>
+    </div>
+  </div>
+
+  {# Country select: EU Member State #}
+  <div class="ecl-col-12 label-100">
+    {{ form.country_value }}
+  </div>
+
+  {# Country select: Horizon Europe #}
+  <div class="ecl-col-12 label-100 ecl-u-mv-m">
+    {{ form.country_horizon_europe }}
+  </div>
+
+  {# Mission Soil Specific Objectives #}
+  <div class="ecl-col-12 label-100 ecl-u-mv-m">
+    <label for="{{ form.objective_id['#id'] }}"><strong>{{ form.objective_id['#title'] }}</strong></label>
+    {{ form.objective_id|without('#title') }}
+  </div>
+
+  {# Submit and Reset buttons #}
+  <div class="ecl-col-12 ecl-u-mt-m">
+    <span class="ecl-u-d-inline-block ecl-u-mr-m ecl-u-mb-s">{{ form.actions.submit }}</span>
+    <span class="ecl-u-d-inline-block ecl-u-mr-m ecl-u-mb-s">{{ form.actions.reset }}</span>
+  </div>
+
+</div>

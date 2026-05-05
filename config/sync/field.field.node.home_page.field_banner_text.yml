@@ -1,0 +1,21 @@
+uuid: fc79a7c3-542d-492e-8a9e-504371930f8d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_banner_text
+    - node.type.home_page
+  module:
+    - text
+id: node.home_page.field_banner_text
+field_name: field_banner_text
+entity_type: node
+bundle: home_page
+label: 'Banner text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

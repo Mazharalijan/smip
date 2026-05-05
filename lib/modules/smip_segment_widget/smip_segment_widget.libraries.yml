@@ -1,0 +1,4 @@
+segment_widget:
+  css:
+    theme:
+      css/segment_widget.css: {}

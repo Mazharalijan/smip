@@ -1,0 +1,21 @@
+uuid: e9ecd531-e6a1-44c1-ba2f-53b14e33f81b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_success_story
+    - node.type.project
+  module:
+    - text
+id: node.project.field_success_story
+field_name: field_success_story
+entity_type: node
+bundle: project
+label: 'Success story'
+description: 'Non-mandatory filed – only for projects with completed results/results that overachieved what was planned/results with clear potential for scalability, transferability or take-up.  '
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

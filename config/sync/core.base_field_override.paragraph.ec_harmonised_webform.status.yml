@@ -1,0 +1,22 @@
+uuid: 41ea0df4-43ed-491b-af2f-a21801f885a0
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.ec_harmonised_webform
+id: paragraph.ec_harmonised_webform.status
+field_name: status
+entity_type: paragraph
+bundle: ec_harmonised_webform
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,0 +1,19 @@
+uuid: 62fefe65-0b7b-4369-abd1-c07c1aa980c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_funding_scheme
+    - node.type.project
+id: node.project.field_funding_scheme
+field_name: field_funding_scheme
+entity_type: node
+bundle: project
+label: 'Type of action'
+description: 'Only for Horizon 2020 and Horizon Europe projects'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

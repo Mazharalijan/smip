@@ -1,0 +1,18 @@
+uuid: 0d7620ac-f340-44cb-a6d6-6999372c77d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.funding_programme
+id: taxonomy_term.funding_programme.name
+field_name: name
+entity_type: taxonomy_term
+bundle: funding_programme
+label: Name
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

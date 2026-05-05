@@ -1,0 +1,21 @@
+uuid: eeb049d8-27c7-4cdf-9c60-b3c0a502f663
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_country
+    - node.type.initiative
+  module:
+    - options
+id: node.initiative.field_country
+field_name: field_country
+entity_type: node
+bundle: initiative
+label: Country
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

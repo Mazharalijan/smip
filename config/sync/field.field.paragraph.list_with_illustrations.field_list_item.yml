@@ -1,0 +1,64 @@
+uuid: a58277cb-cff1-4260-bfe6-596569f97062
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_list_item
+    - paragraphs.paragraphs_type.list_with_illustrations
+    - paragraphs.paragraphs_type.list_with_illustrations_item
+  module:
+    - entity_reference_revisions
+id: paragraph.list_with_illustrations.field_list_item
+field_name: field_list_item
+entity_type: paragraph
+bundle: list_with_illustrations
+label: 'List item'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      list_with_illustrations_item: list_with_illustrations_item
+    negate: 0
+    target_bundles_drag_drop:
+      2_column_layout:
+        weight: 13
+        enabled: false
+      document:
+        weight: 14
+        enabled: false
+      ec_harmonised_image:
+        weight: 15
+        enabled: false
+      ec_harmonised_text:
+        weight: 16
+        enabled: false
+      ec_harmonised_webform:
+        weight: 17
+        enabled: false
+      embed_audio:
+        weight: 18
+        enabled: false
+      embed_video:
+        weight: 19
+        enabled: false
+      list_with_illustrations:
+        weight: 21
+        enabled: false
+      list_with_illustrations_item:
+        weight: 22
+        enabled: true
+      listing_block:
+        weight: 20
+        enabled: false
+      stat_block:
+        weight: 23
+        enabled: false
+      stat_blocks:
+        weight: 24
+        enabled: false
+field_type: entity_reference_revisions

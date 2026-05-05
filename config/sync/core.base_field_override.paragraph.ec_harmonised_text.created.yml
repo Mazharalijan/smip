@@ -1,0 +1,18 @@
+uuid: 55cafaaf-1df3-4af3-a1c8-e8f0e7227e08
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.ec_harmonised_text
+id: paragraph.ec_harmonised_text.created
+field_name: created
+entity_type: paragraph
+bundle: ec_harmonised_text
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

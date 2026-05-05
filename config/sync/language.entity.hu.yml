@@ -1,0 +1,9 @@
+uuid: f5316989-8ef3-4e5d-8eca-ad63414c9c6b
+langcode: en
+status: true
+dependencies: {  }
+id: hu
+label: Hungarian
+direction: ltr
+weight: -1
+locked: false

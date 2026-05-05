@@ -1,0 +1,39 @@
+uuid: 228d1eab-bca4-43d0-94b5-1096048355ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.list_with_illustrations_item.field_illustration_list_desc
+    - field.field.paragraph.list_with_illustrations_item.field_illustration_list_heading
+    - field.field.paragraph.list_with_illustrations_item.field_illustration_list_image
+    - paragraphs.paragraphs_type.list_with_illustrations_item
+id: paragraph.list_with_illustrations_item.default
+targetEntityType: paragraph
+bundle: list_with_illustrations_item
+mode: default
+content:
+  field_illustration_list_desc:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_illustration_list_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_illustration_list_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

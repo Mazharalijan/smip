@@ -1,0 +1,10 @@
+uuid: 1fbe4fde-4dbb-4d10-91af-1858633fac4a
+langcode: en
+status: true
+dependencies: {  }
+id: feature
+label: Feature
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

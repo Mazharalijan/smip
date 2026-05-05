@@ -1,0 +1,30 @@
+_core:
+  default_config_hash: lqgpqHWPl_Pw9TRyZ9tqgNM1-ah9HMX3fwfU49_Ihck
+admin_content_notification_node_types:
+  event: event
+  ambassador: null
+  basic_page: null
+  home_page: null
+  initiative: null
+  news: null
+  project: null
+  resource: null
+  signatory: null
+admin_content_notification_trigger_on_node_update: null
+admin_content_notification_trigger_on_node_status: 0
+admin_content_notification_allowed_roles:
+  anonymous: anonymous
+  authenticated: authenticated
+  content_editor: null
+  event_notifications: null
+  administrator: null
+admin_content_notification_email_limit: 50
+admin_content_notification_email: ''
+admin_content_notification_roles_notified:
+  event_notifications: event_notifications
+  authenticated: null
+  content_editor: null
+  administrator: null
+admin_content_notification_email_subject: 'Content @action'
+admin_content_notification_email_body: "Hello,\r\nContent has been @action on your site by [node:field_event_email]<br />\r\nPlease follow the link below to view and approve this content. You may need to log in to view it.<br />\r\nNew content link : @content_link"
+admin_content_notification_default_to: web-admin@ecorys.com

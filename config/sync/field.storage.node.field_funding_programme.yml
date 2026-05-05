@@ -1,0 +1,20 @@
+uuid: c4d70aa8-067e-4155-ab64-bb833507c8d3
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_funding_programme
+field_name: field_funding_programme
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 15
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,29 @@
+uuid: 18c53b14-f66e-4b80-83ce-7bea1eec9f0b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_type_of_action
+    - node.type.project
+    - taxonomy.vocabulary.type_of_action
+id: node.project.field_type_of_action
+field_name: field_type_of_action
+entity_type: node
+bundle: project
+label: 'Type of action'
+description: 'Only for Horizon 2020 and Horizon Europe projects'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      type_of_action: type_of_action
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,126 @@
+{#
+/**
+ * @file
+ * Theme override to display a menu.
+ *
+ * Available variables:
+ * - menu_name: The machine name of the menu.
+ * - items: A nested list of menu items. Each menu item contains:
+ *   - attributes: HTML attributes for the menu item.
+ *   - below: The menu item child items.
+ *   - title: The menu link title.
+ *   - url: The menu link url, instance of \Drupal\Core\Url
+ *   - localized_options: Menu link localized options.
+ *   - is_expanded: TRUE if the link has visible children within the current
+ *     menu tree.
+ *   - is_collapsed: TRUE if the link has children within the current menu tree
+ *     that are not currently visible.
+ *   - in_active_trail: TRUE if the link is in the active trail.
+ */
+#}
+{% import _self as menus %}
+
+<div class="ecl-menu__overlay" data-ecl-menu-overlay></div>
+<div class="ecl-container ecl-menu__container">
+  <a class="ecl-link ecl-link--standalone ecl-menu__open" href="" data-ecl-menu-open>
+    <svg class="ecl-icon ecl-icon--s" focusable="false" aria-hidden="true">
+      <use xlink:href="/themes/custom/ec_harmonised/assets/icons.148a2e16.svg#hamburger"></use>
+    </svg>
+    {{ 'Menu'|t }}
+  </a>
+
+  <section class="ecl-menu__inner" data-ecl-menu-inner>
+    <header class="ecl-menu__inner-header">
+      <button class="ecl-menu__close ecl-button ecl-button--text" type="submit" data-ecl-menu-close>
+        <span class="ecl-menu__close-container ecl-button__container">
+          <svg class="ecl-icon ecl-icon--s ecl-button__icon ecl-button__icon--before" focusable="false" aria-hidden="true" data-ecl-icon>
+            <use xlink:href="/themes/custom/ec_harmonised/assets/icons.148a2e16.svg#close-filled"></use>
+          </svg>
+          <span class="ecl-button__label" data-ecl-label="true">{{ 'Close'|t }}</span>
+        </span>
+      </button>
+      <div class="ecl-menu__title">{{ 'Menu'|t }}</div>
+      <button data-ecl-menu-back type="submit" class="ecl-menu__back ecl-button ecl-button--text">
+        <span class="ecl-button__container">
+          <svg class="ecl-icon ecl-icon--s ecl-icon--rotate-270 ecl-button__icon ecl-button__icon--before" focusable="false" aria-hidden="true" data-ecl-icon>
+            <use xlink:href="/themes/custom/ec_harmonised/assets/icons.148a2e16.svg#corner-arrow"></use>
+          </svg>
+          <span class="ecl-button__label" data-ecl-label>{{ 'Back'|t }}</span>
+        </span>
+      </button>
+    </header>
+{#
+  We call a macro which calls itself to render the full tree.
+  @see https://twig.symfony.com/doc/1.x/tags/macro.html
+#}
+{{ menus.menu_links(items, attributes, 0) }}
+
+{% macro menu_links(items, attributes, menu_level) %}
+  {% set ul_parent_classes = ['ecl-menu__list'] %}
+  {% set li_parent_classes = ['ecl-menu__item'] %}
+  {% set li_parent_classes_has_children = ['ecl-menu__item--has-children'] %}
+  {% set li_parent_classes_current = ['ecl-menu__item--current'] %}
+  {% set a_parent_classes = ['ecl-menu__link'] %}
+
+  {% set ul_child_classes = ['ecl-menu__sublist'] %}
+  {% set li_child_classes = ['ecl-menu__subitem'] %}
+  {% set a_child_classes = ['ecl-menu__sublink'] %}
+
+  {% import _self as menus %}
+  {% if items %}
+    {% if menu_level == 0 %}
+      <ul{{ attributes.addClass(ul_parent_classes) }}>
+    {% else %}
+      <div class="ecl-menu__mega" data-ecl-menu-mega>
+        <ul class="ecl-menu__sublist">
+    {% endif %}
+    {% for item in items %}
+      {% if menu_level == 0 %}
+        {% if item.below %}
+          {% set li_parent_classes_extra = li_parent_classes_has_children %}
+        {% else %}
+          {% set li_parent_classes_extra = [] %}
+        {% endif %}
+        {% if item.in_active_trail %}
+          {% set li_parent_classes_extra = li_parent_classes_extra|merge(li_parent_classes_current) %}
+        {% else %}
+          {% set li_parent_classes_extra = li_parent_classes_extra|merge([]) %}
+        {% endif %}
+        <li{{ item.attributes.addClass(li_parent_classes).addClass(li_parent_classes_extra) }} data-ecl-menu-item {% if item.below %}data-ecl-has-children{% endif %}>
+          {% set item_title %}
+            {{ item.title }}
+            {% if item.below %}
+              <button class="ecl-button ecl-button--primary ecl-menu__button-caret" type="button" data-ecl-menu-caret="" aria-label="Access item&#x27;s children">
+                <span class="ecl-button__container">
+                  <svg class="ecl-icon ecl-icon--xs ecl-icon--rotate-90 ecl-menu__link-icon" focusable="false" aria-hidden="true">
+                    <use xlink:href="/themes/custom/ec_harmonised/assets/icons.148a2e16.svg#corner-arrow"></use>
+                  </svg>
+                </span>
+              </button>
+            {% endif %}
+          {% endset %}
+          {{ link(item_title, item.url, {'class': a_parent_classes, 'data-ecl-menu-link': '' }) }}
+          {% if item.below %}
+            {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+          {% endif %}
+        </li>
+      {% else %}
+        <li{{ item.attributes.addClass(li_child_classes) }} data-ecl-menu-subitem>
+          {{ link(item.title, item.url, {'class': a_child_classes}) }}
+          {% if item.below %}
+            {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+          {% endif %}
+        </li>
+      {% endif %}
+    {% endfor %}
+    {% if menu_level == 0 %}
+      </ul>
+    {% else %}
+        </ul>
+      </div>
+    {% endif %}
+  {% endif %}
+{% endmacro %}
+
+  </section>
+</div>

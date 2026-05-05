@@ -1,0 +1,9 @@
+uuid: 46fb76f3-1525-4819-a23b-5f970ceef332
+langcode: en
+status: true
+dependencies: {  }
+id: ga
+label: Irish
+direction: ltr
+weight: 0
+locked: false

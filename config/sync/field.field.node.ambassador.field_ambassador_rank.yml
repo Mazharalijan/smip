@@ -1,0 +1,23 @@
+uuid: 44284c60-85df-4d7c-80b1-29f8cd1782b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ambassador_rank
+    - node.type.ambassador
+id: node.ambassador.field_ambassador_rank
+field_name: field_ambassador_rank
+entity_type: node
+bundle: ambassador
+label: Rank
+description: 'To assist in ordering Ambassadors. Please input a decimal from 1.0 to 10.0, with higher numbers showing nearer the top of the list.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1.0
+  max: 10.0
+  prefix: ''
+  suffix: ''
+field_type: decimal

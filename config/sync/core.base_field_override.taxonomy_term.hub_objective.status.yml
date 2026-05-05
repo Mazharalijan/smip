@@ -1,0 +1,22 @@
+uuid: d0c4054f-3c05-4f6d-891a-0b9eea382054
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.hub_objective
+id: taxonomy_term.hub_objective.status
+field_name: status
+entity_type: taxonomy_term
+bundle: hub_objective
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

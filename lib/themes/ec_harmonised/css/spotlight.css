@@ -1,0 +1,23 @@
+.spotlight {
+  row-gap: 2rem;
+}
+
+.spotlight__image {
+  position: relative;
+  aspect-ratio: 1/1;
+}
+
+.spotlight__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spotlight__title {
+  margin-block-start: 1rem;
+  font-size: var(--font-size-large);
+}
+
+.spotlight__title a:visited {
+  color: var(--color-ec-blue);
+}

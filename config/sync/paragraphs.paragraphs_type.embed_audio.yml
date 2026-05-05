@@ -1,0 +1,10 @@
+uuid: 1fa16124-edb0-4bb5-910b-4e36bc093cd4
+langcode: en
+status: true
+dependencies: {  }
+id: embed_audio
+label: 'Embed audio'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

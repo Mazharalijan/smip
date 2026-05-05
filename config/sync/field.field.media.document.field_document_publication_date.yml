@@ -1,0 +1,24 @@
+uuid: 667a9306-541d-4402-9ae2-8875d0a5bcfc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_document_publication_date
+    - media.type.document
+  module:
+    - datetime
+id: media.document.field_document_publication_date
+field_name: field_document_publication_date
+entity_type: media
+bundle: document
+label: 'Publication date'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    default_date_type: now
+    default_date: now
+default_value_callback: ''
+settings: {  }
+field_type: datetime

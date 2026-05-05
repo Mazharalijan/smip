@@ -1,0 +1,19 @@
+uuid: 14d15f82-5cf9-40f5-a483-e795a3cfc6ac
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_partner_country
+    - paragraphs.paragraphs_type.partner
+id: paragraph.partner.field_partner_country
+field_name: field_partner_country
+entity_type: paragraph
+bundle: partner
+label: 'Partner country'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

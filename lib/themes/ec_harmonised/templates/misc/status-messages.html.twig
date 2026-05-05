@@ -1,0 +1,55 @@
+{#
+/**
+ * @file
+ * Theme override for status messages.
+ *
+ * Displays status, error, and warning messages, grouped by type.
+ *
+ * An invisible heading identifies the messages for assistive technology.
+ * Sighted users see a colored box. See http://www.w3.org/TR/WCAG-TECHS/H69.html
+ * for info.
+ *
+ * Add an ARIA label to the contentinfo area so that assistive technology
+ * user agents will better describe this landmark.
+ *
+ * Available variables:
+ * - message_list: List of messages to be displayed, grouped by type.
+ * - status_headings: List of all status types.
+ * - attributes: HTML attributes for the element, including:
+ *   - class: HTML classes.
+ */
+#}
+<div data-drupal-messages>
+{% for type, messages in message_list %}
+  {% if type == 'status' %}
+    {%  set message_type = 'success' %}
+  {% else %}
+    {% set message_type = type %}
+  {% endif %}
+  {% set wrapper_classes = [
+    'ecl-message',
+    'ecl-message--' ~ message_type,
+  ] %}
+  <div data-ecl-message="" role="alert" data-ecl-auto-init="Message"{{ attributes.addClass(wrapper_classes)|without('role') }}>
+    {# Remove the classes we've just added so they don't stack. #}
+    {% set attributes = attributes.removeClass(wrapper_classes) %}
+    <svg class="ecl-icon ecl-icon--l ecl-message__icon" focusable="false" aria-hidden="true">
+      <use xlink:href="/{{ basetheme_directory }}/assets/icons.148a2e16.svg#{{ message_type }}"></use>
+    </svg>
+    <div class="ecl-message__content">
+      <button class="ecl-button ecl-button--ghost ecl-message__close" type="button" data-ecl-message-close="">
+        <span class="ecl-button__container">
+          <span class="ecl-button__label" data-ecl-label="true">Close</span>
+          <svg class="ecl-icon ecl-icon--xs ecl-button__icon ecl-button__icon--after" focusable="false" aria-hidden="true" data-ecl-icon="">
+            <use xlink:href="/{{ basetheme_directory }}/assets/icons.148a2e16.svg#close-filled"></use>
+          </svg>
+        </span>
+      </button>
+      <div class="ecl-message__title visually-hidden">{{ status_headings[type] }}</div>
+      {% for message in messages %}
+        <div class="ecl-message__description">{{ message }}</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endfor %}
+</div>

@@ -1,0 +1,20 @@
+uuid: 4026c48a-e740-4d87-acd4-aa77d24b363b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_promotion_activities
+field_name: field_promotion_activities
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

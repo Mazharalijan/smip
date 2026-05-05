@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Hook implementation file for Segment Widget.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function smip_taxonomy_table_widget_theme($existing, $type, $theme, $path) {
+  return [
+    'taxonomy_table_widget' => [
+      'variables' => [
+        'items' => [],
+        'label' => '',
+        'vocabulary' => '',
+      ],
+    ],
+  ];
+}

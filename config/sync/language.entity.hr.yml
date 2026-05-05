@@ -1,0 +1,9 @@
+uuid: 7f78173e-994b-45a1-bc26-6777bd56b757
+langcode: en
+status: true
+dependencies: {  }
+id: hr
+label: Croatian
+direction: ltr
+weight: -11
+locked: false

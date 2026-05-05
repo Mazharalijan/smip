@@ -1,0 +1,23 @@
+uuid: 5c580179-46a9-4099-a1c2-a14298b191d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_web_platforms_and_apps
+    - node.type.project
+id: node.project.field_web_platforms_and_apps
+field_name: field_web_platforms_and_apps
+entity_type: node
+bundle: project
+label: 'Web platforms and apps'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ''
+field_type: integer

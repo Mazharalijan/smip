@@ -1,0 +1,9 @@
+uuid: 7129b625-91e7-4535-9479-e9a581e158e0
+langcode: en
+status: true
+dependencies: {  }
+name: 'Type of action'
+vid: type_of_action
+description: null
+weight: 0
+new_revision: false

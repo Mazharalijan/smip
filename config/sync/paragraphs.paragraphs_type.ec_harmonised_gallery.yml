@@ -1,0 +1,10 @@
+uuid: bd441a6e-f291-420c-b66e-f6a0b56dbdbb
+langcode: en
+status: true
+dependencies: {  }
+id: ec_harmonised_gallery
+label: Gallery
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

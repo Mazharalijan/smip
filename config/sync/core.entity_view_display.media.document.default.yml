@@ -1,0 +1,76 @@
+uuid: 50c2756d-ce9f-4d14-848e-55594c336a75
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.document.field_document_file_size
+    - field.field.media.document.field_document_file_type
+    - field.field.media.document.field_document_language
+    - field.field.media.document.field_document_publication_date
+    - field.field.media.document.field_document_title
+    - field.field.media.document.field_media_document
+    - media.type.document
+  module:
+    - datetime
+    - file
+    - options
+_core:
+  default_config_hash: XxUyhaTuM0OUUZpr8G6jdrFBEh5eag7auWxBKhm6cvY
+id: media.document.default
+targetEntityType: media
+bundle: document
+mode: default
+content:
+  field_document_file_size:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_document_file_type:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_document_language:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_document_publication_date:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: short
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_document_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_media_document:
+    type: file_default
+    label: visually_hidden
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  created: true
+  langcode: true
+  name: true
+  thumbnail: true
+  uid: true

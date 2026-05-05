@@ -1,0 +1,29 @@
+uuid: 22fc5fc3-ed74-492a-812a-147f6c6a8452
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_funding_programme
+    - node.type.project
+    - taxonomy.vocabulary.funding_programme
+id: node.project.field_funding_programme
+field_name: field_funding_programme
+entity_type: node
+bundle: project
+label: 'Funding programme'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      funding_programme: funding_programme
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

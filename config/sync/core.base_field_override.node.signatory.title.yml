@@ -1,0 +1,18 @@
+uuid: cdb5d6b3-d748-4a87-828c-257fa5ef2d32
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.signatory
+id: node.signatory.title
+field_name: title
+entity_type: node
+bundle: signatory
+label: Title
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

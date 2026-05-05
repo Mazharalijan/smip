@@ -1,0 +1,672 @@
+uuid: 3ff51455-0223-4df9-8360-f1f4ca1d94c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.project.field_acronym
+    - field.field.node.project.field_active_soil_mon_programmes
+    - field.field.node.project.field_bus_plans_market_research
+    - field.field.node.project.field_country
+    - field.field.node.project.field_datasets
+    - field.field.node.project.field_demo_events_and_workshops
+    - field.field.node.project.field_end_date
+    - field.field.node.project.field_eu_contribution
+    - field.field.node.project.field_funding_call_for_proposal
+    - field.field.node.project.field_funding_programme
+    - field.field.node.project.field_funding_scheme
+    - field.field.node.project.field_hub_dimensions
+    - field.field.node.project.field_hub_key_words
+    - field.field.node.project.field_hub_main_objectives
+    - field.field.node.project.field_hub_mission_hotspots
+    - field.field.node.project.field_hub_operational_objectives
+    - field.field.node.project.field_hub_results
+    - field.field.node.project.field_lead_partner
+    - field.field.node.project.field_lead_partner_contact
+    - field.field.node.project.field_lead_partner_country
+    - field.field.node.project.field_level_of_activities_goals
+    - field.field.node.project.field_meta_tags
+    - field.field.node.project.field_methodology_analysis
+    - field.field.node.project.field_networking_events
+    - field.field.node.project.field_on_field_sites
+    - field.field.node.project.field_on_field_sites_location
+    - field.field.node.project.field_partners
+    - field.field.node.project.field_patents_industrial_designs
+    - field.field.node.project.field_peer_reviewed_publications
+    - field.field.node.project.field_project_database_website
+    - field.field.node.project.field_project_description
+    - field.field.node.project.field_project_description_long
+    - field.field.node.project.field_project_id
+    - field.field.node.project.field_project_lead_partner_type
+    - field.field.node.project.field_project_logo
+    - field.field.node.project.field_project_teaser_description
+    - field.field.node.project.field_promotion_activities
+    - field.field.node.project.field_prototypes
+    - field.field.node.project.field_reports
+    - field.field.node.project.field_social_media_links
+    - field.field.node.project.field_soil_educational_materials
+    - field.field.node.project.field_sources_of_information
+    - field.field.node.project.field_stakeholder_type
+    - field.field.node.project.field_start_day
+    - field.field.node.project.field_success_story
+    - field.field.node.project.field_thematic_groups
+    - field.field.node.project.field_toolboxes_and_models
+    - field.field.node.project.field_total_budget
+    - field.field.node.project.field_training_events_coaching
+    - field.field.node.project.field_type_of_action
+    - field.field.node.project.field_type_of_land_use
+    - field.field.node.project.field_web_platforms_and_apps
+    - image.style.thumbnail
+    - node.type.project
+  module:
+    - datetime
+    - field_group
+    - image
+    - link
+    - metatag
+    - paragraphs
+    - path
+    - text
+third_party_settings:
+  field_group:
+    group_tabs:
+      children:
+        - group_administrative
+        - group_project_description
+        - group_results_and_outputs
+        - group_results
+        - group_relevance_to_mission_obj
+      label: Tabs
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: tabs
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        direction: vertical
+        width_breakpoint: 640
+    group_administrative:
+      children:
+        - langcode
+        - field_project_id
+        - title
+        - field_acronym
+        - field_country
+        - field_eu_contribution
+        - field_start_day
+        - field_total_budget
+        - field_end_date
+        - field_funding_programme
+        - field_funding_call_for_proposal
+        - field_type_of_action
+        - field_funding_scheme
+        - field_lead_partner
+        - field_lead_partner_country
+        - field_project_lead_partner_type
+        - field_lead_partner_contact
+        - field_partners
+        - field_level_of_activities_goals
+        - field_stakeholder_type
+        - field_project_database_website
+      label: Administrative
+      region: content
+      parent_name: group_tabs
+      weight: 24
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_project_description:
+      children:
+        - field_project_teaser_description
+        - field_project_description_long
+        - field_project_description
+        - field_project_logo
+        - field_success_story
+        - field_type_of_land_use
+        - field_on_field_sites
+        - field_on_field_sites_location
+        - field_hub_key_words
+        - field_social_media_links
+      label: 'Project description'
+      region: content
+      parent_name: group_tabs
+      weight: 25
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_results_and_outputs:
+      children:
+        - field_reports
+        - field_methodology_analysis
+        - field_peer_reviewed_publications
+        - field_active_soil_mon_programmes
+        - field_toolboxes_and_models
+        - field_web_platforms_and_apps
+        - field_datasets
+        - field_prototypes
+        - field_patents_industrial_designs
+        - field_bus_plans_market_research
+        - field_demo_events_and_workshops
+        - field_training_events_coaching
+        - field_networking_events
+        - field_soil_educational_materials
+        - field_promotion_activities
+      label: Outputs
+      region: content
+      parent_name: group_tabs
+      weight: 26
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_relevance_to_mission_obj:
+      children:
+        - field_thematic_groups
+        - field_hub_main_objectives
+        - field_hub_operational_objectives
+        - field_hub_mission_hotspots
+        - field_hub_dimensions
+        - field_sources_of_information
+      label: 'Relevance to Mission Objectives'
+      region: content
+      parent_name: group_tabs
+      weight: 28
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_results:
+      children:
+        - field_hub_results
+      label: Results
+      region: content
+      parent_name: group_tabs
+      weight: 27
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+id: node.project.default
+targetEntityType: node
+bundle: project
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_acronym:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_active_soil_mon_programmes:
+    type: number
+    weight: 30
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_bus_plans_market_research:
+    type: number
+    weight: 37
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_country:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_datasets:
+    type: number
+    weight: 34
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_demo_events_and_workshops:
+    type: number
+    weight: 38
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_end_date:
+    type: datetime_default
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_eu_contribution:
+    type: number
+    weight: 9
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_funding_call_for_proposal:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_funding_programme:
+    type: entity_reference_autocomplete_tags
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_funding_scheme:
+    type: string_textfield
+    weight: 13
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_hub_dimensions:
+    type: string_textarea
+    weight: 6
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_hub_key_words:
+    type: text_textarea
+    weight: 18
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_hub_main_objectives:
+    type: string_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_hub_mission_hotspots:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_hub_operational_objectives:
+    type: string_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_hub_results:
+    type: text_textarea
+    weight: 8
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_lead_partner:
+    type: string_textfield
+    weight: 14
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_lead_partner_contact:
+    type: string_textarea
+    weight: 17
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_lead_partner_country:
+    type: string_textfield
+    weight: 15
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_level_of_activities_goals:
+    type: options_select
+    weight: 19
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_meta_tags:
+    type: metatag_firehose
+    weight: 8
+    region: content
+    settings:
+      sidebar: false
+      use_details: true
+    third_party_settings: {  }
+  field_methodology_analysis:
+    type: number
+    weight: 28
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_networking_events:
+    type: number
+    weight: 40
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_on_field_sites:
+    type: boolean_checkbox
+    weight: 16
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_on_field_sites_location:
+    type: string_textarea
+    weight: 17
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_partners:
+    type: paragraphs
+    weight: 18
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: partner
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_patents_industrial_designs:
+    type: number
+    weight: 36
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_peer_reviewed_publications:
+    type: number
+    weight: 29
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_database_website:
+    type: link_default
+    weight: 21
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_project_description:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_description_long:
+    type: text_textarea
+    weight: 10
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_id:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_lead_partner_type:
+    type: string_textfield
+    weight: 16
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_logo:
+    type: image_image
+    weight: 13
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_project_teaser_description:
+    type: text_textarea
+    weight: 9
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_promotion_activities:
+    type: number
+    weight: 42
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_prototypes:
+    type: number
+    weight: 35
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_reports:
+    type: number
+    weight: 27
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_social_media_links:
+    type: link_default
+    weight: 19
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_soil_educational_materials:
+    type: number
+    weight: 41
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_sources_of_information:
+    type: string_textarea
+    weight: 7
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_stakeholder_type:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_start_day:
+    type: datetime_default
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_success_story:
+    type: text_textarea
+    weight: 14
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_thematic_groups:
+    type: options_buttons
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_toolboxes_and_models:
+    type: number
+    weight: 31
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_total_budget:
+    type: number
+    weight: 8
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_training_events_coaching:
+    type: number
+    weight: 39
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_type_of_action:
+    type: options_select
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_type_of_land_use:
+    type: options_select
+    weight: 15
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_web_platforms_and_apps:
+    type: number
+    weight: 33
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 1
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  promote:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  sticky:
+    type: boolean_checkbox
+    weight: 5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

@@ -1,0 +1,10 @@
+uuid: ee64542e-3a18-433e-9de3-fd3ebd65efbd
+langcode: en
+status: true
+dependencies: {  }
+id: ec_harmonised_text
+label: Text
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

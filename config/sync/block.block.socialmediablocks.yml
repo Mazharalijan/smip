@@ -1,0 +1,25 @@
+uuid: f4af45d7-8692-4a8a-a5ec-86e4208ffa21
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:social_media:fbb906e3-442a-4dde-9911-e4f39224a9b0'
+  module:
+    - block_content
+  theme:
+    - smip
+id: socialmediablocks
+theme: smip
+region: content
+weight: -8
+provider: null
+plugin: 'block_content:fbb906e3-442a-4dde-9911-e4f39224a9b0'
+settings:
+  id: 'block_content:fbb906e3-442a-4dde-9911-e4f39224a9b0'
+  label: 'Social Media links'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

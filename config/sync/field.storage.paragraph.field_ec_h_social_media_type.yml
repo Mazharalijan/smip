@@ -1,0 +1,21 @@
+uuid: 5665552c-4354-4dcf-8e19-7dd73e1c2907
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_ec_h_social_media_type
+field_name: field_ec_h_social_media_type
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values: {  }
+  allowed_values_function: smip_core_social_media_links
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

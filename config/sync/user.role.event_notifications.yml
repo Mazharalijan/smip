@@ -1,0 +1,14 @@
+uuid: 32d8e9bf-392c-4478-a134-7e2f86fd6950
+langcode: en
+status: true
+dependencies:
+  module:
+    - file
+    - geocoder
+id: event_notifications
+label: 'Event notifications'
+weight: -7
+is_admin: null
+permissions:
+  - 'access geocoder api endpoints'
+  - 'delete own files'

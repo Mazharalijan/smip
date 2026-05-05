@@ -1,0 +1,45 @@
+uuid: 4ac445f9-f9d9-422e-bb6a-fee33deeea17
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.hub_objective.field_objective_colour
+    - field.field.taxonomy_term.hub_objective.field_objective_icon
+    - image.style.thumbnail
+    - taxonomy.vocabulary.hub_objective
+  module:
+    - image
+    - text
+id: taxonomy_term.hub_objective.default
+targetEntityType: taxonomy_term
+bundle: hub_objective
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_objective_colour:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_objective_icon:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: thumbnail
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  langcode: true

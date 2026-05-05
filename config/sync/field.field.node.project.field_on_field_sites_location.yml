@@ -1,0 +1,19 @@
+uuid: 5ea71bd6-214f-4cf4-b2b7-59b6457da33e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_on_field_sites_location
+    - node.type.project
+id: node.project.field_on_field_sites_location
+field_name: field_on_field_sites_location
+entity_type: node
+bundle: project
+label: 'On-field sites location'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

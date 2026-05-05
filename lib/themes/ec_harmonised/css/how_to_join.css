@@ -1,0 +1,21 @@
+.how-to-join svg {
+  display: block;
+  margin-inline-start: auto;
+  margin-block-end: -1.4%;
+  max-width: 75%;
+  height: auto;
+}
+
+.how-to-join__content {
+  padding: 2rem 33% 2rem 2rem;
+  color: white;
+  background-color: var(--color-ersc-orange);
+}
+
+.how-to-join__title {
+  margin-block-start: 0;
+}
+
+.how-to-join__link {
+  margin-block-start: 1.5rem;
+}

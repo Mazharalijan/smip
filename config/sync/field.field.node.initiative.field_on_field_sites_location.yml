@@ -1,0 +1,19 @@
+uuid: e272ca72-75b6-4add-aa0f-46d4457c515f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_on_field_sites_location
+    - node.type.initiative
+id: node.initiative.field_on_field_sites_location
+field_name: field_on_field_sites_location
+entity_type: node
+bundle: initiative
+label: 'On-field sites location'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
