@@ -30,3 +30,8 @@ Thumbs.db
 
 # Drush
 drush/sites/
+
+
+docker-compose.yml
+web/sites/default/default.services.yml
+web/sites/default/default.settings.php

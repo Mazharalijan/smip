@@ -57,7 +57,7 @@ services:
     environment:
       - DISPLAY=:99
     ports:
-      - "5900:5900"
+      - "5901:5900"
     expose:
       - 4444
 
